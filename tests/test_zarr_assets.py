@@ -56,7 +56,7 @@ for path in sorted((ROOT / "catalog").rglob("collection.json")):
                       f"configured styles {sorted(styles)}")
     for key, st in styles.items():
         r = renders.get(key, {})
-        want = {"variable": st["variable"], "rescale": [st["rescale"]],
+        want = {"title": st["title"], "variable": st["variable"], "rescale": [st["rescale"]],
                 "colormap_name": st["colormap"],
                 "sel": [f"{k}={v}" for k, v in st["sel"].items()]}
         if any(r.get(k) != v for k, v in want.items()):

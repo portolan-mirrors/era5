@@ -3,8 +3,9 @@
 
 Each case changes one configured style and expects check_styles to stop the
 build before it writes anything: a missing selection, a level or model level
-the store does not have, a time outside the written range, a duplicate id,
-and the reserved id `preview`.
+the store does not have, a time outside the written range, off the hour or
+not a date, a coordinate in place of a mappable variable, a duplicate id, and
+the reserved id `preview`.
 """
 import copy
 import sys
@@ -40,6 +41,9 @@ idx = next(i for i, s in enumerate(cfg["collections"][geo]["styles"]) if "level"
 expect_reject("no level", geo, lambda st: st[idx]["sel"].pop("level"))
 expect_reject("level 501", geo, lambda st: st[idx]["sel"].update(level=501))
 expect_reject("time 2099", geo, lambda st: st[0]["sel"].update(time="2099-01-01T00:00:00"))
+expect_reject("time 12:30", geo, lambda st: st[0]["sel"].update(time="2025-07-15T12:30:00"))
+expect_reject("time Feb 30", geo, lambda st: st[0]["sel"].update(time="2025-02-30T12:00:00"))
+expect_reject("coordinate", geo, lambda st: st[0].update(variable="time"))
 expect_reject("duplicate id", geo, lambda st: st[1].update(id=st[0]["id"]))
 expect_reject("id preview", geo, lambda st: st[0].update(id="preview"))
 expect_reject("hybrid 138", "model-levels", lambda st: st[0]["sel"].update(hybrid=138))

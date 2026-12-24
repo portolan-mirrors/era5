@@ -248,6 +248,21 @@ GRID_TEXT = {
 }
 
 
+def on_the_hour(value, start: str, end: str, cid: str) -> bool:
+    """True when `value` is a written time step: a real timestamp, on the
+    store's cadence (hourly; 06 and 18 UTC for the forecast store), inside the
+    written extent."""
+    try:
+        t = dt.datetime.fromisoformat(str(value))
+    except ValueError:
+        return False
+    first = dt.datetime.fromisoformat(start.rstrip("Z"))
+    last = dt.datetime.fromisoformat(end.rstrip("Z"))
+    hours = (6, 18) if cid == FORECAST else range(24)
+    return (t.minute == t.second == t.microsecond == 0 and t.hour in hours
+            and first <= t <= last)
+
+
 def check_styles(cid: str, coll: dict, rec: dict, summary: dict) -> None:
     """Each style must select one written map of a variable the store has."""
     ids = [st["id"] for st in coll.get("styles", [])]
@@ -257,15 +272,17 @@ def check_styles(cid: str, coll: dict, rec: dict, summary: dict) -> None:
     for st in coll.get("styles", []):
         bad = f"{cid}: style {st['id']!r}"
         arr = summary["arrays"].get(st["variable"])
-        if arr is None:
-            raise SystemExit(f"{bad} names {st['variable']!r}, which the store no longer has")
+        if (arr is None or st["variable"] not in summary["data_vars"] + summary["static_vars"]
+                or not {"latitude", "longitude"} <= set(arr["dims"])):
+            raise SystemExit(f"{bad} names {st['variable']!r}, which is not a mappable "
+                             "variable of the store")
         need = set(arr["dims"]) - {"latitude", "longitude"}
         if set(st["sel"]) != need:
             raise SystemExit(f"{bad} must select exactly {sorted(need)}, not {sorted(st['sel'])}")
         size = dict(zip(arr["dims"], arr["shape"]))
         for dim, value in st["sel"].items():
             ok = {
-                "time": lambda v: start[:19] <= str(v) <= end[:19],
+                "time": lambda v: on_the_hour(v, start, end, cid),
                 "level": lambda v: v in coll.get("levels_hpa", []),
                 "hybrid": lambda v: isinstance(v, int) and 1 <= v <= size["hybrid"],
             }.get(dim, lambda v: False)(value)
