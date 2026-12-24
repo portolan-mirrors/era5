@@ -1,9 +1,6 @@
 # ERA5 hourly surface analysis fields, native N320 grid
 
-[Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/era5/cloud-optimized/single-level-reanalysis/collection.json) · [Source repository](https://github.com/portolan-mirrors/era5) · [Report a problem](https://github.com/portolan-mirrors/era5/issues) · [Hosting repository](https://source.coop/portolan-mirrors/era5)
-
-> Agents and scripts: read [AGENTS.md](AGENTS.md) first. It has the quirks of this store
-> and a query that was run against it.
+[Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/era5/cloud-optimized/single-level-reanalysis/collection.json) · [Source repository](https://github.com/portolan-mirrors/era5) · [Report a problem](https://github.com/portolan-mirrors/era5/issues) · [Hosting repository](https://source.coop/portolan-mirrors/era5) · [AGENTS.md](AGENTS.md): quirks and a worked query
 
 Hourly ERA5 single-level analysis fields, such as 2 m temperature, mean sea level pressure, cloud cover, soil temperature and soil moisture, on the N320 reduced Gaussian grid ECMWF produces them on. The Zarr store is [co/single-level-reanalysis.zarr-v2](https://github.com/google-research/arco-era5#single-level-reanalysis) in Google's public ARCO-ERA5 bucket, linked in place and read anonymously. The `zarr` asset opens it with xarray; [AGENTS.md](AGENTS.md) has the quirks and a worked query. Every data chunk holds one time step of the whole globe, so the store suits reading maps, not long time series at one point.
 
@@ -17,28 +14,22 @@ Hourly ERA5 single-level analysis fields, such as 2 m temperature, mean sea leve
 | HTTPS | `https://storage.googleapis.com/gcp-public-data-arco-era5/co/single-level-reanalysis.zarr-v2` |
 | Google Cloud | `gs://gcp-public-data-arco-era5/co/single-level-reanalysis.zarr-v2` (`storage_options={"token": "anon"}`) |
 | Time range | 1940-01-01T00:00:00Z to 2026-11-30T23:00:00Z, hourly |
-| Final ERA5 to | 2026-09-30 |
+| Final ERA5 to | 2026-09-30 (later values are ERA5T and can still change) |
 | Preliminary ERA5T to | 2026-11-30 |
 | Grid | ECMWF N320 reduced Gaussian grid, one `values` dimension with `latitude` and `longitude` coordinate arrays |
 | Chunking | 38 variables: time 1, values 542080 |
 | Variables | 38 |
 | Size | about 25.3 TB stored (estimated); 60.9 TB uncompressed, as the publisher states it |
+| Licence | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/legalcode); [credit line](../../README.md#license-and-attribution) |
+| Cite | [ERA5 hourly data on single levels from 1940 to present](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels), DOI [10.24381/cds.adbb2d47](https://doi.org/10.24381/cds.adbb2d47) |
 
-These values come from the store's own metadata at the last sync and change with it.
+## Access pattern
 
-## Which access pattern this store suits
-
-Every data variable has a chunk length of 1 on `time`, and each chunk spans the whole globe.
 Reading one time step of `tcwv` is one chunk read, about 1.2 MB. That makes the store good for maps: one time step of the globe, or a region at a time. It is poor for long time series at one point: a month at one grid point reads 744 chunks, about 904.9 MB for `tcwv`, to keep 744 numbers.
-For long point series, fetch the time-chunked ERA5 time series from the
-[Copernicus Climate Data Store](https://cds.climate.copernicus.eu/), which needs an
-account, or read a short window here.
 
 ## Quickstart
 
-Needs `xarray`, `zarr` and `gcsfs`. It prints one variable's dimensions and units and
-reads no meteorological data: opening reads the consolidated metadata and the coordinate
-arrays.
+Needs `xarray`, `zarr` and `gcsfs`. Reads the metadata and coordinates, no data.
 
 ```python
 import gcsfs  # noqa: F401  (xarray reads gs:// through it)
@@ -53,8 +44,6 @@ print(ds["tcwv"].dims, ds["tcwv"].attrs.get("units", "unspecified"))
 ```text
 ('time', 'values') kg m**-2
 ```
-
-[AGENTS.md](AGENTS.md) has a worked query for this store, with its output.
 
 ## Variables
 
@@ -99,26 +88,6 @@ print(ds["tcwv"].dims, ds["tcwv"].attrs.get("units", "unspecified"))
 | `v100` | 100 metre V wind component | m s**-1 | time, values |
 | `z` | Geopotential | m**2 s**-2 | time, values |
 
-Units are written the way GRIB writes them: `m s**-1` is metres per second.
-
-## License and attribution
-
-ERA5 is released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/legalcode). Credit it as:
-
-> Contains modified Copernicus Climate Change Service (C3S) information. ERA5 is produced by ECMWF for C3S; the ARCO-ERA5 Zarr conversion is by Google Research. Neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains.
-
-Cite the dataset:
-
-- [ERA5 hourly data on single levels from 1940 to present](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels), DOI [10.24381/cds.adbb2d47](https://doi.org/10.24381/cds.adbb2d47)
-
-## Updates and provenance
-
-ERA5T values, after the final ERA5 date in the table above, can still change. The
-[catalog README](../../README.md#update-lag) gives ARCO's update cadence, the
-[licence history](../../README.md#license-and-attribution) and how the
-[daily sync](../../README.md#how-this-catalog-stays-current) keeps this page current, and
-[where the data comes from](../../README.md#where-the-data-comes-from) names the producer
-and the host.
-Google Research's [ARCO-ERA5](https://github.com/google-research/arco-era5) serves the store; this catalog links it in place
-and hosts only the metadata, the thumbnail and a colour-mapped preview COG of
-Total column water vapour, 2025-07-15 12:00 UTC.
+[The catalog README](../../README.md) covers what is shared by every store: the update lag,
+the licence history, provenance and the daily sync. This catalog hosts only the metadata,
+the thumbnail and a colour-mapped preview COG of Total column water vapour, 2025-07-15 12:00 UTC.

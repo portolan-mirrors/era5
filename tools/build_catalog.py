@@ -475,9 +475,7 @@ def quickstart(cid: str, coll: dict, cfg: dict, summary: dict) -> str:
     dims = tuple(arr["dims"])
     extra = ", decode_timedelta=False" if cid == FORECAST else ""
     fence = "`" * 3
-    return f"""Needs `xarray`, `zarr` and `gcsfs`. It prints one variable's dimensions and units and
-reads no meteorological data: opening reads the consolidated metadata and the coordinate
-arrays.
+    return f"""Needs `xarray`, `zarr` and `gcsfs`. Reads the metadata and coordinates, no data.
 
 {fence}python
 import gcsfs  # noqa: F401  (xarray reads gs:// through it)
@@ -505,14 +503,11 @@ def collection_readme(cid: str, coll: dict, cfg: dict, rec: dict, summary: dict,
     per_chunk = rec["chunk_bytes"][pv]["mean_bytes"]
     full = chunks_per_step(summary["arrays"][pv])
     month_steps = 62 if cid == FORECAST else 744
-    cite_rows = "\n".join(f"- [{DOIS[d][1]}]({CDS}{d}), DOI [{DOIS[d][0]}](https://doi.org/{DOIS[d][0]})"
+    cite_rows = "; ".join(f"[{DOIS[d][1]}]({CDS}{d}), DOI [{DOIS[d][0]}](https://doi.org/{DOIS[d][0]})"
                           for d in [coll["cds_dataset"], *coll.get("cds_dataset_extra", [])])
     return f"""# {coll['title']}
 
-{nav_line(url)}
-
-> Agents and scripts: read [AGENTS.md](AGENTS.md) first. It has the quirks of this store
-> and a query that was run against it.
+{nav_line(url)} · [AGENTS.md](AGENTS.md): quirks and a worked query
 
 {doc['description']}
 
@@ -526,56 +521,30 @@ def collection_readme(cid: str, coll: dict, cfg: dict, rec: dict, summary: dict,
 | HTTPS | `{cfg['https_base']}/{store}` |
 | Google Cloud | `{cfg['gs_base']}/{store}` (`storage_options={{"token": "anon"}}`) |
 | Time range | {start} to {end}, {"forecasts from 06 and 18 UTC, steps 0 to 18 h" if cid == FORECAST else "hourly"} |
-| Final ERA5 to | {a['valid_time_stop']} |
+| Final ERA5 to | {a['valid_time_stop']} (later values are ERA5T and can still change) |
 | Preliminary ERA5T to | {a['valid_time_stop_era5t']} |
 | Grid | {GRID_TEXT[coll['grid']]} |
 | Chunking | {chunk_text(summary)} |
 | Variables | {len(doc['cube:variables'])} |
 | Size | about {human_bytes(doc['assets']['zarr']['file:size'])} stored (estimated); {coll['publisher_size']} uncompressed, as the publisher states it |
+| Licence | [CC BY 4.0]({LICENCE_URL}); [credit line](../../README.md#license-and-attribution) |
+| Cite | {cite_rows} |
 
-These values come from the store's own metadata at the last sync and change with it.
+## Access pattern
 
-## Which access pattern this store suits
-
-Every data variable has a chunk length of 1 on `time`, and each chunk spans the whole globe.
 {access_text(cid, coll, pv, per_chunk, full, month_steps)}
-For long point series, fetch the time-chunked ERA5 time series from the
-[Copernicus Climate Data Store](https://cds.climate.copernicus.eu/), which needs an
-account, or read a short window here.
 
 ## Quickstart
 
 {quickstart(cid, coll, cfg, summary)}
 
-[AGENTS.md](AGENTS.md) has a worked query for this store, with its output.
-
 ## Variables
 
 {variable_table(summary)}
 
-Units are written the way GRIB writes them: `m s**-1` is metres per second.
-
-## License and attribution
-
-ERA5 is released under [CC BY 4.0]({LICENCE_URL}). Credit it as:
-
-> {ATTRIBUTION}
-
-Cite the dataset:
-
-{cite_rows}
-
-## Updates and provenance
-
-ERA5T values, after the final ERA5 date in the table above, can still change. The
-[catalog README](../../README.md#update-lag) gives ARCO's update cadence, the
-[licence history](../../README.md#license-and-attribution) and how the
-[daily sync](../../README.md#how-this-catalog-stays-current) keeps this page current, and
-[where the data comes from](../../README.md#where-the-data-comes-from) names the producer
-and the host.
-Google Research's [ARCO-ERA5]({ARCO_REPO}) serves the store; this catalog links it in place
-and hosts only the metadata, the thumbnail and a colour-mapped preview COG of
-{preview['caption']}.
+[The catalog README](../../README.md) covers what is shared by every store: the update lag,
+the licence history, provenance and the daily sync. This catalog hosts only the metadata,
+the thumbnail and a colour-mapped preview COG of {preview['caption']}.
 """
 
 
@@ -690,6 +659,17 @@ and on its [ERA5 page](https://www.ecmwf.int/en/forecasts/dataset/ecmwf-reanalys
 The groups follow the bucket's own layout: [analysis-ready](analysis-ready/README.md)
 (`ar/`) and [cloud-optimized](cloud-optimized/README.md) (`co/`). Time ranges are read from
 each store's metadata at the last sync.
+
+## Reading the stores
+
+Every data variable in every store has a chunk length of 1 on `time`, and each chunk spans
+the whole globe. The stores suit maps, one time step at a time, and are poor for long
+series at one point: each collection README gives the read cost for its store. For long
+point series, fetch the time-chunked ERA5 from the
+[Copernicus Climate Data Store](https://cds.climate.copernicus.eu/), which needs an
+account, or read a short window here. Units are written the way GRIB writes them:
+`m s**-1` is metres per second. Store tables, variables and sizes in the collection READMEs
+come from each store's metadata at the last sync.
 
 ## What is not here
 

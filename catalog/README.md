@@ -27,6 +27,17 @@ The groups follow the bucket's own layout: [analysis-ready](analysis-ready/READM
 (`ar/`) and [cloud-optimized](cloud-optimized/README.md) (`co/`). Time ranges are read from
 each store's metadata at the last sync.
 
+## Reading the stores
+
+Every data variable in every store has a chunk length of 1 on `time`, and each chunk spans
+the whole globe. The stores suit maps, one time step at a time, and are poor for long
+series at one point: each collection README gives the read cost for its store. For long
+point series, fetch the time-chunked ERA5 from the
+[Copernicus Climate Data Store](https://cds.climate.copernicus.eu/), which needs an
+account, or read a short window here. Units are written the way GRIB writes them:
+`m s**-1` is metres per second. Store tables, variables and sizes in the collection READMEs
+come from each store's metadata at the last sync.
+
 ## What is not here
 
 - **ERA5-Land.** The ARCO-ERA5 bucket has no ERA5-Land store. ECMWF's own
