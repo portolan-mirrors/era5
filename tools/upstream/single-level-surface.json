@@ -1,0 +1,138 @@
+{
+ "arrays": {
+  "hybrid": {
+   "attrs": {
+    "long_name": "hybrid level",
+    "standard_name": "atmosphere_hybrid_sigma_pressure_coordinate",
+    "units": "1"
+   },
+   "chunks": [],
+   "compressor": null,
+   "dims": [],
+   "dtype": "<f8",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": []
+  },
+  "lnsp": {
+   "attrs": {
+    "GRIB_gridType": "sh",
+    "GRIB_paramId": 152,
+    "GRIB_shortName": "lnsp",
+    "GRIB_stepType": "instant",
+    "long_name": "Logarithm of surface pressure",
+    "standard_name": "unknown",
+    "units": "~"
+   },
+   "chunks": [
+    1,
+    410240
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "values"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    410240
+   ]
+  },
+  "step": {
+   "attrs": {
+    "long_name": "time since forecast_reference_time",
+    "standard_name": "forecast_period",
+    "units": "days"
+   },
+   "chunks": [],
+   "compressor": null,
+   "dims": [],
+   "dtype": "<i8",
+   "fill_value": null,
+   "order": "C",
+   "shape": []
+  },
+  "time": {
+   "attrs": {
+    "calendar": "proleptic_gregorian",
+    "long_name": "initial time of forecast",
+    "standard_name": "forecast_reference_time",
+    "units": "hours since 1900-01-01 00:00:00"
+   },
+   "chunks": [
+    1323648
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time"
+   ],
+   "dtype": "<i8",
+   "fill_value": null,
+   "order": "C",
+   "shape": [
+    1323648
+   ]
+  },
+  "valid_time": {
+   "attrs": {
+    "calendar": "proleptic_gregorian",
+    "long_name": "time",
+    "standard_name": "time",
+    "units": "hours since 1900-01-01 00:00:00"
+   },
+   "chunks": [
+    1323648
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time"
+   ],
+   "dtype": "<f8",
+   "fill_value": null,
+   "order": "C",
+   "shape": [
+    1323648
+   ]
+  },
+  "z": {
+   "attrs": {
+    "GRIB_gridType": "sh",
+    "GRIB_paramId": 129,
+    "GRIB_shortName": "z",
+    "GRIB_stepType": "instant",
+    "long_name": "Geopotential",
+    "standard_name": "geopotential",
+    "units": "m**2 s**-2"
+   },
+   "chunks": [
+    1,
+    410240
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "values"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    410240
+   ]
+  }
+ },
+ "data_vars": [
+  "lnsp",
+  "z"
+ ],
+ "dims": {
+  "time": 1323648,
+  "values": 410240
+ },
+ "static_vars": [],
+ "zarr_format": 2
+}

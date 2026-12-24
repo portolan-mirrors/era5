@@ -1,0 +1,1570 @@
+{
+ "checked": "2026-12-24T22:57:40Z",
+ "collections": {
+  "model-level-moisture": {
+   "attrs": {
+    "last_updated": "2026-12-24 05:24:42.973431+00:00",
+    "valid_time_start": "1940-01-01",
+    "valid_time_stop": "2026-09-30",
+    "valid_time_stop_era5t": "2026-12-18"
+   },
+   "chunk_bytes": {
+    "cc": {
+     "mean_bytes": 160110.9,
+     "sampled": 998
+    },
+    "ciwc": {
+     "mean_bytes": 168964.0,
+     "sampled": 998
+    },
+    "clwc": {
+     "mean_bytes": 181828.0,
+     "sampled": 998
+    },
+    "crwc": {
+     "mean_bytes": 113335.0,
+     "sampled": 998
+    },
+    "cswc": {
+     "mean_bytes": 128231.5,
+     "sampled": 998
+    },
+    "o3": {
+     "mean_bytes": 1022823.7,
+     "sampled": 998
+    },
+    "q": {
+     "mean_bytes": 1124187.0,
+     "sampled": 998
+    }
+   },
+   "chunk_bytes_sampled": "2026-12-24T22:57:40Z",
+   "store": "co/model-level-moisture.zarr-v2",
+   "synced": "2026-12-24T22:57:40Z",
+   "zmetadata_md5": "vzoy2sOHl9VmiYbXrdmYnQ=="
+  },
+  "model-level-wind": {
+   "attrs": {
+    "last_updated": "2026-12-24 05:23:58.255644+00:00",
+    "valid_time_start": "1940-01-01",
+    "valid_time_stop": "2026-09-30",
+    "valid_time_stop_era5t": "2026-12-18"
+   },
+   "chunk_bytes": {
+    "d": {
+     "mean_bytes": 1556288.7,
+     "sampled": 998
+    },
+    "t": {
+     "mean_bytes": 1566308.1,
+     "sampled": 998
+    },
+    "vo": {
+     "mean_bytes": 1555213.8,
+     "sampled": 998
+    },
+    "w": {
+     "mean_bytes": 1552174.9,
+     "sampled": 998
+    }
+   },
+   "chunk_bytes_sampled": "2026-12-24T22:57:39Z",
+   "store": "co/model-level-wind.zarr-v2",
+   "synced": "2026-12-24T22:57:39Z",
+   "zmetadata_md5": "EoGkoHrYP1EIW8WQP2Scfw=="
+  },
+  "model-levels": {
+   "attrs": {
+    "last_updated": "2026-12-15 00:07:23.691423+00:00",
+    "valid_time_start": "1940-01-01",
+    "valid_time_stop": "2026-09-30",
+    "valid_time_stop_era5t": "2026-08-31"
+   },
+   "chunk_bytes": {
+    "divergence": {
+     "mean_bytes": 56365297.1,
+     "sampled": 998
+    },
+    "fraction_of_cloud_cover": {
+     "mean_bytes": 11519852.3,
+     "sampled": 998
+    },
+    "geopotential": {
+     "mean_bytes": 37724182.3,
+     "sampled": 998
+    },
+    "ozone_mass_mixing_ratio": {
+     "mean_bytes": 46983004.6,
+     "sampled": 998
+    },
+    "specific_cloud_ice_water_content": {
+     "mean_bytes": 8587388.1,
+     "sampled": 998
+    },
+    "specific_cloud_liquid_water_content": {
+     "mean_bytes": 7005687.0,
+     "sampled": 998
+    },
+    "specific_humidity": {
+     "mean_bytes": 46216999.7,
+     "sampled": 998
+    },
+    "specific_rain_water_content": {
+     "mean_bytes": 4119286.8,
+     "sampled": 998
+    },
+    "specific_snow_water_content": {
+     "mean_bytes": 6748920.7,
+     "sampled": 998
+    },
+    "temperature": {
+     "mean_bytes": 39762074.2,
+     "sampled": 998
+    },
+    "u_component_of_wind": {
+     "mean_bytes": 53269536.0,
+     "sampled": 998
+    },
+    "v_component_of_wind": {
+     "mean_bytes": 53899977.3,
+     "sampled": 998
+    },
+    "vertical_velocity": {
+     "mean_bytes": 52569046.0,
+     "sampled": 998
+    },
+    "vorticity": {
+     "mean_bytes": 55578724.2,
+     "sampled": 998
+    }
+   },
+   "chunk_bytes_sampled": "2026-12-24T22:57:37Z",
+   "store": "ar/model-level-1h-0p25deg.zarr-v1",
+   "synced": "2026-12-24T22:57:37Z",
+   "zmetadata_md5": "ftky3InYiy6PXLg1HQDaHw=="
+  },
+  "single-and-pressure-levels": {
+   "attrs": {
+    "last_updated": "2026-12-24 05:34:03.662753+00:00",
+    "valid_time_start": "1940-01-01",
+    "valid_time_stop": "2026-09-30",
+    "valid_time_stop_era5t": "2026-12-18"
+   },
+   "chunk_bytes": {
+    "100m_u_component_of_wind": {
+     "mean_bytes": 3309547.8,
+     "sampled": 998
+    },
+    "100m_v_component_of_wind": {
+     "mean_bytes": 3339410.1,
+     "sampled": 998
+    },
+    "10m_u_component_of_neutral_wind": {
+     "mean_bytes": 3330061.0,
+     "sampled": 998
+    },
+    "10m_u_component_of_wind": {
+     "mean_bytes": 3321583.1,
+     "sampled": 998
+    },
+    "10m_v_component_of_neutral_wind": {
+     "mean_bytes": 3354112.5,
+     "sampled": 998
+    },
+    "10m_v_component_of_wind": {
+     "mean_bytes": 3345824.9,
+     "sampled": 998
+    },
+    "10m_wind_gust_since_previous_post_processing": {
+     "mean_bytes": 3189534.3,
+     "sampled": 998
+    },
+    "2m_dewpoint_temperature": {
+     "mean_bytes": 2384337.9,
+     "sampled": 998
+    },
+    "2m_temperature": {
+     "mean_bytes": 2351816.5,
+     "sampled": 998
+    },
+    "air_density_over_the_oceans": {
+     "mean_bytes": 1482489.5,
+     "sampled": 998
+    },
+    "angle_of_sub_gridscale_orography": {
+     "mean_bytes": 1379567.0,
+     "sampled": 998
+    },
+    "anisotropy_of_sub_gridscale_orography": {
+     "mean_bytes": 1275994.0,
+     "sampled": 998
+    },
+    "benjamin_feir_index": {
+     "mean_bytes": 1685271.3,
+     "sampled": 998
+    },
+    "boundary_layer_dissipation": {
+     "mean_bytes": 2726066.4,
+     "sampled": 998
+    },
+    "boundary_layer_height": {
+     "mean_bytes": 3178971.5,
+     "sampled": 998
+    },
+    "charnock": {
+     "mean_bytes": 2128040.5,
+     "sampled": 998
+    },
+    "clear_sky_direct_solar_radiation_at_surface": {
+     "mean_bytes": 1525700.6,
+     "sampled": 998
+    },
+    "cloud_base_height": {
+     "mean_bytes": 2734032.9,
+     "sampled": 998
+    },
+    "coefficient_of_drag_with_waves": {
+     "mean_bytes": 1917296.4,
+     "sampled": 998
+    },
+    "convective_available_potential_energy": {
+     "mean_bytes": 1994150.3,
+     "sampled": 998
+    },
+    "convective_inhibition": {
+     "mean_bytes": 637704.1,
+     "sampled": 998
+    },
+    "convective_precipitation": {
+     "mean_bytes": 1344306.5,
+     "sampled": 998
+    },
+    "convective_rain_rate": {
+     "mean_bytes": 962203.6,
+     "sampled": 998
+    },
+    "convective_snowfall": {
+     "mean_bytes": 220800.6,
+     "sampled": 998
+    },
+    "convective_snowfall_rate_water_equivalent": {
+     "mean_bytes": 134622.2,
+     "sampled": 998
+    },
+    "downward_uv_radiation_at_the_surface": {
+     "mean_bytes": 1669490.4,
+     "sampled": 998
+    },
+    "duct_base_height": {
+     "mean_bytes": 1064670.4,
+     "sampled": 998
+    },
+    "eastward_gravity_wave_surface_stress": {
+     "mean_bytes": 629591.2,
+     "sampled": 998
+    },
+    "eastward_turbulent_surface_stress": {
+     "mean_bytes": 3214862.5,
+     "sampled": 998
+    },
+    "evaporation": {
+     "mean_bytes": 3000015.4,
+     "sampled": 998
+    },
+    "forecast_albedo": {
+     "mean_bytes": 1086364.9,
+     "sampled": 998
+    },
+    "forecast_logarithm_of_surface_roughness_for_heat": {
+     "mean_bytes": 2454091.7,
+     "sampled": 998
+    },
+    "forecast_surface_roughness": {
+     "mean_bytes": 1422003.5,
+     "sampled": 998
+    },
+    "fraction_of_cloud_cover": {
+     "mean_bytes": 26936073.0,
+     "sampled": 998
+    },
+    "free_convective_velocity_over_the_oceans": {
+     "mean_bytes": 1738185.1,
+     "sampled": 998
+    },
+    "friction_velocity": {
+     "mean_bytes": 3222909.1,
+     "sampled": 998
+    },
+    "geopotential": {
+     "mean_bytes": 80654548.1,
+     "sampled": 998
+    },
+    "geopotential_at_surface": {
+     "mean_bytes": 2765168.0,
+     "sampled": 998
+    },
+    "gravity_wave_dissipation": {
+     "mean_bytes": 526553.4,
+     "sampled": 998
+    },
+    "high_cloud_cover": {
+     "mean_bytes": 1727134.4,
+     "sampled": 998
+    },
+    "high_vegetation_cover": {
+     "mean_bytes": 598812.0,
+     "sampled": 998
+    },
+    "ice_temperature_layer_1": {
+     "mean_bytes": 308239.4,
+     "sampled": 998
+    },
+    "ice_temperature_layer_2": {
+     "mean_bytes": 305414.9,
+     "sampled": 998
+    },
+    "ice_temperature_layer_3": {
+     "mean_bytes": 287122.6,
+     "sampled": 998
+    },
+    "ice_temperature_layer_4": {
+     "mean_bytes": 263863.4,
+     "sampled": 998
+    },
+    "instantaneous_10m_wind_gust": {
+     "mean_bytes": 3195716.7,
+     "sampled": 998
+    },
+    "instantaneous_eastward_turbulent_surface_stress": {
+     "mean_bytes": 3216376.6,
+     "sampled": 998
+    },
+    "instantaneous_large_scale_surface_precipitation_fraction": {
+     "mean_bytes": 1905174.0,
+     "sampled": 998
+    },
+    "instantaneous_moisture_flux": {
+     "mean_bytes": 2963984.1,
+     "sampled": 998
+    },
+    "instantaneous_northward_turbulent_surface_stress": {
+     "mean_bytes": 3232291.7,
+     "sampled": 998
+    },
+    "instantaneous_surface_sensible_heat_flux": {
+     "mean_bytes": 3337394.2,
+     "sampled": 998
+    },
+    "k_index": {
+     "mean_bytes": 3270011.2,
+     "sampled": 998
+    },
+    "lake_bottom_temperature": {
+     "mean_bytes": 1824701.4,
+     "sampled": 998
+    },
+    "lake_cover": {
+     "mean_bytes": 744255.0,
+     "sampled": 998
+    },
+    "lake_depth": {
+     "mean_bytes": 2558135.0,
+     "sampled": 998
+    },
+    "lake_ice_depth": {
+     "mean_bytes": 563222.7,
+     "sampled": 998
+    },
+    "lake_ice_temperature": {
+     "mean_bytes": 912292.9,
+     "sampled": 998
+    },
+    "lake_mix_layer_depth": {
+     "mean_bytes": 1209192.3,
+     "sampled": 998
+    },
+    "lake_mix_layer_temperature": {
+     "mean_bytes": 1534861.6,
+     "sampled": 998
+    },
+    "lake_shape_factor": {
+     "mean_bytes": 866487.2,
+     "sampled": 998
+    },
+    "lake_total_layer_temperature": {
+     "mean_bytes": 1937885.9,
+     "sampled": 998
+    },
+    "land_sea_mask": {
+     "mean_bytes": 808766.0,
+     "sampled": 998
+    },
+    "large_scale_precipitation": {
+     "mean_bytes": 1610481.4,
+     "sampled": 998
+    },
+    "large_scale_precipitation_fraction": {
+     "mean_bytes": 2531919.1,
+     "sampled": 998
+    },
+    "large_scale_rain_rate": {
+     "mean_bytes": 873445.6,
+     "sampled": 998
+    },
+    "large_scale_snowfall": {
+     "mean_bytes": 846054.7,
+     "sampled": 998
+    },
+    "large_scale_snowfall_rate_water_equivalent": {
+     "mean_bytes": 677170.5,
+     "sampled": 998
+    },
+    "leaf_area_index_high_vegetation": {
+     "mean_bytes": 673252.7,
+     "sampled": 998
+    },
+    "leaf_area_index_low_vegetation": {
+     "mean_bytes": 832883.8,
+     "sampled": 998
+    },
+    "low_cloud_cover": {
+     "mean_bytes": 2672242.4,
+     "sampled": 998
+    },
+    "low_vegetation_cover": {
+     "mean_bytes": 746674.0,
+     "sampled": 998
+    },
+    "maximum_2m_temperature_since_previous_post_processing": {
+     "mean_bytes": 2348163.2,
+     "sampled": 998
+    },
+    "maximum_individual_wave_height": {
+     "mean_bytes": 1759749.9,
+     "sampled": 998
+    },
+    "maximum_total_precipitation_rate_since_previous_post_processing": {
+     "mean_bytes": 1664158.4,
+     "sampled": 998
+    },
+    "mean_boundary_layer_dissipation": {
+     "mean_bytes": 2720481.4,
+     "sampled": 998
+    },
+    "mean_convective_precipitation_rate": {
+     "mean_bytes": 1325703.1,
+     "sampled": 998
+    },
+    "mean_convective_snowfall_rate": {
+     "mean_bytes": 221716.2,
+     "sampled": 998
+    },
+    "mean_direction_of_total_swell": {
+     "mean_bytes": 1715725.9,
+     "sampled": 998
+    },
+    "mean_direction_of_wind_waves": {
+     "mean_bytes": 1774101.5,
+     "sampled": 998
+    },
+    "mean_eastward_gravity_wave_surface_stress": {
+     "mean_bytes": 629989.5,
+     "sampled": 998
+    },
+    "mean_eastward_turbulent_surface_stress": {
+     "mean_bytes": 3221725.9,
+     "sampled": 998
+    },
+    "mean_evaporation_rate": {
+     "mean_bytes": 3001879.7,
+     "sampled": 998
+    },
+    "mean_gravity_wave_dissipation": {
+     "mean_bytes": 526021.9,
+     "sampled": 998
+    },
+    "mean_large_scale_precipitation_fraction": {
+     "mean_bytes": 2471040.2,
+     "sampled": 998
+    },
+    "mean_large_scale_precipitation_rate": {
+     "mean_bytes": 1597724.4,
+     "sampled": 998
+    },
+    "mean_large_scale_snowfall_rate": {
+     "mean_bytes": 851143.8,
+     "sampled": 998
+    },
+    "mean_northward_gravity_wave_surface_stress": {
+     "mean_bytes": 623178.0,
+     "sampled": 998
+    },
+    "mean_northward_turbulent_surface_stress": {
+     "mean_bytes": 3232555.1,
+     "sampled": 998
+    },
+    "mean_period_of_total_swell": {
+     "mean_bytes": 1649665.5,
+     "sampled": 998
+    },
+    "mean_period_of_wind_waves": {
+     "mean_bytes": 1819538.1,
+     "sampled": 998
+    },
+    "mean_potential_evaporation_rate": {
+     "mean_bytes": 978241.7,
+     "sampled": 998
+    },
+    "mean_runoff_rate": {
+     "mean_bytes": 463394.4,
+     "sampled": 998
+    },
+    "mean_sea_level_pressure": {
+     "mean_bytes": 2177354.5,
+     "sampled": 998
+    },
+    "mean_snow_evaporation_rate": {
+     "mean_bytes": 750245.5,
+     "sampled": 998
+    },
+    "mean_snowfall_rate": {
+     "mean_bytes": 871645.9,
+     "sampled": 998
+    },
+    "mean_snowmelt_rate": {
+     "mean_bytes": 60627.6,
+     "sampled": 998
+    },
+    "mean_square_slope_of_waves": {
+     "mean_bytes": 1874635.6,
+     "sampled": 998
+    },
+    "mean_sub_surface_runoff_rate": {
+     "mean_bytes": 484726.0,
+     "sampled": 998
+    },
+    "mean_surface_direct_short_wave_radiation_flux": {
+     "mean_bytes": 1644234.7,
+     "sampled": 998
+    },
+    "mean_surface_direct_short_wave_radiation_flux_clear_sky": {
+     "mean_bytes": 1517548.4,
+     "sampled": 998
+    },
+    "mean_surface_downward_long_wave_radiation_flux": {
+     "mean_bytes": 2930852.7,
+     "sampled": 998
+    },
+    "mean_surface_downward_long_wave_radiation_flux_clear_sky": {
+     "mean_bytes": 2650593.6,
+     "sampled": 998
+    },
+    "mean_surface_downward_short_wave_radiation_flux": {
+     "mean_bytes": 1677793.9,
+     "sampled": 998
+    },
+    "mean_surface_downward_short_wave_radiation_flux_clear_sky": {
+     "mean_bytes": 1508731.7,
+     "sampled": 998
+    },
+    "mean_surface_downward_uv_radiation_flux": {
+     "mean_bytes": 1661260.9,
+     "sampled": 998
+    },
+    "mean_surface_latent_heat_flux": {
+     "mean_bytes": 3026533.7,
+     "sampled": 998
+    },
+    "mean_surface_net_long_wave_radiation_flux": {
+     "mean_bytes": 3191085.9,
+     "sampled": 998
+    },
+    "mean_surface_net_long_wave_radiation_flux_clear_sky": {
+     "mean_bytes": 2951152.8,
+     "sampled": 998
+    },
+    "mean_surface_net_short_wave_radiation_flux": {
+     "mean_bytes": 1651840.2,
+     "sampled": 998
+    },
+    "mean_surface_net_short_wave_radiation_flux_clear_sky": {
+     "mean_bytes": 1509316.4,
+     "sampled": 998
+    },
+    "mean_surface_runoff_rate": {
+     "mean_bytes": 152870.7,
+     "sampled": 998
+    },
+    "mean_surface_sensible_heat_flux": {
+     "mean_bytes": 3298536.1,
+     "sampled": 998
+    },
+    "mean_top_downward_short_wave_radiation_flux": {
+     "mean_bytes": 1421864.1,
+     "sampled": 998
+    },
+    "mean_top_net_long_wave_radiation_flux": {
+     "mean_bytes": 2819681.1,
+     "sampled": 998
+    },
+    "mean_top_net_long_wave_radiation_flux_clear_sky": {
+     "mean_bytes": 2550843.7,
+     "sampled": 998
+    },
+    "mean_top_net_short_wave_radiation_flux": {
+     "mean_bytes": 1655376.5,
+     "sampled": 998
+    },
+    "mean_top_net_short_wave_radiation_flux_clear_sky": {
+     "mean_bytes": 1486444.4,
+     "sampled": 998
+    },
+    "mean_total_precipitation_rate": {
+     "mean_bytes": 1838399.1,
+     "sampled": 998
+    },
+    "mean_vertical_gradient_of_refractivity_inside_trapping_layer": {
+     "mean_bytes": 1188193.9,
+     "sampled": 998
+    },
+    "mean_vertically_integrated_moisture_divergence": {
+     "mean_bytes": 2928397.1,
+     "sampled": 998
+    },
+    "mean_wave_direction": {
+     "mean_bytes": 1693388.8,
+     "sampled": 998
+    },
+    "mean_wave_direction_of_first_swell_partition": {
+     "mean_bytes": 1657107.2,
+     "sampled": 998
+    },
+    "mean_wave_direction_of_second_swell_partition": {
+     "mean_bytes": 1716925.1,
+     "sampled": 998
+    },
+    "mean_wave_direction_of_third_swell_partition": {
+     "mean_bytes": 1733069.2,
+     "sampled": 998
+    },
+    "mean_wave_period": {
+     "mean_bytes": 1669736.5,
+     "sampled": 998
+    },
+    "mean_wave_period_based_on_first_moment": {
+     "mean_bytes": 1739921.6,
+     "sampled": 998
+    },
+    "mean_wave_period_based_on_first_moment_for_swell": {
+     "mean_bytes": 1709791.1,
+     "sampled": 998
+    },
+    "mean_wave_period_based_on_first_moment_for_wind_waves": {
+     "mean_bytes": 1825222.6,
+     "sampled": 998
+    },
+    "mean_wave_period_based_on_second_moment_for_swell": {
+     "mean_bytes": 1748820.3,
+     "sampled": 998
+    },
+    "mean_wave_period_based_on_second_moment_for_wind_waves": {
+     "mean_bytes": 1828735.8,
+     "sampled": 998
+    },
+    "mean_wave_period_of_first_swell_partition": {
+     "mean_bytes": 1684744.2,
+     "sampled": 998
+    },
+    "mean_wave_period_of_second_swell_partition": {
+     "mean_bytes": 1731451.9,
+     "sampled": 998
+    },
+    "mean_wave_period_of_third_swell_partition": {
+     "mean_bytes": 1748851.4,
+     "sampled": 998
+    },
+    "mean_zero_crossing_wave_period": {
+     "mean_bytes": 1753737.5,
+     "sampled": 998
+    },
+    "medium_cloud_cover": {
+     "mean_bytes": 2227142.2,
+     "sampled": 998
+    },
+    "minimum_2m_temperature_since_previous_post_processing": {
+     "mean_bytes": 2350880.2,
+     "sampled": 998
+    },
+    "minimum_total_precipitation_rate_since_previous_post_processing": {
+     "mean_bytes": 1353645.5,
+     "sampled": 998
+    },
+    "minimum_vertical_gradient_of_refractivity_inside_trapping_layer": {
+     "mean_bytes": 1189436.0,
+     "sampled": 998
+    },
+    "model_bathymetry": {
+     "mean_bytes": 489778.0,
+     "sampled": 998
+    },
+    "near_ir_albedo_for_diffuse_radiation": {
+     "mean_bytes": 894727.8,
+     "sampled": 998
+    },
+    "near_ir_albedo_for_direct_radiation": {
+     "mean_bytes": 897862.7,
+     "sampled": 998
+    },
+    "normalized_energy_flux_into_ocean": {
+     "mean_bytes": 1210907.5,
+     "sampled": 998
+    },
+    "normalized_energy_flux_into_waves": {
+     "mean_bytes": 1902046.1,
+     "sampled": 998
+    },
+    "normalized_stress_into_ocean": {
+     "mean_bytes": 1696651.4,
+     "sampled": 998
+    },
+    "northward_gravity_wave_surface_stress": {
+     "mean_bytes": 623010.4,
+     "sampled": 998
+    },
+    "northward_turbulent_surface_stress": {
+     "mean_bytes": 3228482.0,
+     "sampled": 998
+    },
+    "ocean_surface_stress_equivalent_10m_neutral_wind_direction": {
+     "mean_bytes": 2126802.7,
+     "sampled": 998
+    },
+    "ocean_surface_stress_equivalent_10m_neutral_wind_speed": {
+     "mean_bytes": 1954901.7,
+     "sampled": 998
+    },
+    "ozone_mass_mixing_ratio": {
+     "mean_bytes": 104030343.2,
+     "sampled": 998
+    },
+    "peak_wave_period": {
+     "mean_bytes": 1612223.1,
+     "sampled": 998
+    },
+    "period_corresponding_to_maximum_individual_wave_height": {
+     "mean_bytes": 1724487.0,
+     "sampled": 998
+    },
+    "potential_evaporation": {
+     "mean_bytes": 970443.9,
+     "sampled": 998
+    },
+    "potential_vorticity": {
+     "mean_bytes": 112708738.4,
+     "sampled": 998
+    },
+    "precipitation_type": {
+     "mean_bytes": 607049.3,
+     "sampled": 998
+    },
+    "runoff": {
+     "mean_bytes": 463233.2,
+     "sampled": 998
+    },
+    "sea_ice_cover": {
+     "mean_bytes": 314583.5,
+     "sampled": 998
+    },
+    "sea_surface_temperature": {
+     "mean_bytes": 1378921.9,
+     "sampled": 998
+    },
+    "significant_height_of_combined_wind_waves_and_swell": {
+     "mean_bytes": 1754037.9,
+     "sampled": 998
+    },
+    "significant_height_of_total_swell": {
+     "mean_bytes": 1788754.9,
+     "sampled": 998
+    },
+    "significant_height_of_wind_waves": {
+     "mean_bytes": 1864310.9,
+     "sampled": 998
+    },
+    "significant_wave_height_of_first_swell_partition": {
+     "mean_bytes": 1755969.4,
+     "sampled": 998
+    },
+    "significant_wave_height_of_second_swell_partition": {
+     "mean_bytes": 1780203.1,
+     "sampled": 998
+    },
+    "significant_wave_height_of_third_swell_partition": {
+     "mean_bytes": 1780154.1,
+     "sampled": 998
+    },
+    "skin_reservoir_content": {
+     "mean_bytes": 799392.2,
+     "sampled": 998
+    },
+    "skin_temperature": {
+     "mean_bytes": 2357737.4,
+     "sampled": 998
+    },
+    "slope_of_sub_gridscale_orography": {
+     "mean_bytes": 1211906.0,
+     "sampled": 998
+    },
+    "snow_albedo": {
+     "mean_bytes": 434720.6,
+     "sampled": 998
+    },
+    "snow_density": {
+     "mean_bytes": 456455.3,
+     "sampled": 998
+    },
+    "snow_depth": {
+     "mean_bytes": 394208.5,
+     "sampled": 998
+    },
+    "snow_evaporation": {
+     "mean_bytes": 749355.1,
+     "sampled": 998
+    },
+    "snowfall": {
+     "mean_bytes": 864098.5,
+     "sampled": 998
+    },
+    "snowmelt": {
+     "mean_bytes": 60706.0,
+     "sampled": 998
+    },
+    "soil_temperature_level_1": {
+     "mean_bytes": 2334703.9,
+     "sampled": 998
+    },
+    "soil_temperature_level_2": {
+     "mean_bytes": 2321232.4,
+     "sampled": 998
+    },
+    "soil_temperature_level_3": {
+     "mean_bytes": 2301432.2,
+     "sampled": 998
+    },
+    "soil_temperature_level_4": {
+     "mean_bytes": 2320090.6,
+     "sampled": 998
+    },
+    "soil_type": {
+     "mean_bytes": 273245.0,
+     "sampled": 998
+    },
+    "specific_cloud_ice_water_content": {
+     "mean_bytes": 21308495.8,
+     "sampled": 998
+    },
+    "specific_cloud_liquid_water_content": {
+     "mean_bytes": 18859524.0,
+     "sampled": 998
+    },
+    "specific_humidity": {
+     "mean_bytes": 103653993.5,
+     "sampled": 998
+    },
+    "standard_deviation_of_filtered_subgrid_orography": {
+     "mean_bytes": 1209857.0,
+     "sampled": 998
+    },
+    "standard_deviation_of_orography": {
+     "mean_bytes": 1250322.0,
+     "sampled": 998
+    },
+    "sub_surface_runoff": {
+     "mean_bytes": 479905.8,
+     "sampled": 998
+    },
+    "surface_latent_heat_flux": {
+     "mean_bytes": 3021784.3,
+     "sampled": 998
+    },
+    "surface_net_solar_radiation": {
+     "mean_bytes": 1676271.1,
+     "sampled": 998
+    },
+    "surface_net_solar_radiation_clear_sky": {
+     "mean_bytes": 1530862.2,
+     "sampled": 998
+    },
+    "surface_net_thermal_radiation": {
+     "mean_bytes": 3206128.7,
+     "sampled": 998
+    },
+    "surface_net_thermal_radiation_clear_sky": {
+     "mean_bytes": 2942904.2,
+     "sampled": 998
+    },
+    "surface_pressure": {
+     "mean_bytes": 2384282.3,
+     "sampled": 998
+    },
+    "surface_runoff": {
+     "mean_bytes": 154303.8,
+     "sampled": 998
+    },
+    "surface_sensible_heat_flux": {
+     "mean_bytes": 3298609.8,
+     "sampled": 998
+    },
+    "surface_solar_radiation_downward_clear_sky": {
+     "mean_bytes": 1511026.0,
+     "sampled": 998
+    },
+    "surface_solar_radiation_downwards": {
+     "mean_bytes": 1681436.8,
+     "sampled": 998
+    },
+    "surface_thermal_radiation_downward_clear_sky": {
+     "mean_bytes": 2648743.5,
+     "sampled": 998
+    },
+    "surface_thermal_radiation_downwards": {
+     "mean_bytes": 2922779.0,
+     "sampled": 998
+    },
+    "temperature": {
+     "mean_bytes": 85394109.6,
+     "sampled": 998
+    },
+    "temperature_of_snow_layer": {
+     "mean_bytes": 2176272.0,
+     "sampled": 998
+    },
+    "toa_incident_solar_radiation": {
+     "mean_bytes": 1419159.1,
+     "sampled": 998
+    },
+    "top_net_solar_radiation": {
+     "mean_bytes": 1653266.3,
+     "sampled": 998
+    },
+    "top_net_solar_radiation_clear_sky": {
+     "mean_bytes": 1481717.2,
+     "sampled": 998
+    },
+    "top_net_thermal_radiation": {
+     "mean_bytes": 2849337.1,
+     "sampled": 998
+    },
+    "top_net_thermal_radiation_clear_sky": {
+     "mean_bytes": 2569193.1,
+     "sampled": 998
+    },
+    "total_cloud_cover": {
+     "mean_bytes": 2458985.9,
+     "sampled": 998
+    },
+    "total_column_cloud_ice_water": {
+     "mean_bytes": 2234680.5,
+     "sampled": 998
+    },
+    "total_column_cloud_liquid_water": {
+     "mean_bytes": 2508439.9,
+     "sampled": 998
+    },
+    "total_column_ozone": {
+     "mean_bytes": 2491701.4,
+     "sampled": 998
+    },
+    "total_column_rain_water": {
+     "mean_bytes": 974346.1,
+     "sampled": 998
+    },
+    "total_column_snow_water": {
+     "mean_bytes": 1384546.5,
+     "sampled": 998
+    },
+    "total_column_supercooled_liquid_water": {
+     "mean_bytes": 1835676.7,
+     "sampled": 998
+    },
+    "total_column_water": {
+     "mean_bytes": 3029613.7,
+     "sampled": 998
+    },
+    "total_column_water_vapour": {
+     "mean_bytes": 3030447.0,
+     "sampled": 998
+    },
+    "total_precipitation": {
+     "mean_bytes": 1843292.5,
+     "sampled": 998
+    },
+    "total_sky_direct_solar_radiation_at_surface": {
+     "mean_bytes": 1660954.4,
+     "sampled": 998
+    },
+    "total_totals_index": {
+     "mean_bytes": 3075226.6,
+     "sampled": 998
+    },
+    "trapping_layer_base_height": {
+     "mean_bytes": 1059459.2,
+     "sampled": 998
+    },
+    "trapping_layer_top_height": {
+     "mean_bytes": 1143541.6,
+     "sampled": 998
+    },
+    "type_of_high_vegetation": {
+     "mean_bytes": 230330.0,
+     "sampled": 998
+    },
+    "type_of_low_vegetation": {
+     "mean_bytes": 303702.0,
+     "sampled": 998
+    },
+    "u_component_of_wind": {
+     "mean_bytes": 117929353.6,
+     "sampled": 998
+    },
+    "u_component_stokes_drift": {
+     "mean_bytes": 1912639.8,
+     "sampled": 998
+    },
+    "uv_visible_albedo_for_diffuse_radiation": {
+     "mean_bytes": 884497.8,
+     "sampled": 998
+    },
+    "uv_visible_albedo_for_direct_radiation": {
+     "mean_bytes": 887806.7,
+     "sampled": 998
+    },
+    "v_component_of_wind": {
+     "mean_bytes": 121581367.9,
+     "sampled": 998
+    },
+    "v_component_stokes_drift": {
+     "mean_bytes": 1938585.1,
+     "sampled": 998
+    },
+    "vertical_integral_of_divergence_of_cloud_frozen_water_flux": {
+     "mean_bytes": 3059177.6,
+     "sampled": 998
+    },
+    "vertical_integral_of_divergence_of_cloud_liquid_water_flux": {
+     "mean_bytes": 3466449.2,
+     "sampled": 998
+    },
+    "vertical_integral_of_divergence_of_geopotential_flux": {
+     "mean_bytes": 3055834.2,
+     "sampled": 998
+    },
+    "vertical_integral_of_divergence_of_kinetic_energy_flux": {
+     "mean_bytes": 3289455.6,
+     "sampled": 998
+    },
+    "vertical_integral_of_divergence_of_mass_flux": {
+     "mean_bytes": 3598076.4,
+     "sampled": 998
+    },
+    "vertical_integral_of_divergence_of_moisture_flux": {
+     "mean_bytes": 3102436.5,
+     "sampled": 998
+    },
+    "vertical_integral_of_divergence_of_ozone_flux": {
+     "mean_bytes": 3475467.4,
+     "sampled": 998
+    },
+    "vertical_integral_of_divergence_of_thermal_energy_flux": {
+     "mean_bytes": 3404491.2,
+     "sampled": 998
+    },
+    "vertical_integral_of_divergence_of_total_energy_flux": {
+     "mean_bytes": 3589297.3,
+     "sampled": 998
+    },
+    "vertical_integral_of_eastward_cloud_frozen_water_flux": {
+     "mean_bytes": 2134474.5,
+     "sampled": 998
+    },
+    "vertical_integral_of_eastward_cloud_liquid_water_flux": {
+     "mean_bytes": 2447369.2,
+     "sampled": 998
+    },
+    "vertical_integral_of_eastward_geopotential_flux": {
+     "mean_bytes": 3052443.9,
+     "sampled": 998
+    },
+    "vertical_integral_of_eastward_heat_flux": {
+     "mean_bytes": 3138302.6,
+     "sampled": 998
+    },
+    "vertical_integral_of_eastward_kinetic_energy_flux": {
+     "mean_bytes": 2817896.7,
+     "sampled": 998
+    },
+    "vertical_integral_of_eastward_mass_flux": {
+     "mean_bytes": 3129997.3,
+     "sampled": 998
+    },
+    "vertical_integral_of_eastward_ozone_flux": {
+     "mean_bytes": 2874712.2,
+     "sampled": 998
+    },
+    "vertical_integral_of_eastward_total_energy_flux": {
+     "mean_bytes": 3115906.5,
+     "sampled": 998
+    },
+    "vertical_integral_of_eastward_water_vapour_flux": {
+     "mean_bytes": 3098882.2,
+     "sampled": 998
+    },
+    "vertical_integral_of_energy_conversion": {
+     "mean_bytes": 3045133.9,
+     "sampled": 998
+    },
+    "vertical_integral_of_kinetic_energy": {
+     "mean_bytes": 3062800.5,
+     "sampled": 998
+    },
+    "vertical_integral_of_mass_of_atmosphere": {
+     "mean_bytes": 2371537.8,
+     "sampled": 998
+    },
+    "vertical_integral_of_mass_tendency": {
+     "mean_bytes": 3269291.0,
+     "sampled": 998
+    },
+    "vertical_integral_of_northward_cloud_frozen_water_flux": {
+     "mean_bytes": 2111979.8,
+     "sampled": 998
+    },
+    "vertical_integral_of_northward_cloud_liquid_water_flux": {
+     "mean_bytes": 2389169.0,
+     "sampled": 998
+    },
+    "vertical_integral_of_northward_geopotential_flux": {
+     "mean_bytes": 3224623.5,
+     "sampled": 998
+    },
+    "vertical_integral_of_northward_heat_flux": {
+     "mean_bytes": 3269932.3,
+     "sampled": 998
+    },
+    "vertical_integral_of_northward_kinetic_energy_flux": {
+     "mean_bytes": 3079496.4,
+     "sampled": 998
+    },
+    "vertical_integral_of_northward_mass_flux": {
+     "mean_bytes": 3266867.6,
+     "sampled": 998
+    },
+    "vertical_integral_of_northward_ozone_flux": {
+     "mean_bytes": 3129789.1,
+     "sampled": 998
+    },
+    "vertical_integral_of_northward_total_energy_flux": {
+     "mean_bytes": 3262111.4,
+     "sampled": 998
+    },
+    "vertical_integral_of_northward_water_vapour_flux": {
+     "mean_bytes": 3166178.7,
+     "sampled": 998
+    },
+    "vertical_integral_of_potential_and_internal_energy": {
+     "mean_bytes": 2356865.2,
+     "sampled": 998
+    },
+    "vertical_integral_of_potential_internal_and_latent_energy": {
+     "mean_bytes": 2427714.0,
+     "sampled": 998
+    },
+    "vertical_integral_of_temperature": {
+     "mean_bytes": 2391529.4,
+     "sampled": 998
+    },
+    "vertical_integral_of_thermal_energy": {
+     "mean_bytes": 2390801.9,
+     "sampled": 998
+    },
+    "vertical_integral_of_total_energy": {
+     "mean_bytes": 2427955.2,
+     "sampled": 998
+    },
+    "vertical_velocity": {
+     "mean_bytes": 124909769.9,
+     "sampled": 998
+    },
+    "vertically_integrated_moisture_divergence": {
+     "mean_bytes": 2931741.4,
+     "sampled": 998
+    },
+    "volumetric_soil_water_layer_1": {
+     "mean_bytes": 1228904.1,
+     "sampled": 998
+    },
+    "volumetric_soil_water_layer_2": {
+     "mean_bytes": 1210732.5,
+     "sampled": 998
+    },
+    "volumetric_soil_water_layer_3": {
+     "mean_bytes": 1207256.0,
+     "sampled": 998
+    },
+    "volumetric_soil_water_layer_4": {
+     "mean_bytes": 1016701.5,
+     "sampled": 998
+    },
+    "wave_spectral_directional_width": {
+     "mean_bytes": 1694601.4,
+     "sampled": 998
+    },
+    "wave_spectral_directional_width_for_swell": {
+     "mean_bytes": 1804474.9,
+     "sampled": 998
+    },
+    "wave_spectral_directional_width_for_wind_waves": {
+     "mean_bytes": 1813196.1,
+     "sampled": 998
+    },
+    "wave_spectral_kurtosis": {
+     "mean_bytes": 1702193.4,
+     "sampled": 998
+    },
+    "wave_spectral_peakedness": {
+     "mean_bytes": 1745665.7,
+     "sampled": 998
+    },
+    "wave_spectral_skewness": {
+     "mean_bytes": 1795825.9,
+     "sampled": 998
+    },
+    "zero_degree_level": {
+     "mean_bytes": 1753263.0,
+     "sampled": 998
+    }
+   },
+   "chunk_bytes_sampled": "2026-12-24T22:57:36Z",
+   "store": "ar/full_37-1h-0p25deg-chunk-1.zarr-v3",
+   "synced": "2026-12-24T22:57:36Z",
+   "zmetadata_md5": "/13huc0xq0CPx68q8vFKxg=="
+  },
+  "single-level-forecast": {
+   "attrs": {
+    "last_updated": "2026-12-16 19:40:35.358918+00:00",
+    "valid_time_start": "1940-01-01",
+    "valid_time_stop": "2026-09-30",
+    "valid_time_stop_era5t": "2026-11-30"
+   },
+   "chunk_bytes": {
+    "cp": {
+     "mean_bytes": 555254.1,
+     "sampled": 998
+    },
+    "crr": {
+     "mean_bytes": 514110.7,
+     "sampled": 998
+    },
+    "csf": {
+     "mean_bytes": 60488.7,
+     "sampled": 998
+    },
+    "csfr": {
+     "mean_bytes": 52561.8,
+     "sampled": 998
+    },
+    "es": {
+     "mean_bytes": 246003.9,
+     "sampled": 998
+    },
+    "gwd": {
+     "mean_bytes": 312879.1,
+     "sampled": 998
+    },
+    "lsf": {
+     "mean_bytes": 193092.4,
+     "sampled": 998
+    },
+    "lsp": {
+     "mean_bytes": 553382.1,
+     "sampled": 998
+    },
+    "lspf": {
+     "mean_bytes": 879852.4,
+     "sampled": 998
+    },
+    "lsrr": {
+     "mean_bytes": 450531.7,
+     "sampled": 998
+    },
+    "lssfr": {
+     "mean_bytes": 202295.9,
+     "sampled": 998
+    },
+    "ptype": {
+     "mean_bytes": 234433.0,
+     "sampled": 998
+    },
+    "rsn": {
+     "mean_bytes": 151065.0,
+     "sampled": 998
+    },
+    "sd": {
+     "mean_bytes": 193904.4,
+     "sampled": 998
+    },
+    "sf": {
+     "mean_bytes": 199266.2,
+     "sampled": 998
+    },
+    "smlt": {
+     "mean_bytes": 20380.9,
+     "sampled": 998
+    },
+    "ssrd": {
+     "mean_bytes": 590278.7,
+     "sampled": 998
+    },
+    "str": {
+     "mean_bytes": 1237465.9,
+     "sampled": 998
+    },
+    "strd": {
+     "mean_bytes": 1038477.1,
+     "sampled": 998
+    },
+    "tp": {
+     "mean_bytes": 673252.3,
+     "sampled": 998
+    },
+    "ttr": {
+     "mean_bytes": 1041346.7,
+     "sampled": 998
+    }
+   },
+   "chunk_bytes_sampled": "2026-12-24T22:57:38Z",
+   "store": "co/single-level-forecast.zarr-v2",
+   "synced": "2026-12-24T22:57:38Z",
+   "zmetadata_md5": "nOGcrwDSq/yuNu/e6SrPrQ=="
+  },
+  "single-level-reanalysis": {
+   "attrs": {
+    "last_updated": "2026-12-16 19:45:14.404557+00:00",
+    "valid_time_start": "1940-01-01",
+    "valid_time_stop": "2026-09-30",
+    "valid_time_stop_era5t": "2026-11-30"
+   },
+   "chunk_bytes": {
+    "cape": {
+     "mean_bytes": 793787.6,
+     "sampled": 998
+    },
+    "d2m": {
+     "mean_bytes": 1060592.6,
+     "sampled": 998
+    },
+    "hcc": {
+     "mean_bytes": 674273.4,
+     "sampled": 998
+    },
+    "istl1": {
+     "mean_bytes": 71151.4,
+     "sampled": 998
+    },
+    "istl2": {
+     "mean_bytes": 71981.0,
+     "sampled": 998
+    },
+    "istl3": {
+     "mean_bytes": 70860.5,
+     "sampled": 998
+    },
+    "istl4": {
+     "mean_bytes": 68296.3,
+     "sampled": 998
+    },
+    "lcc": {
+     "mean_bytes": 1057632.5,
+     "sampled": 998
+    },
+    "mcc": {
+     "mean_bytes": 851083.4,
+     "sampled": 998
+    },
+    "msl": {
+     "mean_bytes": 1156211.1,
+     "sampled": 998
+    },
+    "p79.162": {
+     "mean_bytes": 1564391.1,
+     "sampled": 998
+    },
+    "p80.162": {
+     "mean_bytes": 1520426.7,
+     "sampled": 998
+    },
+    "siconc": {
+     "mean_bytes": 108755.8,
+     "sampled": 998
+    },
+    "skt": {
+     "mean_bytes": 1039887.0,
+     "sampled": 998
+    },
+    "sp": {
+     "mean_bytes": 1019438.6,
+     "sampled": 998
+    },
+    "sst": {
+     "mean_bytes": 881662.1,
+     "sampled": 998
+    },
+    "stl1": {
+     "mean_bytes": 1028181.5,
+     "sampled": 998
+    },
+    "stl2": {
+     "mean_bytes": 1020710.5,
+     "sampled": 998
+    },
+    "stl3": {
+     "mean_bytes": 1015079.5,
+     "sampled": 998
+    },
+    "stl4": {
+     "mean_bytes": 1018783.3,
+     "sampled": 998
+    },
+    "swvl1": {
+     "mean_bytes": 489350.4,
+     "sampled": 998
+    },
+    "swvl2": {
+     "mean_bytes": 473869.4,
+     "sampled": 998
+    },
+    "swvl3": {
+     "mean_bytes": 473047.6,
+     "sampled": 998
+    },
+    "swvl4": {
+     "mean_bytes": 383284.0,
+     "sampled": 998
+    },
+    "t2m": {
+     "mean_bytes": 1040596.7,
+     "sampled": 998
+    },
+    "tcc": {
+     "mean_bytes": 973476.9,
+     "sampled": 998
+    },
+    "tciw": {
+     "mean_bytes": 769133.8,
+     "sampled": 998
+    },
+    "tclw": {
+     "mean_bytes": 1009891.9,
+     "sampled": 998
+    },
+    "tcrw": {
+     "mean_bytes": 440767.5,
+     "sampled": 998
+    },
+    "tcsw": {
+     "mean_bytes": 489648.7,
+     "sampled": 998
+    },
+    "tcw": {
+     "mean_bytes": 1218554.4,
+     "sampled": 998
+    },
+    "tcwv": {
+     "mean_bytes": 1216325.7,
+     "sampled": 998
+    },
+    "tsn": {
+     "mean_bytes": 916581.1,
+     "sampled": 998
+    },
+    "u10": {
+     "mean_bytes": 1383221.3,
+     "sampled": 998
+    },
+    "u100": {
+     "mean_bytes": 1385194.5,
+     "sampled": 998
+    },
+    "v10": {
+     "mean_bytes": 1406018.1,
+     "sampled": 998
+    },
+    "v100": {
+     "mean_bytes": 1413424.6,
+     "sampled": 998
+    },
+    "z": {
+     "mean_bytes": 1681600.0,
+     "sampled": 998
+    }
+   },
+   "chunk_bytes_sampled": "2026-12-24T22:57:38Z",
+   "store": "co/single-level-reanalysis.zarr-v2",
+   "synced": "2026-12-24T22:57:38Z",
+   "zmetadata_md5": "TAWvObmyNo+7y1xro0wW0A=="
+  },
+  "single-level-surface": {
+   "attrs": {
+    "last_updated": "2026-12-16 19:21:12.288963+00:00",
+    "valid_time_start": "1940-01-01",
+    "valid_time_stop": "2026-09-30",
+    "valid_time_stop_era5t": "2026-11-30"
+   },
+   "chunk_bytes": {
+    "lnsp": {
+     "mean_bytes": 1570508.5,
+     "sampled": 998
+    },
+    "z": {
+     "mean_bytes": 1571312.0,
+     "sampled": 998
+    }
+   },
+   "chunk_bytes_sampled": "2026-12-24T22:57:39Z",
+   "store": "co/single-level-surface.zarr-v2",
+   "synced": "2026-12-24T22:57:39Z",
+   "zmetadata_md5": "W0KWCyxGxjsDjVEv/rpcOQ=="
+  }
+ },
+ "stores_seen": [
+  "ar/1959-2022-1h-240x121_equiangular_with_poles_conservative.zarr",
+  "ar/1959-2022-1h-360x181_equiangular_with_poles_conservative.zarr",
+  "ar/1959-2022-6h-128x64_equiangular_conservative.zarr",
+  "ar/1959-2022-6h-128x64_equiangular_with_poles_conservative.zarr",
+  "ar/1959-2022-6h-1440x721.zarr",
+  "ar/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr",
+  "ar/1959-2022-6h-512x256_equiangular_conservative.zarr",
+  "ar/1959-2022-6h-64x32_equiangular_conservative.zarr",
+  "ar/1959-2022-6h-64x32_equiangular_with_poles_conservative.zarr",
+  "ar/1959-2022-full_37-1h-0p25deg-chunk-1.zarr-v2",
+  "ar/1959-2022-full_37-6h-0p25deg-chunk-1.zarr-v2",
+  "ar/1959-2022-full_37-6h-0p25deg_derived.zarr",
+  "ar/1959-2022-wb13-6h-0p25deg-chunk-1.zarr-v2",
+  "ar/1959-2023_01_10-6h-64x32_equiangular_conservative.zarr",
+  "ar/1959-2023_01_10-full_37-1h-0p25deg-chunk-1.zarr",
+  "ar/1959-2023_01_10-full_37-1h-1440x721.zarr",
+  "ar/full_37-1h-0p25deg-chunk-1.zarr-v3",
+  "ar/model-level-1h-0p25deg.zarr-v1",
+  "ar/model-level-1h-0p25deg.zarr-v2",
+  "co/model-level-moisture.zarr",
+  "co/model-level-moisture.zarr-v2",
+  "co/model-level-wind.zarr",
+  "co/model-level-wind.zarr-v2",
+  "co/single-level-forecast.zarr",
+  "co/single-level-forecast.zarr-v2",
+  "co/single-level-reanalysis.zarr",
+  "co/single-level-reanalysis.zarr-v2",
+  "co/single-level-surface.zarr",
+  "co/single-level-surface.zarr-v2"
+ ]
+}

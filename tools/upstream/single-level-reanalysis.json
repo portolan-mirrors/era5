@@ -1,0 +1,1226 @@
+{
+ "arrays": {
+  "cape": {
+   "attrs": {
+    "GRIB_gridType": "reduced_gg",
+    "GRIB_paramId": 59,
+    "GRIB_shortName": "cape",
+    "GRIB_stepType": "instant",
+    "long_name": "Convective available potential energy",
+    "standard_name": "unknown",
+    "units": "J kg**-1"
+   },
+   "chunks": [
+    1,
+    542080
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "values"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    542080
+   ]
+  },
+  "d2m": {
+   "attrs": {
+    "GRIB_gridType": "reduced_gg",
+    "GRIB_paramId": 168,
+    "GRIB_shortName": "2d",
+    "GRIB_stepType": "instant",
+    "long_name": "2 metre dewpoint temperature",
+    "standard_name": "unknown",
+    "units": "K"
+   },
+   "chunks": [
+    1,
+    542080
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "values"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    542080
+   ]
+  },
+  "depthBelowLandLayer": {
+   "attrs": {
+    "long_name": "soil depth",
+    "standard_name": "depth",
+    "units": "m"
+   },
+   "chunks": [],
+   "compressor": null,
+   "dims": [],
+   "dtype": "<f8",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": []
+  },
+  "entireAtmosphere": {
+   "attrs": {
+    "long_name": "original GRIB coordinate for key: level(entireAtmosphere)",
+    "units": "1"
+   },
+   "chunks": [],
+   "compressor": null,
+   "dims": [],
+   "dtype": "<f8",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": []
+  },
+  "hcc": {
+   "attrs": {
+    "GRIB_gridType": "reduced_gg",
+    "GRIB_paramId": 188,
+    "GRIB_shortName": "hcc",
+    "GRIB_stepType": "instant",
+    "long_name": "High cloud cover",
+    "standard_name": "unknown",
+    "units": "(0 - 1)"
+   },
+   "chunks": [
+    1,
+    542080
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "values"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    542080
+   ]
+  },
+  "istl1": {
+   "attrs": {
+    "GRIB_gridType": "reduced_gg",
+    "GRIB_paramId": 35,
+    "GRIB_shortName": "istl1",
+    "GRIB_stepType": "instant",
+    "long_name": "Ice temperature layer 1",
+    "standard_name": "unknown",
+    "units": "K"
+   },
+   "chunks": [
+    1,
+    542080
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "values"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    542080
+   ]
+  },
+  "istl2": {
+   "attrs": {
+    "GRIB_gridType": "reduced_gg",
+    "GRIB_paramId": 36,
+    "GRIB_shortName": "istl2",
+    "GRIB_stepType": "instant",
+    "long_name": "Ice temperature layer 2",
+    "standard_name": "unknown",
+    "units": "K"
+   },
+   "chunks": [
+    1,
+    542080
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "values"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    542080
+   ]
+  },
+  "istl3": {
+   "attrs": {
+    "GRIB_gridType": "reduced_gg",
+    "GRIB_paramId": 37,
+    "GRIB_shortName": "istl3",
+    "GRIB_stepType": "instant",
+    "long_name": "Ice temperature layer 3",
+    "standard_name": "unknown",
+    "units": "K"
+   },
+   "chunks": [
+    1,
+    542080
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "values"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    542080
+   ]
+  },
+  "istl4": {
+   "attrs": {
+    "GRIB_gridType": "reduced_gg",
+    "GRIB_paramId": 38,
+    "GRIB_shortName": "istl4",
+    "GRIB_stepType": "instant",
+    "long_name": "Ice temperature layer 4",
+    "standard_name": "unknown",
+    "units": "K"
+   },
+   "chunks": [
+    1,
+    542080
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "values"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    542080
+   ]
+  },
+  "latitude": {
+   "attrs": {
+    "long_name": "latitude",
+    "standard_name": "latitude",
+    "units": "degrees_north"
+   },
+   "chunks": [
+    542080
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "values"
+   ],
+   "dtype": "<f8",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    542080
+   ]
+  },
+  "lcc": {
+   "attrs": {
+    "GRIB_gridType": "reduced_gg",
+    "GRIB_paramId": 186,
+    "GRIB_shortName": "lcc",
+    "GRIB_stepType": "instant",
+    "long_name": "Low cloud cover",
+    "standard_name": "unknown",
+    "units": "(0 - 1)"
+   },
+   "chunks": [
+    1,
+    542080
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "values"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    542080
+   ]
+  },
+  "longitude": {
+   "attrs": {
+    "long_name": "longitude",
+    "standard_name": "longitude",
+    "units": "degrees_east"
+   },
+   "chunks": [
+    542080
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "values"
+   ],
+   "dtype": "<f8",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    542080
+   ]
+  },
+  "mcc": {
+   "attrs": {
+    "GRIB_gridType": "reduced_gg",
+    "GRIB_paramId": 187,
+    "GRIB_shortName": "mcc",
+    "GRIB_stepType": "instant",
+    "long_name": "Medium cloud cover",
+    "standard_name": "unknown",
+    "units": "(0 - 1)"
+   },
+   "chunks": [
+    1,
+    542080
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "values"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    542080
+   ]
+  },
+  "msl": {
+   "attrs": {
+    "GRIB_gridType": "reduced_gg",
+    "GRIB_paramId": 151,
+    "GRIB_shortName": "msl",
+    "GRIB_stepType": "instant",
+    "long_name": "Mean sea level pressure",
+    "standard_name": "air_pressure_at_mean_sea_level",
+    "units": "Pa"
+   },
+   "chunks": [
+    1,
+    542080
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "values"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    542080
+   ]
+  },
+  "number": {
+   "attrs": {
+    "long_name": "ensemble member numerical id",
+    "standard_name": "realization",
+    "units": "1"
+   },
+   "chunks": [],
+   "compressor": null,
+   "dims": [],
+   "dtype": "<i8",
+   "fill_value": null,
+   "order": "C",
+   "shape": []
+  },
+  "p79.162": {
+   "attrs": {
+    "GRIB_gridType": "reduced_gg",
+    "GRIB_paramId": 162079,
+    "GRIB_shortName": "vilwd",
+    "GRIB_stepType": "instant",
+    "long_name": "Vertical integral of divergence of cloud liquid water flux",
+    "standard_name": "unknown",
+    "units": "kg m**-2 s**-1"
+   },
+   "chunks": [
+    1,
+    542080
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "values"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    542080
+   ]
+  },
+  "p80.162": {
+   "attrs": {
+    "GRIB_gridType": "reduced_gg",
+    "GRIB_paramId": 162080,
+    "GRIB_shortName": "viiwd",
+    "GRIB_stepType": "instant",
+    "long_name": "Vertical integral of divergence of cloud frozen water flux",
+    "standard_name": "unknown",
+    "units": "kg m**-2 s**-1"
+   },
+   "chunks": [
+    1,
+    542080
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "values"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    542080
+   ]
+  },
+  "siconc": {
+   "attrs": {
+    "GRIB_gridType": "reduced_gg",
+    "GRIB_paramId": 31,
+    "GRIB_shortName": "ci",
+    "GRIB_stepType": "instant",
+    "long_name": "Sea ice area fraction",
+    "standard_name": "sea_ice_area_fraction",
+    "units": "(0 - 1)"
+   },
+   "chunks": [
+    1,
+    542080
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "values"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    542080
+   ]
+  },
+  "skt": {
+   "attrs": {
+    "GRIB_gridType": "reduced_gg",
+    "GRIB_paramId": 235,
+    "GRIB_shortName": "skt",
+    "GRIB_stepType": "instant",
+    "long_name": "Skin temperature",
+    "standard_name": "unknown",
+    "units": "K"
+   },
+   "chunks": [
+    1,
+    542080
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "values"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    542080
+   ]
+  },
+  "sp": {
+   "attrs": {
+    "GRIB_gridType": "reduced_gg",
+    "GRIB_paramId": 134,
+    "GRIB_shortName": "sp",
+    "GRIB_stepType": "instant",
+    "long_name": "Surface pressure",
+    "standard_name": "surface_air_pressure",
+    "units": "Pa"
+   },
+   "chunks": [
+    1,
+    542080
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "values"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    542080
+   ]
+  },
+  "sst": {
+   "attrs": {
+    "GRIB_gridType": "reduced_gg",
+    "GRIB_paramId": 34,
+    "GRIB_shortName": "sst",
+    "GRIB_stepType": "instant",
+    "long_name": "Sea surface temperature",
+    "standard_name": "unknown",
+    "units": "K"
+   },
+   "chunks": [
+    1,
+    542080
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "values"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    542080
+   ]
+  },
+  "step": {
+   "attrs": {
+    "long_name": "time since forecast_reference_time",
+    "standard_name": "forecast_period",
+    "units": "days"
+   },
+   "chunks": [],
+   "compressor": null,
+   "dims": [],
+   "dtype": "<i8",
+   "fill_value": null,
+   "order": "C",
+   "shape": []
+  },
+  "stl1": {
+   "attrs": {
+    "GRIB_gridType": "reduced_gg",
+    "GRIB_paramId": 139,
+    "GRIB_shortName": "stl1",
+    "GRIB_stepType": "instant",
+    "long_name": "Soil temperature level 1",
+    "standard_name": "surface_temperature",
+    "units": "K"
+   },
+   "chunks": [
+    1,
+    542080
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "values"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    542080
+   ]
+  },
+  "stl2": {
+   "attrs": {
+    "GRIB_gridType": "reduced_gg",
+    "GRIB_paramId": 170,
+    "GRIB_shortName": "stl2",
+    "GRIB_stepType": "instant",
+    "long_name": "Soil temperature level 2",
+    "standard_name": "unknown",
+    "units": "K"
+   },
+   "chunks": [
+    1,
+    542080
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "values"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    542080
+   ]
+  },
+  "stl3": {
+   "attrs": {
+    "GRIB_gridType": "reduced_gg",
+    "GRIB_paramId": 183,
+    "GRIB_shortName": "stl3",
+    "GRIB_stepType": "instant",
+    "long_name": "Soil temperature level 3",
+    "standard_name": "unknown",
+    "units": "K"
+   },
+   "chunks": [
+    1,
+    542080
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "values"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    542080
+   ]
+  },
+  "stl4": {
+   "attrs": {
+    "GRIB_gridType": "reduced_gg",
+    "GRIB_paramId": 236,
+    "GRIB_shortName": "stl4",
+    "GRIB_stepType": "instant",
+    "long_name": "Soil temperature level 4",
+    "standard_name": "unknown",
+    "units": "K"
+   },
+   "chunks": [
+    1,
+    542080
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "values"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    542080
+   ]
+  },
+  "surface": {
+   "attrs": {
+    "long_name": "original GRIB coordinate for key: level(surface)",
+    "units": "1"
+   },
+   "chunks": [],
+   "compressor": null,
+   "dims": [],
+   "dtype": "<f8",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": []
+  },
+  "swvl1": {
+   "attrs": {
+    "GRIB_gridType": "reduced_gg",
+    "GRIB_paramId": 39,
+    "GRIB_shortName": "swvl1",
+    "GRIB_stepType": "instant",
+    "long_name": "Volumetric soil water layer 1",
+    "standard_name": "unknown",
+    "units": "m**3 m**-3"
+   },
+   "chunks": [
+    1,
+    542080
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "values"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    542080
+   ]
+  },
+  "swvl2": {
+   "attrs": {
+    "GRIB_gridType": "reduced_gg",
+    "GRIB_paramId": 40,
+    "GRIB_shortName": "swvl2",
+    "GRIB_stepType": "instant",
+    "long_name": "Volumetric soil water layer 2",
+    "standard_name": "unknown",
+    "units": "m**3 m**-3"
+   },
+   "chunks": [
+    1,
+    542080
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "values"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    542080
+   ]
+  },
+  "swvl3": {
+   "attrs": {
+    "GRIB_gridType": "reduced_gg",
+    "GRIB_paramId": 41,
+    "GRIB_shortName": "swvl3",
+    "GRIB_stepType": "instant",
+    "long_name": "Volumetric soil water layer 3",
+    "standard_name": "unknown",
+    "units": "m**3 m**-3"
+   },
+   "chunks": [
+    1,
+    542080
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "values"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    542080
+   ]
+  },
+  "swvl4": {
+   "attrs": {
+    "GRIB_gridType": "reduced_gg",
+    "GRIB_paramId": 42,
+    "GRIB_shortName": "swvl4",
+    "GRIB_stepType": "instant",
+    "long_name": "Volumetric soil water layer 4",
+    "standard_name": "unknown",
+    "units": "m**3 m**-3"
+   },
+   "chunks": [
+    1,
+    542080
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "values"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    542080
+   ]
+  },
+  "t2m": {
+   "attrs": {
+    "GRIB_gridType": "reduced_gg",
+    "GRIB_paramId": 167,
+    "GRIB_shortName": "2t",
+    "GRIB_stepType": "instant",
+    "long_name": "2 metre temperature",
+    "standard_name": "unknown",
+    "units": "K"
+   },
+   "chunks": [
+    1,
+    542080
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "values"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    542080
+   ]
+  },
+  "tcc": {
+   "attrs": {
+    "GRIB_gridType": "reduced_gg",
+    "GRIB_paramId": 164,
+    "GRIB_shortName": "tcc",
+    "GRIB_stepType": "instant",
+    "long_name": "Total cloud cover",
+    "standard_name": "cloud_area_fraction",
+    "units": "(0 - 1)"
+   },
+   "chunks": [
+    1,
+    542080
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "values"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    542080
+   ]
+  },
+  "tciw": {
+   "attrs": {
+    "GRIB_gridType": "reduced_gg",
+    "GRIB_paramId": 79,
+    "GRIB_shortName": "tciw",
+    "GRIB_stepType": "instant",
+    "long_name": "Total column cloud ice water",
+    "standard_name": "unknown",
+    "units": "kg m**-2"
+   },
+   "chunks": [
+    1,
+    542080
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "values"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    542080
+   ]
+  },
+  "tclw": {
+   "attrs": {
+    "GRIB_gridType": "reduced_gg",
+    "GRIB_paramId": 78,
+    "GRIB_shortName": "tclw",
+    "GRIB_stepType": "instant",
+    "long_name": "Total column cloud liquid water",
+    "standard_name": "unknown",
+    "units": "kg m**-2"
+   },
+   "chunks": [
+    1,
+    542080
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "values"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    542080
+   ]
+  },
+  "tcrw": {
+   "attrs": {
+    "GRIB_gridType": "reduced_gg",
+    "GRIB_paramId": 228089,
+    "GRIB_shortName": "tcrw",
+    "GRIB_stepType": "instant",
+    "long_name": "Total column rain water",
+    "standard_name": "unknown",
+    "units": "kg m**-2"
+   },
+   "chunks": [
+    1,
+    542080
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "values"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    542080
+   ]
+  },
+  "tcsw": {
+   "attrs": {
+    "GRIB_gridType": "reduced_gg",
+    "GRIB_paramId": 228090,
+    "GRIB_shortName": "tcsw",
+    "GRIB_stepType": "instant",
+    "long_name": "Total column snow water",
+    "standard_name": "unknown",
+    "units": "kg m**-2"
+   },
+   "chunks": [
+    1,
+    542080
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "values"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    542080
+   ]
+  },
+  "tcw": {
+   "attrs": {
+    "GRIB_gridType": "reduced_gg",
+    "GRIB_paramId": 136,
+    "GRIB_shortName": "tcw",
+    "GRIB_stepType": "instant",
+    "long_name": "Total column water",
+    "standard_name": "unknown",
+    "units": "kg m**-2"
+   },
+   "chunks": [
+    1,
+    542080
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "values"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    542080
+   ]
+  },
+  "tcwv": {
+   "attrs": {
+    "GRIB_gridType": "reduced_gg",
+    "GRIB_paramId": 137,
+    "GRIB_shortName": "tcwv",
+    "GRIB_stepType": "instant",
+    "long_name": "Total column water vapour",
+    "standard_name": "lwe_thickness_of_atmosphere_mass_content_of_water_vapor",
+    "units": "kg m**-2"
+   },
+   "chunks": [
+    1,
+    542080
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "values"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    542080
+   ]
+  },
+  "time": {
+   "attrs": {
+    "calendar": "proleptic_gregorian",
+    "long_name": "initial time of forecast",
+    "standard_name": "forecast_reference_time",
+    "units": "hours since 1900-01-01"
+   },
+   "chunks": [
+    1323648
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time"
+   ],
+   "dtype": "<i8",
+   "fill_value": null,
+   "order": "C",
+   "shape": [
+    1323648
+   ]
+  },
+  "tsn": {
+   "attrs": {
+    "GRIB_gridType": "reduced_gg",
+    "GRIB_paramId": 238,
+    "GRIB_shortName": "tsn",
+    "GRIB_stepType": "instant",
+    "long_name": "Temperature of snow layer",
+    "standard_name": "temperature_in_surface_snow",
+    "units": "K"
+   },
+   "chunks": [
+    1,
+    542080
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "values"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    542080
+   ]
+  },
+  "u10": {
+   "attrs": {
+    "GRIB_gridType": "reduced_gg",
+    "GRIB_paramId": 165,
+    "GRIB_shortName": "10u",
+    "GRIB_stepType": "instant",
+    "long_name": "10 metre U wind component",
+    "standard_name": "unknown",
+    "units": "m s**-1"
+   },
+   "chunks": [
+    1,
+    542080
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "values"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    542080
+   ]
+  },
+  "u100": {
+   "attrs": {
+    "GRIB_gridType": "reduced_gg",
+    "GRIB_paramId": 228246,
+    "GRIB_shortName": "100u",
+    "GRIB_stepType": "instant",
+    "long_name": "100 metre U wind component",
+    "standard_name": "unknown",
+    "units": "m s**-1"
+   },
+   "chunks": [
+    1,
+    542080
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "values"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    542080
+   ]
+  },
+  "v10": {
+   "attrs": {
+    "GRIB_gridType": "reduced_gg",
+    "GRIB_paramId": 166,
+    "GRIB_shortName": "10v",
+    "GRIB_stepType": "instant",
+    "long_name": "10 metre V wind component",
+    "standard_name": "unknown",
+    "units": "m s**-1"
+   },
+   "chunks": [
+    1,
+    542080
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "values"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    542080
+   ]
+  },
+  "v100": {
+   "attrs": {
+    "GRIB_gridType": "reduced_gg",
+    "GRIB_paramId": 228247,
+    "GRIB_shortName": "100v",
+    "GRIB_stepType": "instant",
+    "long_name": "100 metre V wind component",
+    "standard_name": "unknown",
+    "units": "m s**-1"
+   },
+   "chunks": [
+    1,
+    542080
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "values"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    542080
+   ]
+  },
+  "valid_time": {
+   "attrs": {
+    "calendar": "proleptic_gregorian",
+    "long_name": "time",
+    "standard_name": "time",
+    "units": "hours since 1900-01-01"
+   },
+   "chunks": [
+    1323648
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time"
+   ],
+   "dtype": "<i8",
+   "fill_value": null,
+   "order": "C",
+   "shape": [
+    1323648
+   ]
+  },
+  "z": {
+   "attrs": {
+    "GRIB_gridType": "reduced_gg",
+    "GRIB_paramId": 129,
+    "GRIB_shortName": "z",
+    "GRIB_stepType": "instant",
+    "long_name": "Geopotential",
+    "standard_name": "geopotential",
+    "units": "m**2 s**-2"
+   },
+   "chunks": [
+    1,
+    542080
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "values"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    542080
+   ]
+  }
+ },
+ "data_vars": [
+  "cape",
+  "d2m",
+  "hcc",
+  "istl1",
+  "istl2",
+  "istl3",
+  "istl4",
+  "lcc",
+  "mcc",
+  "msl",
+  "p79.162",
+  "p80.162",
+  "siconc",
+  "skt",
+  "sp",
+  "sst",
+  "stl1",
+  "stl2",
+  "stl3",
+  "stl4",
+  "swvl1",
+  "swvl2",
+  "swvl3",
+  "swvl4",
+  "t2m",
+  "tcc",
+  "tciw",
+  "tclw",
+  "tcrw",
+  "tcsw",
+  "tcw",
+  "tcwv",
+  "tsn",
+  "u10",
+  "u100",
+  "v10",
+  "v100",
+  "z"
+ ],
+ "dims": {
+  "time": 1323648,
+  "values": 542080
+ },
+ "static_vars": [],
+ "zarr_format": 2
+}

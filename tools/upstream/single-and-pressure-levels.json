@@ -1,0 +1,7528 @@
+{
+ "arrays": {
+  "100m_u_component_of_wind": {
+   "attrs": {
+    "long_name": "100 metre U wind component",
+    "short_name": "u100",
+    "units": "m s**-1"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "100m_v_component_of_wind": {
+   "attrs": {
+    "long_name": "100 metre V wind component",
+    "short_name": "v100",
+    "units": "m s**-1"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "10m_u_component_of_neutral_wind": {
+   "attrs": {
+    "long_name": "Neutral wind at 10 m u-component",
+    "short_name": "u10n",
+    "units": "m s**-1"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "10m_u_component_of_wind": {
+   "attrs": {
+    "long_name": "10 metre U wind component",
+    "short_name": "u10",
+    "units": "m s**-1"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "10m_v_component_of_neutral_wind": {
+   "attrs": {
+    "long_name": "Neutral wind at 10 m v-component",
+    "short_name": "v10n",
+    "units": "m s**-1"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "10m_v_component_of_wind": {
+   "attrs": {
+    "long_name": "10 metre V wind component",
+    "short_name": "v10",
+    "units": "m s**-1"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "10m_wind_gust_since_previous_post_processing": {
+   "attrs": {
+    "long_name": "10 metre wind gust since previous post-processing",
+    "short_name": "fg10",
+    "units": "m s**-1"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "2m_dewpoint_temperature": {
+   "attrs": {
+    "long_name": "2 metre dewpoint temperature",
+    "short_name": "d2m",
+    "units": "K"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "2m_temperature": {
+   "attrs": {
+    "long_name": "2 metre temperature",
+    "short_name": "t2m",
+    "units": "K"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "air_density_over_the_oceans": {
+   "attrs": {
+    "long_name": "Air density over the oceans",
+    "short_name": "p140209",
+    "units": "kg m**-3"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "angle_of_sub_gridscale_orography": {
+   "attrs": {
+    "long_name": "Angle of sub-gridscale orography",
+    "short_name": "anor",
+    "units": "radians"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "anisotropy_of_sub_gridscale_orography": {
+   "attrs": {
+    "long_name": "Anisotropy of sub-gridscale orography",
+    "short_name": "isor",
+    "units": "~"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "benjamin_feir_index": {
+   "attrs": {
+    "long_name": "Benjamin-Feir index",
+    "short_name": "bfi",
+    "units": "dimensionless"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "boundary_layer_dissipation": {
+   "attrs": {
+    "long_name": "Boundary layer dissipation",
+    "short_name": "bld",
+    "standard_name": "kinetic_energy_dissipation_in_atmosphere_boundary_layer",
+    "units": "J m**-2"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "boundary_layer_height": {
+   "attrs": {
+    "long_name": "Boundary layer height",
+    "short_name": "blh",
+    "units": "m"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "charnock": {
+   "attrs": {
+    "long_name": "Charnock",
+    "short_name": "chnk",
+    "units": "~"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "clear_sky_direct_solar_radiation_at_surface": {
+   "attrs": {
+    "long_name": "Clear-sky direct solar radiation at surface",
+    "short_name": "cdir",
+    "units": "J m**-2"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "cloud_base_height": {
+   "attrs": {
+    "long_name": "Cloud base height",
+    "short_name": "cbh",
+    "units": "m"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "coefficient_of_drag_with_waves": {
+   "attrs": {
+    "long_name": "Coefficient of drag with waves",
+    "short_name": "cdww",
+    "units": "dimensionless"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "convective_available_potential_energy": {
+   "attrs": {
+    "long_name": "Convective available potential energy",
+    "short_name": "cape",
+    "units": "J kg**-1"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "convective_inhibition": {
+   "attrs": {
+    "long_name": "Convective inhibition",
+    "short_name": "cin",
+    "units": "J kg**-1"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "convective_precipitation": {
+   "attrs": {
+    "long_name": "Convective precipitation",
+    "short_name": "cp",
+    "standard_name": "lwe_thickness_of_convective_precipitation_amount",
+    "units": "m"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "convective_rain_rate": {
+   "attrs": {
+    "long_name": "Convective rain rate",
+    "short_name": "crr",
+    "units": "kg m**-2 s**-1"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "convective_snowfall": {
+   "attrs": {
+    "long_name": "Convective snowfall",
+    "short_name": "csf",
+    "units": "m of water equivalent"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "convective_snowfall_rate_water_equivalent": {
+   "attrs": {
+    "long_name": "Convective snowfall rate water equivalent",
+    "short_name": "csfr",
+    "units": "kg m**-2 s**-1"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "downward_uv_radiation_at_the_surface": {
+   "attrs": {
+    "long_name": "Downward UV radiation at the surface",
+    "short_name": "uvb",
+    "units": "J m**-2"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "duct_base_height": {
+   "attrs": {
+    "long_name": "Duct base height",
+    "short_name": "dctb",
+    "units": "m"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "eastward_gravity_wave_surface_stress": {
+   "attrs": {
+    "long_name": "Eastward gravity wave surface stress",
+    "short_name": "lgws",
+    "units": "N m**-2 s"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "eastward_turbulent_surface_stress": {
+   "attrs": {
+    "long_name": "Eastward turbulent surface stress",
+    "short_name": "ewss",
+    "standard_name": "surface_downward_eastward_stress",
+    "units": "N m**-2 s"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "evaporation": {
+   "attrs": {
+    "long_name": "Evaporation",
+    "short_name": "e",
+    "standard_name": "lwe_thickness_of_water_evaporation_amount",
+    "units": "m of water equivalent"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "forecast_albedo": {
+   "attrs": {
+    "long_name": "Forecast albedo",
+    "short_name": "fal",
+    "units": "(0 - 1)"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "forecast_logarithm_of_surface_roughness_for_heat": {
+   "attrs": {
+    "long_name": "Forecast logarithm of surface roughness for heat",
+    "short_name": "flsr",
+    "units": "~"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "forecast_surface_roughness": {
+   "attrs": {
+    "long_name": "Forecast surface roughness",
+    "short_name": "fsr",
+    "units": "m"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "fraction_of_cloud_cover": {
+   "attrs": {
+    "long_name": "Fraction of cloud cover",
+    "short_name": "cc",
+    "units": "(0 - 1)"
+   },
+   "chunks": [
+    1,
+    37,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "level",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    37,
+    721,
+    1440
+   ]
+  },
+  "free_convective_velocity_over_the_oceans": {
+   "attrs": {
+    "long_name": "Free convective velocity over the oceans",
+    "short_name": "p140208",
+    "units": "m s**-1"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "friction_velocity": {
+   "attrs": {
+    "long_name": "Friction velocity",
+    "short_name": "zust",
+    "units": "m s**-1"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "geopotential": {
+   "attrs": {
+    "long_name": "Geopotential",
+    "short_name": "z",
+    "standard_name": "geopotential",
+    "units": "m**2 s**-2"
+   },
+   "chunks": [
+    1,
+    37,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "level",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    37,
+    721,
+    1440
+   ]
+  },
+  "geopotential_at_surface": {
+   "attrs": {
+    "long_name": "Geopotential",
+    "short_name": "z",
+    "standard_name": "geopotential",
+    "units": "m**2 s**-2"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "gravity_wave_dissipation": {
+   "attrs": {
+    "long_name": "Gravity wave dissipation",
+    "short_name": "gwd",
+    "units": "J m**-2"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "high_cloud_cover": {
+   "attrs": {
+    "long_name": "High cloud cover",
+    "short_name": "hcc",
+    "units": "(0 - 1)"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "high_vegetation_cover": {
+   "attrs": {
+    "long_name": "High vegetation cover",
+    "short_name": "cvh",
+    "units": "(0 - 1)"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "ice_temperature_layer_1": {
+   "attrs": {
+    "long_name": "Ice temperature layer 1",
+    "short_name": "istl1",
+    "units": "K"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "ice_temperature_layer_2": {
+   "attrs": {
+    "long_name": "Ice temperature layer 2",
+    "short_name": "istl2",
+    "units": "K"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "ice_temperature_layer_3": {
+   "attrs": {
+    "long_name": "Ice temperature layer 3",
+    "short_name": "istl3",
+    "units": "K"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "ice_temperature_layer_4": {
+   "attrs": {
+    "long_name": "Ice temperature layer 4",
+    "short_name": "istl4",
+    "units": "K"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "instantaneous_10m_wind_gust": {
+   "attrs": {
+    "long_name": "Instantaneous 10 metre wind gust",
+    "short_name": "i10fg",
+    "units": "m s**-1"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "instantaneous_eastward_turbulent_surface_stress": {
+   "attrs": {
+    "long_name": "Instantaneous eastward turbulent surface stress",
+    "short_name": "iews",
+    "units": "N m**-2"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "instantaneous_large_scale_surface_precipitation_fraction": {
+   "attrs": {
+    "long_name": "Instantaneous large-scale surface precipitation fraction",
+    "short_name": "ilspf",
+    "units": "(0 - 1)"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "instantaneous_moisture_flux": {
+   "attrs": {
+    "long_name": "Instantaneous moisture flux",
+    "short_name": "ie",
+    "units": "kg m**-2 s**-1"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "instantaneous_northward_turbulent_surface_stress": {
+   "attrs": {
+    "long_name": "Instantaneous northward turbulent surface stress",
+    "short_name": "inss",
+    "units": "N m**-2"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "instantaneous_surface_sensible_heat_flux": {
+   "attrs": {
+    "long_name": "Instantaneous surface sensible heat flux",
+    "short_name": "ishf",
+    "units": "W m**-2"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "k_index": {
+   "attrs": {
+    "long_name": "K index",
+    "short_name": "kx",
+    "units": "K"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "lake_bottom_temperature": {
+   "attrs": {
+    "long_name": "Lake bottom temperature",
+    "short_name": "lblt",
+    "units": "K"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "lake_cover": {
+   "attrs": {
+    "long_name": "Lake cover",
+    "short_name": "cl",
+    "units": "(0 - 1)"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "lake_depth": {
+   "attrs": {
+    "long_name": "Lake total depth",
+    "short_name": "dl",
+    "units": "m"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "lake_ice_depth": {
+   "attrs": {
+    "long_name": "Lake ice total depth",
+    "short_name": "licd",
+    "units": "m"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "lake_ice_temperature": {
+   "attrs": {
+    "long_name": "Lake ice surface temperature",
+    "short_name": "lict",
+    "units": "K"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "lake_mix_layer_depth": {
+   "attrs": {
+    "long_name": "Lake mix-layer depth",
+    "short_name": "lmld",
+    "units": "m"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "lake_mix_layer_temperature": {
+   "attrs": {
+    "long_name": "Lake mix-layer temperature",
+    "short_name": "lmlt",
+    "units": "K"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "lake_shape_factor": {
+   "attrs": {
+    "long_name": "Lake shape factor",
+    "short_name": "lshf",
+    "units": "dimensionless"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "lake_total_layer_temperature": {
+   "attrs": {
+    "long_name": "Lake total layer temperature",
+    "short_name": "ltlt",
+    "units": "K"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "land_sea_mask": {
+   "attrs": {
+    "long_name": "Land-sea mask",
+    "short_name": "lsm",
+    "standard_name": "land_binary_mask",
+    "units": "(0 - 1)"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "large_scale_precipitation": {
+   "attrs": {
+    "long_name": "Large-scale precipitation",
+    "short_name": "lsp",
+    "standard_name": "lwe_thickness_of_stratiform_precipitation_amount",
+    "units": "m"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "large_scale_precipitation_fraction": {
+   "attrs": {
+    "long_name": "Large-scale precipitation fraction",
+    "short_name": "lspf",
+    "units": "s"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "large_scale_rain_rate": {
+   "attrs": {
+    "long_name": "Large scale rain rate",
+    "short_name": "lsrr",
+    "units": "kg m**-2 s**-1"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "large_scale_snowfall": {
+   "attrs": {
+    "long_name": "Large-scale snowfall",
+    "short_name": "lsf",
+    "units": "m of water equivalent"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "large_scale_snowfall_rate_water_equivalent": {
+   "attrs": {
+    "long_name": "Large scale snowfall rate water equivalent",
+    "short_name": "lssfr",
+    "units": "kg m**-2 s**-1"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "latitude": {
+   "attrs": {
+    "long_name": "latitude",
+    "units": "degrees_north"
+   },
+   "chunks": [
+    721
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "latitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    721
+   ]
+  },
+  "leaf_area_index_high_vegetation": {
+   "attrs": {
+    "long_name": "Leaf area index, high vegetation",
+    "short_name": "lai_hv",
+    "units": "m**2 m**-2"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "leaf_area_index_low_vegetation": {
+   "attrs": {
+    "long_name": "Leaf area index, low vegetation",
+    "short_name": "lai_lv",
+    "units": "m**2 m**-2"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "level": {
+   "attrs": {
+    "long_name": "level",
+    "units": "Hectopascal(hPa)"
+   },
+   "chunks": [
+    37
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "level"
+   ],
+   "dtype": "<i8",
+   "fill_value": null,
+   "order": "C",
+   "shape": [
+    37
+   ]
+  },
+  "longitude": {
+   "attrs": {
+    "long_name": "longitude",
+    "units": "degrees_east"
+   },
+   "chunks": [
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1440
+   ]
+  },
+  "low_cloud_cover": {
+   "attrs": {
+    "long_name": "Low cloud cover",
+    "short_name": "lcc",
+    "units": "(0 - 1)"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "low_vegetation_cover": {
+   "attrs": {
+    "long_name": "Low vegetation cover",
+    "short_name": "cvl",
+    "units": "(0 - 1)"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "maximum_2m_temperature_since_previous_post_processing": {
+   "attrs": {
+    "long_name": "Maximum temperature at 2 metres since previous post-processing",
+    "short_name": "mx2t",
+    "units": "K"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "maximum_individual_wave_height": {
+   "attrs": {
+    "long_name": "Maximum individual wave height",
+    "short_name": "hmax",
+    "units": "m"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "maximum_total_precipitation_rate_since_previous_post_processing": {
+   "attrs": {
+    "long_name": "Maximum total precipitation rate since previous post-processing",
+    "short_name": "mxtpr",
+    "units": "kg m**-2 s**-1"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "mean_boundary_layer_dissipation": {
+   "attrs": {
+    "long_name": "Mean boundary layer dissipation",
+    "short_name": "mbld",
+    "units": "W m**-2"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "mean_convective_precipitation_rate": {
+   "attrs": {
+    "long_name": "Mean convective precipitation rate",
+    "short_name": "mcpr",
+    "units": "kg m**-2 s**-1"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "mean_convective_snowfall_rate": {
+   "attrs": {
+    "long_name": "Mean convective snowfall rate",
+    "short_name": "mcsr",
+    "units": "kg m**-2 s**-1"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "mean_direction_of_total_swell": {
+   "attrs": {
+    "long_name": "Mean direction of total swell",
+    "short_name": "mdts",
+    "units": "degrees"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "mean_direction_of_wind_waves": {
+   "attrs": {
+    "long_name": "Mean direction of wind waves",
+    "short_name": "mdww",
+    "units": "degrees"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "mean_eastward_gravity_wave_surface_stress": {
+   "attrs": {
+    "long_name": "Mean eastward gravity wave surface stress",
+    "short_name": "megwss",
+    "units": "N m**-2"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "mean_eastward_turbulent_surface_stress": {
+   "attrs": {
+    "long_name": "Mean eastward turbulent surface stress",
+    "short_name": "metss",
+    "units": "N m**-2"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "mean_evaporation_rate": {
+   "attrs": {
+    "long_name": "Mean evaporation rate",
+    "short_name": "mer",
+    "units": "kg m**-2 s**-1"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "mean_gravity_wave_dissipation": {
+   "attrs": {
+    "long_name": "Mean gravity wave dissipation",
+    "short_name": "mgwd",
+    "units": "W m**-2"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "mean_large_scale_precipitation_fraction": {
+   "attrs": {
+    "long_name": "Mean large-scale precipitation fraction",
+    "short_name": "mlspf",
+    "units": "Proportion"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "mean_large_scale_precipitation_rate": {
+   "attrs": {
+    "long_name": "Mean large-scale precipitation rate",
+    "short_name": "mlspr",
+    "units": "kg m**-2 s**-1"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "mean_large_scale_snowfall_rate": {
+   "attrs": {
+    "long_name": "Mean large-scale snowfall rate",
+    "short_name": "mlssr",
+    "units": "kg m**-2 s**-1"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "mean_northward_gravity_wave_surface_stress": {
+   "attrs": {
+    "long_name": "Mean northward gravity wave surface stress",
+    "short_name": "mngwss",
+    "units": "N m**-2"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "mean_northward_turbulent_surface_stress": {
+   "attrs": {
+    "long_name": "Mean northward turbulent surface stress",
+    "short_name": "mntss",
+    "units": "N m**-2"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "mean_period_of_total_swell": {
+   "attrs": {
+    "long_name": "Mean period of total swell",
+    "short_name": "mpts",
+    "units": "s"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "mean_period_of_wind_waves": {
+   "attrs": {
+    "long_name": "Mean period of wind waves",
+    "short_name": "mpww",
+    "units": "s"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "mean_potential_evaporation_rate": {
+   "attrs": {
+    "long_name": "Mean potential evaporation rate",
+    "short_name": "mper",
+    "units": "kg m**-2 s**-1"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "mean_runoff_rate": {
+   "attrs": {
+    "long_name": "Mean runoff rate",
+    "short_name": "mror",
+    "units": "kg m**-2 s**-1"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "mean_sea_level_pressure": {
+   "attrs": {
+    "long_name": "Mean sea level pressure",
+    "short_name": "msl",
+    "standard_name": "air_pressure_at_mean_sea_level",
+    "units": "Pa"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "mean_snow_evaporation_rate": {
+   "attrs": {
+    "long_name": "Mean snow evaporation rate",
+    "short_name": "mser",
+    "units": "kg m**-2 s**-1"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "mean_snowfall_rate": {
+   "attrs": {
+    "long_name": "Mean snowfall rate",
+    "short_name": "msr",
+    "units": "kg m**-2 s**-1"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "mean_snowmelt_rate": {
+   "attrs": {
+    "long_name": "Mean snowmelt rate",
+    "short_name": "msmr",
+    "units": "kg m**-2 s**-1"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "mean_square_slope_of_waves": {
+   "attrs": {
+    "long_name": "Mean square slope of waves",
+    "short_name": "msqs",
+    "units": "dimensionless"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "mean_sub_surface_runoff_rate": {
+   "attrs": {
+    "long_name": "Mean sub-surface runoff rate",
+    "short_name": "mssror",
+    "units": "kg m**-2 s**-1"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "mean_surface_direct_short_wave_radiation_flux": {
+   "attrs": {
+    "long_name": "Mean surface direct short-wave radiation flux",
+    "short_name": "msdrswrf",
+    "units": "W m**-2"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "mean_surface_direct_short_wave_radiation_flux_clear_sky": {
+   "attrs": {
+    "long_name": "Mean surface direct short-wave radiation flux, clear sky",
+    "short_name": "msdrswrfcs",
+    "units": "W m**-2"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "mean_surface_downward_long_wave_radiation_flux": {
+   "attrs": {
+    "long_name": "Mean surface downward long-wave radiation flux",
+    "short_name": "msdwlwrf",
+    "units": "W m**-2"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "mean_surface_downward_long_wave_radiation_flux_clear_sky": {
+   "attrs": {
+    "long_name": "Mean surface downward long-wave radiation flux, clear sky",
+    "short_name": "msdwlwrfcs",
+    "units": "W m**-2"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "mean_surface_downward_short_wave_radiation_flux": {
+   "attrs": {
+    "long_name": "Mean surface downward short-wave radiation flux",
+    "short_name": "msdwswrf",
+    "units": "W m**-2"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "mean_surface_downward_short_wave_radiation_flux_clear_sky": {
+   "attrs": {
+    "long_name": "Mean surface downward short-wave radiation flux, clear sky",
+    "short_name": "msdwswrfcs",
+    "units": "W m**-2"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "mean_surface_downward_uv_radiation_flux": {
+   "attrs": {
+    "long_name": "Mean surface downward UV radiation flux",
+    "short_name": "msdwuvrf",
+    "units": "W m**-2"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "mean_surface_latent_heat_flux": {
+   "attrs": {
+    "long_name": "Mean surface latent heat flux",
+    "short_name": "mslhf",
+    "units": "W m**-2"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "mean_surface_net_long_wave_radiation_flux": {
+   "attrs": {
+    "long_name": "Mean surface net long-wave radiation flux",
+    "short_name": "msnlwrf",
+    "units": "W m**-2"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "mean_surface_net_long_wave_radiation_flux_clear_sky": {
+   "attrs": {
+    "long_name": "Mean surface net long-wave radiation flux, clear sky",
+    "short_name": "msnlwrfcs",
+    "units": "W m**-2"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "mean_surface_net_short_wave_radiation_flux": {
+   "attrs": {
+    "long_name": "Mean surface net short-wave radiation flux",
+    "short_name": "msnswrf",
+    "units": "W m**-2"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "mean_surface_net_short_wave_radiation_flux_clear_sky": {
+   "attrs": {
+    "long_name": "Mean surface net short-wave radiation flux, clear sky",
+    "short_name": "msnswrfcs",
+    "units": "W m**-2"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "mean_surface_runoff_rate": {
+   "attrs": {
+    "long_name": "Mean surface runoff rate",
+    "short_name": "msror",
+    "units": "kg m**-2 s**-1"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "mean_surface_sensible_heat_flux": {
+   "attrs": {
+    "long_name": "Mean surface sensible heat flux",
+    "short_name": "msshf",
+    "units": "W m**-2"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "mean_top_downward_short_wave_radiation_flux": {
+   "attrs": {
+    "long_name": "Mean top downward short-wave radiation flux",
+    "short_name": "mtdwswrf",
+    "units": "W m**-2"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "mean_top_net_long_wave_radiation_flux": {
+   "attrs": {
+    "long_name": "Mean top net long-wave radiation flux",
+    "short_name": "mtnlwrf",
+    "units": "W m**-2"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "mean_top_net_long_wave_radiation_flux_clear_sky": {
+   "attrs": {
+    "long_name": "Mean top net long-wave radiation flux, clear sky",
+    "short_name": "mtnlwrfcs",
+    "units": "W m**-2"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "mean_top_net_short_wave_radiation_flux": {
+   "attrs": {
+    "long_name": "Mean top net short-wave radiation flux",
+    "short_name": "mtnswrf",
+    "units": "W m**-2"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "mean_top_net_short_wave_radiation_flux_clear_sky": {
+   "attrs": {
+    "long_name": "Mean top net short-wave radiation flux, clear sky",
+    "short_name": "mtnswrfcs",
+    "units": "W m**-2"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "mean_total_precipitation_rate": {
+   "attrs": {
+    "long_name": "Mean total precipitation rate",
+    "short_name": "mtpr",
+    "units": "kg m**-2 s**-1"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "mean_vertical_gradient_of_refractivity_inside_trapping_layer": {
+   "attrs": {
+    "long_name": "Mean vertical gradient of refractivity inside trapping layer",
+    "short_name": "dndza",
+    "units": "m**-1"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "mean_vertically_integrated_moisture_divergence": {
+   "attrs": {
+    "long_name": "Mean vertically integrated moisture divergence",
+    "short_name": "mvimd",
+    "units": "kg m**-2 s**-1"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "mean_wave_direction": {
+   "attrs": {
+    "long_name": "Mean wave direction",
+    "short_name": "mwd",
+    "units": "Degree true"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "mean_wave_direction_of_first_swell_partition": {
+   "attrs": {
+    "long_name": "Mean wave direction of first swell partition",
+    "short_name": "p140122",
+    "units": "degrees"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "mean_wave_direction_of_second_swell_partition": {
+   "attrs": {
+    "long_name": "Mean wave direction of second swell partition",
+    "short_name": "p140125",
+    "units": "degrees"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "mean_wave_direction_of_third_swell_partition": {
+   "attrs": {
+    "long_name": "Mean wave direction of third swell partition",
+    "short_name": "p140128",
+    "units": "degrees"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "mean_wave_period": {
+   "attrs": {
+    "long_name": "Mean wave period",
+    "short_name": "mwp",
+    "units": "s"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "mean_wave_period_based_on_first_moment": {
+   "attrs": {
+    "long_name": "Mean wave period based on first moment",
+    "short_name": "mp1",
+    "units": "s"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "mean_wave_period_based_on_first_moment_for_swell": {
+   "attrs": {
+    "long_name": "Mean wave period based on first moment for swell",
+    "short_name": "p1ps",
+    "units": "s"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "mean_wave_period_based_on_first_moment_for_wind_waves": {
+   "attrs": {
+    "long_name": "Mean wave period based on first moment for wind waves",
+    "short_name": "p1ww",
+    "units": "s"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "mean_wave_period_based_on_second_moment_for_swell": {
+   "attrs": {
+    "long_name": "Mean wave period based on second moment for swell",
+    "short_name": "p2ps",
+    "units": "s"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "mean_wave_period_based_on_second_moment_for_wind_waves": {
+   "attrs": {
+    "long_name": "Mean wave period based on second moment for wind waves",
+    "short_name": "p2ww",
+    "units": "s"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "mean_wave_period_of_first_swell_partition": {
+   "attrs": {
+    "long_name": "Mean wave period of first swell partition",
+    "short_name": "p140123",
+    "units": "s"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "mean_wave_period_of_second_swell_partition": {
+   "attrs": {
+    "long_name": "Mean wave period of second swell partition",
+    "short_name": "p140126",
+    "units": "s"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "mean_wave_period_of_third_swell_partition": {
+   "attrs": {
+    "long_name": "Mean wave period of third swell partition",
+    "short_name": "p140129",
+    "units": "s"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "mean_zero_crossing_wave_period": {
+   "attrs": {
+    "long_name": "Mean zero-crossing wave period",
+    "short_name": "mp2",
+    "units": "s"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "medium_cloud_cover": {
+   "attrs": {
+    "long_name": "Medium cloud cover",
+    "short_name": "mcc",
+    "units": "(0 - 1)"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "minimum_2m_temperature_since_previous_post_processing": {
+   "attrs": {
+    "long_name": "Minimum temperature at 2 metres since previous post-processing",
+    "short_name": "mn2t",
+    "units": "K"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "minimum_total_precipitation_rate_since_previous_post_processing": {
+   "attrs": {
+    "long_name": "Minimum total precipitation rate since previous post-processing",
+    "short_name": "mntpr",
+    "units": "kg m**-2 s**-1"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "minimum_vertical_gradient_of_refractivity_inside_trapping_layer": {
+   "attrs": {
+    "long_name": "Minimum vertical gradient of refractivity inside trapping layer",
+    "short_name": "dndzn",
+    "units": "m**-1"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "model_bathymetry": {
+   "attrs": {
+    "long_name": "Model bathymetry",
+    "short_name": "wmb",
+    "units": "m"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "near_ir_albedo_for_diffuse_radiation": {
+   "attrs": {
+    "long_name": "Near IR albedo for diffuse radiation",
+    "short_name": "alnid",
+    "units": "(0 - 1)"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "near_ir_albedo_for_direct_radiation": {
+   "attrs": {
+    "long_name": "Near IR albedo for direct radiation",
+    "short_name": "alnip",
+    "units": "(0 - 1)"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "normalized_energy_flux_into_ocean": {
+   "attrs": {
+    "long_name": "Normalized energy flux into ocean",
+    "short_name": "phioc",
+    "units": "dimensionless"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "normalized_energy_flux_into_waves": {
+   "attrs": {
+    "long_name": "Normalized energy flux into waves",
+    "short_name": "phiaw",
+    "units": "dimensionless"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "normalized_stress_into_ocean": {
+   "attrs": {
+    "long_name": "Normalized stress into ocean",
+    "short_name": "tauoc",
+    "units": "dimensionless"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "northward_gravity_wave_surface_stress": {
+   "attrs": {
+    "long_name": "Northward gravity wave surface stress",
+    "short_name": "mgws",
+    "units": "N m**-2 s"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "northward_turbulent_surface_stress": {
+   "attrs": {
+    "long_name": "Northward turbulent surface stress",
+    "short_name": "nsss",
+    "standard_name": "surface_downward_northward_stress",
+    "units": "N m**-2 s"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "ocean_surface_stress_equivalent_10m_neutral_wind_direction": {
+   "attrs": {
+    "long_name": "10 metre wind direction",
+    "short_name": "dwi",
+    "units": "degrees"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "ocean_surface_stress_equivalent_10m_neutral_wind_speed": {
+   "attrs": {
+    "long_name": "10 metre wind speed",
+    "short_name": "wind",
+    "units": "m s**-1"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "ozone_mass_mixing_ratio": {
+   "attrs": {
+    "long_name": "Ozone mass mixing ratio",
+    "short_name": "o3",
+    "standard_name": "mass_fraction_of_ozone_in_air",
+    "units": "kg kg**-1"
+   },
+   "chunks": [
+    1,
+    37,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "level",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    37,
+    721,
+    1440
+   ]
+  },
+  "peak_wave_period": {
+   "attrs": {
+    "long_name": "Peak wave period",
+    "short_name": "pp1d",
+    "units": "s"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "period_corresponding_to_maximum_individual_wave_height": {
+   "attrs": {
+    "long_name": "Period corresponding to maximum individual wave height",
+    "short_name": "tmax",
+    "units": "s"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "potential_evaporation": {
+   "attrs": {
+    "long_name": "Potential evaporation",
+    "short_name": "pev",
+    "units": "m"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "potential_vorticity": {
+   "attrs": {
+    "long_name": "Potential vorticity",
+    "short_name": "pv",
+    "units": "K m**2 kg**-1 s**-1"
+   },
+   "chunks": [
+    1,
+    37,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "level",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    37,
+    721,
+    1440
+   ]
+  },
+  "precipitation_type": {
+   "attrs": {
+    "long_name": "Precipitation type",
+    "short_name": "ptype",
+    "units": "code table (4.201)"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "runoff": {
+   "attrs": {
+    "long_name": "Runoff",
+    "short_name": "ro",
+    "units": "m"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "sea_ice_cover": {
+   "attrs": {
+    "long_name": "Sea ice area fraction",
+    "short_name": "siconc",
+    "standard_name": "sea_ice_area_fraction",
+    "units": "(0 - 1)"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "sea_surface_temperature": {
+   "attrs": {
+    "long_name": "Sea surface temperature",
+    "short_name": "sst",
+    "units": "K"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "significant_height_of_combined_wind_waves_and_swell": {
+   "attrs": {
+    "long_name": "Significant height of combined wind waves and swell",
+    "short_name": "swh",
+    "units": "m"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "significant_height_of_total_swell": {
+   "attrs": {
+    "long_name": "Significant height of total swell",
+    "short_name": "shts",
+    "units": "m"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "significant_height_of_wind_waves": {
+   "attrs": {
+    "long_name": "Significant height of wind waves",
+    "short_name": "shww",
+    "units": "m"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "significant_wave_height_of_first_swell_partition": {
+   "attrs": {
+    "long_name": "Significant wave height of first swell partition",
+    "short_name": "p140121",
+    "units": "m"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "significant_wave_height_of_second_swell_partition": {
+   "attrs": {
+    "long_name": "Significant wave height of second swell partition",
+    "short_name": "p140124",
+    "units": "m"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "significant_wave_height_of_third_swell_partition": {
+   "attrs": {
+    "long_name": "Significant wave height of third swell partition",
+    "short_name": "p140127",
+    "units": "m"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "skin_reservoir_content": {
+   "attrs": {
+    "long_name": "Skin reservoir content",
+    "short_name": "src",
+    "units": "m of water equivalent"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "skin_temperature": {
+   "attrs": {
+    "long_name": "Skin temperature",
+    "short_name": "skt",
+    "units": "K"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "slope_of_sub_gridscale_orography": {
+   "attrs": {
+    "long_name": "Slope of sub-gridscale orography",
+    "short_name": "slor",
+    "units": "~"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "snow_albedo": {
+   "attrs": {
+    "long_name": "Snow albedo",
+    "short_name": "asn",
+    "units": "(0 - 1)"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "snow_density": {
+   "attrs": {
+    "long_name": "Snow density",
+    "short_name": "rsn",
+    "units": "kg m**-3"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "snow_depth": {
+   "attrs": {
+    "long_name": "Snow depth",
+    "short_name": "sd",
+    "standard_name": "lwe_thickness_of_surface_snow_amount",
+    "units": "m of water equivalent"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "snow_evaporation": {
+   "attrs": {
+    "long_name": "Snow evaporation",
+    "short_name": "es",
+    "units": "m of water equivalent"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "snowfall": {
+   "attrs": {
+    "long_name": "Snowfall",
+    "short_name": "sf",
+    "standard_name": "lwe_thickness_of_snowfall_amount",
+    "units": "m of water equivalent"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "snowmelt": {
+   "attrs": {
+    "long_name": "Snowmelt",
+    "short_name": "smlt",
+    "units": "m of water equivalent"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "soil_temperature_level_1": {
+   "attrs": {
+    "long_name": "Soil temperature level 1",
+    "short_name": "stl1",
+    "standard_name": "surface_temperature",
+    "units": "K"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "soil_temperature_level_2": {
+   "attrs": {
+    "long_name": "Soil temperature level 2",
+    "short_name": "stl2",
+    "units": "K"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "soil_temperature_level_3": {
+   "attrs": {
+    "long_name": "Soil temperature level 3",
+    "short_name": "stl3",
+    "units": "K"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "soil_temperature_level_4": {
+   "attrs": {
+    "long_name": "Soil temperature level 4",
+    "short_name": "stl4",
+    "units": "K"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "soil_type": {
+   "attrs": {
+    "long_name": "Soil type",
+    "short_name": "slt",
+    "units": "~"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "specific_cloud_ice_water_content": {
+   "attrs": {
+    "long_name": "Specific cloud ice water content",
+    "short_name": "ciwc",
+    "units": "kg kg**-1"
+   },
+   "chunks": [
+    1,
+    37,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "level",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    37,
+    721,
+    1440
+   ]
+  },
+  "specific_cloud_liquid_water_content": {
+   "attrs": {
+    "long_name": "Specific cloud liquid water content",
+    "short_name": "clwc",
+    "units": "kg kg**-1"
+   },
+   "chunks": [
+    1,
+    37,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "level",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    37,
+    721,
+    1440
+   ]
+  },
+  "specific_humidity": {
+   "attrs": {
+    "long_name": "Specific humidity",
+    "short_name": "q",
+    "standard_name": "specific_humidity",
+    "units": "kg kg**-1"
+   },
+   "chunks": [
+    1,
+    37,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "level",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    37,
+    721,
+    1440
+   ]
+  },
+  "standard_deviation_of_filtered_subgrid_orography": {
+   "attrs": {
+    "long_name": "Standard deviation of filtered subgrid orography",
+    "short_name": "sdfor",
+    "units": "m"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "standard_deviation_of_orography": {
+   "attrs": {
+    "long_name": "Standard deviation of orography",
+    "short_name": "sdor",
+    "units": "m"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "sub_surface_runoff": {
+   "attrs": {
+    "long_name": "Sub-surface runoff",
+    "short_name": "ssro",
+    "units": "m"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "surface_latent_heat_flux": {
+   "attrs": {
+    "long_name": "Surface latent heat flux",
+    "short_name": "slhf",
+    "standard_name": "surface_upward_latent_heat_flux",
+    "units": "J m**-2"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "surface_net_solar_radiation": {
+   "attrs": {
+    "long_name": "Surface net solar radiation",
+    "short_name": "ssr",
+    "standard_name": "surface_net_downward_shortwave_flux",
+    "units": "J m**-2"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "surface_net_solar_radiation_clear_sky": {
+   "attrs": {
+    "long_name": "Surface net solar radiation, clear sky",
+    "short_name": "ssrc",
+    "standard_name": "surface_net_downward_shortwave_flux_assuming_clear_sky",
+    "units": "J m**-2"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "surface_net_thermal_radiation": {
+   "attrs": {
+    "long_name": "Surface net thermal radiation",
+    "short_name": "str",
+    "standard_name": "surface_net_upward_longwave_flux",
+    "units": "J m**-2"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "surface_net_thermal_radiation_clear_sky": {
+   "attrs": {
+    "long_name": "Surface net thermal radiation, clear sky",
+    "short_name": "strc",
+    "standard_name": "surface_net_downward_longwave_flux_assuming_clear_sky",
+    "units": "J m**-2"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "surface_pressure": {
+   "attrs": {
+    "long_name": "Surface pressure",
+    "short_name": "sp",
+    "standard_name": "surface_air_pressure",
+    "units": "Pa"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "surface_runoff": {
+   "attrs": {
+    "long_name": "Surface runoff",
+    "short_name": "sro",
+    "units": "m"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "surface_sensible_heat_flux": {
+   "attrs": {
+    "long_name": "Surface sensible heat flux",
+    "short_name": "sshf",
+    "standard_name": "surface_upward_sensible_heat_flux",
+    "units": "J m**-2"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "surface_solar_radiation_downward_clear_sky": {
+   "attrs": {
+    "long_name": "Surface solar radiation downward clear-sky",
+    "short_name": "ssrdc",
+    "units": "J m**-2"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "surface_solar_radiation_downwards": {
+   "attrs": {
+    "long_name": "Surface solar radiation downwards",
+    "short_name": "ssrd",
+    "standard_name": "surface_downwelling_shortwave_flux_in_air",
+    "units": "J m**-2"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "surface_thermal_radiation_downward_clear_sky": {
+   "attrs": {
+    "long_name": "Surface thermal radiation downward clear-sky",
+    "short_name": "strdc",
+    "units": "J m**-2"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "surface_thermal_radiation_downwards": {
+   "attrs": {
+    "long_name": "Surface thermal radiation downwards",
+    "short_name": "strd",
+    "units": "J m**-2"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "temperature": {
+   "attrs": {
+    "long_name": "Temperature",
+    "short_name": "t",
+    "standard_name": "air_temperature",
+    "units": "K"
+   },
+   "chunks": [
+    1,
+    37,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "level",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    37,
+    721,
+    1440
+   ]
+  },
+  "temperature_of_snow_layer": {
+   "attrs": {
+    "long_name": "Temperature of snow layer",
+    "short_name": "tsn",
+    "standard_name": "temperature_in_surface_snow",
+    "units": "K"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "time": {
+   "attrs": {
+    "calendar": "proleptic_gregorian",
+    "units": "hours since 1900-01-01 00:00:00"
+   },
+   "chunks": [
+    67706
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time"
+   ],
+   "dtype": "<i8",
+   "fill_value": null,
+   "order": "C",
+   "shape": [
+    1323648
+   ]
+  },
+  "toa_incident_solar_radiation": {
+   "attrs": {
+    "long_name": "TOA incident solar radiation",
+    "short_name": "tisr",
+    "units": "J m**-2"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "top_net_solar_radiation": {
+   "attrs": {
+    "long_name": "Top net solar radiation",
+    "short_name": "tsr",
+    "standard_name": "toa_net_upward_shortwave_flux",
+    "units": "J m**-2"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "top_net_solar_radiation_clear_sky": {
+   "attrs": {
+    "long_name": "Top net solar radiation, clear sky",
+    "short_name": "tsrc",
+    "units": "J m**-2"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "top_net_thermal_radiation": {
+   "attrs": {
+    "long_name": "Top net thermal radiation",
+    "short_name": "ttr",
+    "standard_name": "toa_outgoing_longwave_flux",
+    "units": "J m**-2"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "top_net_thermal_radiation_clear_sky": {
+   "attrs": {
+    "long_name": "Top net thermal radiation, clear sky",
+    "short_name": "ttrc",
+    "units": "J m**-2"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "total_cloud_cover": {
+   "attrs": {
+    "long_name": "Total cloud cover",
+    "short_name": "tcc",
+    "standard_name": "cloud_area_fraction",
+    "units": "(0 - 1)"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "total_column_cloud_ice_water": {
+   "attrs": {
+    "long_name": "Total column cloud ice water",
+    "short_name": "tciw",
+    "units": "kg m**-2"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "total_column_cloud_liquid_water": {
+   "attrs": {
+    "long_name": "Total column cloud liquid water",
+    "short_name": "tclw",
+    "units": "kg m**-2"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "total_column_ozone": {
+   "attrs": {
+    "long_name": "Total column ozone",
+    "short_name": "tco3",
+    "standard_name": "atmosphere_mass_content_of_ozone",
+    "units": "kg m**-2"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "total_column_rain_water": {
+   "attrs": {
+    "long_name": "Total column rain water",
+    "short_name": "tcrw",
+    "units": "kg m**-2"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "total_column_snow_water": {
+   "attrs": {
+    "long_name": "Total column snow water",
+    "short_name": "tcsw",
+    "units": "kg m**-2"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "total_column_supercooled_liquid_water": {
+   "attrs": {
+    "long_name": "Total column supercooled liquid water",
+    "short_name": "tcslw",
+    "units": "kg m**-2"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "total_column_water": {
+   "attrs": {
+    "long_name": "Total column water",
+    "short_name": "tcw",
+    "units": "kg m**-2"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "total_column_water_vapour": {
+   "attrs": {
+    "long_name": "Total column vertically-integrated water vapour",
+    "short_name": "tcwv",
+    "standard_name": "lwe_thickness_of_atmosphere_mass_content_of_water_vapor",
+    "units": "kg m**-2"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "total_precipitation": {
+   "attrs": {
+    "long_name": "Total precipitation",
+    "short_name": "tp",
+    "units": "m"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "total_sky_direct_solar_radiation_at_surface": {
+   "attrs": {
+    "long_name": "Total sky direct solar radiation at surface",
+    "short_name": "fdir",
+    "units": "J m**-2"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "total_totals_index": {
+   "attrs": {
+    "long_name": "Total totals index",
+    "short_name": "totalx",
+    "units": "K"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "trapping_layer_base_height": {
+   "attrs": {
+    "long_name": "Trapping layer base height",
+    "short_name": "tplb",
+    "units": "m"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "trapping_layer_top_height": {
+   "attrs": {
+    "long_name": "Trapping layer top height",
+    "short_name": "tplt",
+    "units": "m"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "type_of_high_vegetation": {
+   "attrs": {
+    "long_name": "Type of high vegetation",
+    "short_name": "tvh",
+    "units": "~"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "type_of_low_vegetation": {
+   "attrs": {
+    "long_name": "Type of low vegetation",
+    "short_name": "tvl",
+    "units": "~"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "u_component_of_wind": {
+   "attrs": {
+    "long_name": "U component of wind",
+    "short_name": "u",
+    "standard_name": "eastward_wind",
+    "units": "m s**-1"
+   },
+   "chunks": [
+    1,
+    37,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "level",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    37,
+    721,
+    1440
+   ]
+  },
+  "u_component_stokes_drift": {
+   "attrs": {
+    "long_name": "U-component stokes drift",
+    "short_name": "ust",
+    "units": "m s**-1"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "uv_visible_albedo_for_diffuse_radiation": {
+   "attrs": {
+    "long_name": "UV visible albedo for diffuse radiation",
+    "short_name": "aluvd",
+    "units": "(0 - 1)"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "uv_visible_albedo_for_direct_radiation": {
+   "attrs": {
+    "long_name": "UV visible albedo for direct radiation",
+    "short_name": "aluvp",
+    "units": "(0 - 1)"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "v_component_of_wind": {
+   "attrs": {
+    "long_name": "V component of wind",
+    "short_name": "v",
+    "standard_name": "northward_wind",
+    "units": "m s**-1"
+   },
+   "chunks": [
+    1,
+    37,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "level",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    37,
+    721,
+    1440
+   ]
+  },
+  "v_component_stokes_drift": {
+   "attrs": {
+    "long_name": "V-component stokes drift",
+    "short_name": "vst",
+    "units": "m s**-1"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "vertical_integral_of_divergence_of_cloud_frozen_water_flux": {
+   "attrs": {
+    "long_name": "Vertical integral of divergence of cloud frozen water flux",
+    "short_name": "p80.162",
+    "units": "kg m**-2 s**-1"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "vertical_integral_of_divergence_of_cloud_liquid_water_flux": {
+   "attrs": {
+    "long_name": "Vertical integral of divergence of cloud liquid water flux",
+    "short_name": "p79.162",
+    "units": "kg m**-2 s**-1"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "vertical_integral_of_divergence_of_geopotential_flux": {
+   "attrs": {
+    "long_name": "Vertical integral of divergence of geopotential flux",
+    "short_name": "p85.162",
+    "units": "W m**-2"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "vertical_integral_of_divergence_of_kinetic_energy_flux": {
+   "attrs": {
+    "long_name": "Vertical integral of divergence of kinetic energy flux",
+    "short_name": "p82.162",
+    "units": "W m**-2"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "vertical_integral_of_divergence_of_mass_flux": {
+   "attrs": {
+    "long_name": "Vertical integral of divergence of mass flux",
+    "short_name": "p81.162",
+    "units": "kg m**-2 s**-1"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "vertical_integral_of_divergence_of_moisture_flux": {
+   "attrs": {
+    "long_name": "Vertical integral of divergence of moisture flux",
+    "short_name": "p84.162",
+    "units": "kg m**-2 s**-1"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "vertical_integral_of_divergence_of_ozone_flux": {
+   "attrs": {
+    "long_name": "Vertical integral of divergence of ozone flux",
+    "short_name": "p87.162",
+    "units": "kg m**-2 s**-1"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "vertical_integral_of_divergence_of_thermal_energy_flux": {
+   "attrs": {
+    "long_name": "Vertical integral of divergence of thermal energy flux",
+    "short_name": "p83.162",
+    "units": "W m**-2"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "vertical_integral_of_divergence_of_total_energy_flux": {
+   "attrs": {
+    "long_name": "Vertical integral of divergence of total energy flux",
+    "short_name": "p86.162",
+    "units": "W m**-2"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "vertical_integral_of_eastward_cloud_frozen_water_flux": {
+   "attrs": {
+    "long_name": "Vertical integral of eastward cloud frozen water flux",
+    "short_name": "p90.162",
+    "units": "kg m**-1 s**-1"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "vertical_integral_of_eastward_cloud_liquid_water_flux": {
+   "attrs": {
+    "long_name": "Vertical integral of eastward cloud liquid water flux",
+    "short_name": "p88.162",
+    "units": "kg m**-1 s**-1"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "vertical_integral_of_eastward_geopotential_flux": {
+   "attrs": {
+    "long_name": "Vertical integral of eastward geopotential flux",
+    "short_name": "p73.162",
+    "units": "W m**-1"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "vertical_integral_of_eastward_heat_flux": {
+   "attrs": {
+    "long_name": "Vertical integral of eastward heat flux",
+    "short_name": "p69.162",
+    "units": "W m**-1"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "vertical_integral_of_eastward_kinetic_energy_flux": {
+   "attrs": {
+    "long_name": "Vertical integral of eastward kinetic energy flux",
+    "short_name": "p67.162",
+    "units": "W m**-1"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "vertical_integral_of_eastward_mass_flux": {
+   "attrs": {
+    "long_name": "Vertical integral of eastward mass flux",
+    "short_name": "p65.162",
+    "units": "kg m**-1 s**-1"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "vertical_integral_of_eastward_ozone_flux": {
+   "attrs": {
+    "long_name": "Vertical integral of eastward ozone flux",
+    "short_name": "p77.162",
+    "units": "kg m**-1 s**-1"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "vertical_integral_of_eastward_total_energy_flux": {
+   "attrs": {
+    "long_name": "Vertical integral of eastward total energy flux",
+    "short_name": "p75.162",
+    "units": "W m**-1"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "vertical_integral_of_eastward_water_vapour_flux": {
+   "attrs": {
+    "long_name": "Vertical integral of eastward water vapour flux",
+    "short_name": "p71.162",
+    "units": "kg m**-1 s**-1"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "vertical_integral_of_energy_conversion": {
+   "attrs": {
+    "long_name": "Vertical integral of energy conversion",
+    "short_name": "p64.162",
+    "units": "W m**-2"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "vertical_integral_of_kinetic_energy": {
+   "attrs": {
+    "long_name": "Vertical integral of kinetic energy",
+    "short_name": "p59.162",
+    "units": "J m**-2"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "vertical_integral_of_mass_of_atmosphere": {
+   "attrs": {
+    "long_name": "Vertical integral of mass of atmosphere",
+    "short_name": "p53.162",
+    "units": "kg m**-2"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "vertical_integral_of_mass_tendency": {
+   "attrs": {
+    "long_name": "Vertical integral of mass tendency",
+    "short_name": "p92.162",
+    "units": "kg m**-2 s**-1"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "vertical_integral_of_northward_cloud_frozen_water_flux": {
+   "attrs": {
+    "long_name": "Vertical integral of northward cloud frozen water flux ",
+    "short_name": "p91.162",
+    "units": "kg m**-1 s**-1"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "vertical_integral_of_northward_cloud_liquid_water_flux": {
+   "attrs": {
+    "long_name": "Vertical integral of northward cloud liquid water flux",
+    "short_name": "p89.162",
+    "units": "kg m**-1 s**-1"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "vertical_integral_of_northward_geopotential_flux": {
+   "attrs": {
+    "long_name": "Vertical integral of northward geopotential flux",
+    "short_name": "p74.162",
+    "units": "W m**-1"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "vertical_integral_of_northward_heat_flux": {
+   "attrs": {
+    "long_name": "Vertical integral of northward heat flux",
+    "short_name": "p70.162",
+    "units": "W m**-1"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "vertical_integral_of_northward_kinetic_energy_flux": {
+   "attrs": {
+    "long_name": "Vertical integral of northward kinetic energy flux",
+    "short_name": "p68.162",
+    "units": "W m**-1"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "vertical_integral_of_northward_mass_flux": {
+   "attrs": {
+    "long_name": "Vertical integral of northward mass flux",
+    "short_name": "p66.162",
+    "units": "kg m**-1 s**-1"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "vertical_integral_of_northward_ozone_flux": {
+   "attrs": {
+    "long_name": "Vertical integral of northward ozone flux",
+    "short_name": "p78.162",
+    "units": "kg m**-1 s**-1"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "vertical_integral_of_northward_total_energy_flux": {
+   "attrs": {
+    "long_name": "Vertical integral of northward total energy flux",
+    "short_name": "p76.162",
+    "units": "W m**-1"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "vertical_integral_of_northward_water_vapour_flux": {
+   "attrs": {
+    "long_name": "Vertical integral of northward water vapour flux",
+    "short_name": "p72.162",
+    "units": "kg m**-1 s**-1"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "vertical_integral_of_potential_and_internal_energy": {
+   "attrs": {
+    "long_name": "Vertical integral of potential+internal energy",
+    "short_name": "p61.162",
+    "units": "J m**-2"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "vertical_integral_of_potential_internal_and_latent_energy": {
+   "attrs": {
+    "long_name": "Vertical integral of potential+internal+latent energy",
+    "short_name": "p62.162",
+    "units": "J m**-2"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "vertical_integral_of_temperature": {
+   "attrs": {
+    "long_name": "Vertical integral of temperature",
+    "short_name": "p54.162",
+    "units": "K kg m**-2"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "vertical_integral_of_thermal_energy": {
+   "attrs": {
+    "long_name": "Vertical integral of thermal energy",
+    "short_name": "p60.162",
+    "units": "J m**-2"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "vertical_integral_of_total_energy": {
+   "attrs": {
+    "long_name": "Vertical integral of total energy",
+    "short_name": "p63.162",
+    "units": "J m**-2"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "vertical_velocity": {
+   "attrs": {
+    "long_name": "Vertical velocity",
+    "short_name": "w",
+    "standard_name": "lagrangian_tendency_of_air_pressure",
+    "units": "Pa s**-1"
+   },
+   "chunks": [
+    1,
+    37,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "level",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    37,
+    721,
+    1440
+   ]
+  },
+  "vertically_integrated_moisture_divergence": {
+   "attrs": {
+    "long_name": "Vertically integrated moisture divergence",
+    "short_name": "vimd",
+    "units": "kg m**-2"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "volumetric_soil_water_layer_1": {
+   "attrs": {
+    "long_name": "Volumetric soil water layer 1",
+    "short_name": "swvl1",
+    "units": "m**3 m**-3"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "volumetric_soil_water_layer_2": {
+   "attrs": {
+    "long_name": "Volumetric soil water layer 2",
+    "short_name": "swvl2",
+    "units": "m**3 m**-3"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "volumetric_soil_water_layer_3": {
+   "attrs": {
+    "long_name": "Volumetric soil water layer 3",
+    "short_name": "swvl3",
+    "units": "m**3 m**-3"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "volumetric_soil_water_layer_4": {
+   "attrs": {
+    "long_name": "Volumetric soil water layer 4",
+    "short_name": "swvl4",
+    "units": "m**3 m**-3"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "wave_spectral_directional_width": {
+   "attrs": {
+    "long_name": "Wave spectral directional width",
+    "short_name": "wdw",
+    "units": "radians"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "wave_spectral_directional_width_for_swell": {
+   "attrs": {
+    "long_name": "Wave spectral directional width for swell",
+    "short_name": "dwps",
+    "units": "radians"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "wave_spectral_directional_width_for_wind_waves": {
+   "attrs": {
+    "long_name": "Wave spectral directional width for wind waves",
+    "short_name": "dwww",
+    "units": "radians"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "wave_spectral_kurtosis": {
+   "attrs": {
+    "long_name": "Wave spectral kurtosis",
+    "short_name": "wsk",
+    "units": "dimensionless"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "wave_spectral_peakedness": {
+   "attrs": {
+    "long_name": "Wave spectral peakedness",
+    "short_name": "wsp",
+    "units": "dimensionless"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "wave_spectral_skewness": {
+   "attrs": {
+    "long_name": "Wave Spectral Skewness",
+    "short_name": "wss",
+    "units": "dimensionless"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  },
+  "zero_degree_level": {
+   "attrs": {
+    "long_name": "0 degrees C isothermal level (atm)",
+    "short_name": "deg0l",
+    "units": "m"
+   },
+   "chunks": [
+    1,
+    721,
+    1440
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "latitude",
+    "longitude"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    721,
+    1440
+   ]
+  }
+ },
+ "data_vars": [
+  "100m_u_component_of_wind",
+  "100m_v_component_of_wind",
+  "10m_u_component_of_neutral_wind",
+  "10m_u_component_of_wind",
+  "10m_v_component_of_neutral_wind",
+  "10m_v_component_of_wind",
+  "10m_wind_gust_since_previous_post_processing",
+  "2m_dewpoint_temperature",
+  "2m_temperature",
+  "air_density_over_the_oceans",
+  "angle_of_sub_gridscale_orography",
+  "anisotropy_of_sub_gridscale_orography",
+  "benjamin_feir_index",
+  "boundary_layer_dissipation",
+  "boundary_layer_height",
+  "charnock",
+  "clear_sky_direct_solar_radiation_at_surface",
+  "cloud_base_height",
+  "coefficient_of_drag_with_waves",
+  "convective_available_potential_energy",
+  "convective_inhibition",
+  "convective_precipitation",
+  "convective_rain_rate",
+  "convective_snowfall",
+  "convective_snowfall_rate_water_equivalent",
+  "downward_uv_radiation_at_the_surface",
+  "duct_base_height",
+  "eastward_gravity_wave_surface_stress",
+  "eastward_turbulent_surface_stress",
+  "evaporation",
+  "forecast_albedo",
+  "forecast_logarithm_of_surface_roughness_for_heat",
+  "forecast_surface_roughness",
+  "fraction_of_cloud_cover",
+  "free_convective_velocity_over_the_oceans",
+  "friction_velocity",
+  "geopotential",
+  "geopotential_at_surface",
+  "gravity_wave_dissipation",
+  "high_cloud_cover",
+  "high_vegetation_cover",
+  "ice_temperature_layer_1",
+  "ice_temperature_layer_2",
+  "ice_temperature_layer_3",
+  "ice_temperature_layer_4",
+  "instantaneous_10m_wind_gust",
+  "instantaneous_eastward_turbulent_surface_stress",
+  "instantaneous_large_scale_surface_precipitation_fraction",
+  "instantaneous_moisture_flux",
+  "instantaneous_northward_turbulent_surface_stress",
+  "instantaneous_surface_sensible_heat_flux",
+  "k_index",
+  "lake_bottom_temperature",
+  "lake_cover",
+  "lake_depth",
+  "lake_ice_depth",
+  "lake_ice_temperature",
+  "lake_mix_layer_depth",
+  "lake_mix_layer_temperature",
+  "lake_shape_factor",
+  "lake_total_layer_temperature",
+  "land_sea_mask",
+  "large_scale_precipitation",
+  "large_scale_precipitation_fraction",
+  "large_scale_rain_rate",
+  "large_scale_snowfall",
+  "large_scale_snowfall_rate_water_equivalent",
+  "leaf_area_index_high_vegetation",
+  "leaf_area_index_low_vegetation",
+  "low_cloud_cover",
+  "low_vegetation_cover",
+  "maximum_2m_temperature_since_previous_post_processing",
+  "maximum_individual_wave_height",
+  "maximum_total_precipitation_rate_since_previous_post_processing",
+  "mean_boundary_layer_dissipation",
+  "mean_convective_precipitation_rate",
+  "mean_convective_snowfall_rate",
+  "mean_direction_of_total_swell",
+  "mean_direction_of_wind_waves",
+  "mean_eastward_gravity_wave_surface_stress",
+  "mean_eastward_turbulent_surface_stress",
+  "mean_evaporation_rate",
+  "mean_gravity_wave_dissipation",
+  "mean_large_scale_precipitation_fraction",
+  "mean_large_scale_precipitation_rate",
+  "mean_large_scale_snowfall_rate",
+  "mean_northward_gravity_wave_surface_stress",
+  "mean_northward_turbulent_surface_stress",
+  "mean_period_of_total_swell",
+  "mean_period_of_wind_waves",
+  "mean_potential_evaporation_rate",
+  "mean_runoff_rate",
+  "mean_sea_level_pressure",
+  "mean_snow_evaporation_rate",
+  "mean_snowfall_rate",
+  "mean_snowmelt_rate",
+  "mean_square_slope_of_waves",
+  "mean_sub_surface_runoff_rate",
+  "mean_surface_direct_short_wave_radiation_flux",
+  "mean_surface_direct_short_wave_radiation_flux_clear_sky",
+  "mean_surface_downward_long_wave_radiation_flux",
+  "mean_surface_downward_long_wave_radiation_flux_clear_sky",
+  "mean_surface_downward_short_wave_radiation_flux",
+  "mean_surface_downward_short_wave_radiation_flux_clear_sky",
+  "mean_surface_downward_uv_radiation_flux",
+  "mean_surface_latent_heat_flux",
+  "mean_surface_net_long_wave_radiation_flux",
+  "mean_surface_net_long_wave_radiation_flux_clear_sky",
+  "mean_surface_net_short_wave_radiation_flux",
+  "mean_surface_net_short_wave_radiation_flux_clear_sky",
+  "mean_surface_runoff_rate",
+  "mean_surface_sensible_heat_flux",
+  "mean_top_downward_short_wave_radiation_flux",
+  "mean_top_net_long_wave_radiation_flux",
+  "mean_top_net_long_wave_radiation_flux_clear_sky",
+  "mean_top_net_short_wave_radiation_flux",
+  "mean_top_net_short_wave_radiation_flux_clear_sky",
+  "mean_total_precipitation_rate",
+  "mean_vertical_gradient_of_refractivity_inside_trapping_layer",
+  "mean_vertically_integrated_moisture_divergence",
+  "mean_wave_direction",
+  "mean_wave_direction_of_first_swell_partition",
+  "mean_wave_direction_of_second_swell_partition",
+  "mean_wave_direction_of_third_swell_partition",
+  "mean_wave_period",
+  "mean_wave_period_based_on_first_moment",
+  "mean_wave_period_based_on_first_moment_for_swell",
+  "mean_wave_period_based_on_first_moment_for_wind_waves",
+  "mean_wave_period_based_on_second_moment_for_swell",
+  "mean_wave_period_based_on_second_moment_for_wind_waves",
+  "mean_wave_period_of_first_swell_partition",
+  "mean_wave_period_of_second_swell_partition",
+  "mean_wave_period_of_third_swell_partition",
+  "mean_zero_crossing_wave_period",
+  "medium_cloud_cover",
+  "minimum_2m_temperature_since_previous_post_processing",
+  "minimum_total_precipitation_rate_since_previous_post_processing",
+  "minimum_vertical_gradient_of_refractivity_inside_trapping_layer",
+  "model_bathymetry",
+  "near_ir_albedo_for_diffuse_radiation",
+  "near_ir_albedo_for_direct_radiation",
+  "normalized_energy_flux_into_ocean",
+  "normalized_energy_flux_into_waves",
+  "normalized_stress_into_ocean",
+  "northward_gravity_wave_surface_stress",
+  "northward_turbulent_surface_stress",
+  "ocean_surface_stress_equivalent_10m_neutral_wind_direction",
+  "ocean_surface_stress_equivalent_10m_neutral_wind_speed",
+  "ozone_mass_mixing_ratio",
+  "peak_wave_period",
+  "period_corresponding_to_maximum_individual_wave_height",
+  "potential_evaporation",
+  "potential_vorticity",
+  "precipitation_type",
+  "runoff",
+  "sea_ice_cover",
+  "sea_surface_temperature",
+  "significant_height_of_combined_wind_waves_and_swell",
+  "significant_height_of_total_swell",
+  "significant_height_of_wind_waves",
+  "significant_wave_height_of_first_swell_partition",
+  "significant_wave_height_of_second_swell_partition",
+  "significant_wave_height_of_third_swell_partition",
+  "skin_reservoir_content",
+  "skin_temperature",
+  "slope_of_sub_gridscale_orography",
+  "snow_albedo",
+  "snow_density",
+  "snow_depth",
+  "snow_evaporation",
+  "snowfall",
+  "snowmelt",
+  "soil_temperature_level_1",
+  "soil_temperature_level_2",
+  "soil_temperature_level_3",
+  "soil_temperature_level_4",
+  "soil_type",
+  "specific_cloud_ice_water_content",
+  "specific_cloud_liquid_water_content",
+  "specific_humidity",
+  "standard_deviation_of_filtered_subgrid_orography",
+  "standard_deviation_of_orography",
+  "sub_surface_runoff",
+  "surface_latent_heat_flux",
+  "surface_net_solar_radiation",
+  "surface_net_solar_radiation_clear_sky",
+  "surface_net_thermal_radiation",
+  "surface_net_thermal_radiation_clear_sky",
+  "surface_pressure",
+  "surface_runoff",
+  "surface_sensible_heat_flux",
+  "surface_solar_radiation_downward_clear_sky",
+  "surface_solar_radiation_downwards",
+  "surface_thermal_radiation_downward_clear_sky",
+  "surface_thermal_radiation_downwards",
+  "temperature",
+  "temperature_of_snow_layer",
+  "toa_incident_solar_radiation",
+  "top_net_solar_radiation",
+  "top_net_solar_radiation_clear_sky",
+  "top_net_thermal_radiation",
+  "top_net_thermal_radiation_clear_sky",
+  "total_cloud_cover",
+  "total_column_cloud_ice_water",
+  "total_column_cloud_liquid_water",
+  "total_column_ozone",
+  "total_column_rain_water",
+  "total_column_snow_water",
+  "total_column_supercooled_liquid_water",
+  "total_column_water",
+  "total_column_water_vapour",
+  "total_precipitation",
+  "total_sky_direct_solar_radiation_at_surface",
+  "total_totals_index",
+  "trapping_layer_base_height",
+  "trapping_layer_top_height",
+  "type_of_high_vegetation",
+  "type_of_low_vegetation",
+  "u_component_of_wind",
+  "u_component_stokes_drift",
+  "uv_visible_albedo_for_diffuse_radiation",
+  "uv_visible_albedo_for_direct_radiation",
+  "v_component_of_wind",
+  "v_component_stokes_drift",
+  "vertical_integral_of_divergence_of_cloud_frozen_water_flux",
+  "vertical_integral_of_divergence_of_cloud_liquid_water_flux",
+  "vertical_integral_of_divergence_of_geopotential_flux",
+  "vertical_integral_of_divergence_of_kinetic_energy_flux",
+  "vertical_integral_of_divergence_of_mass_flux",
+  "vertical_integral_of_divergence_of_moisture_flux",
+  "vertical_integral_of_divergence_of_ozone_flux",
+  "vertical_integral_of_divergence_of_thermal_energy_flux",
+  "vertical_integral_of_divergence_of_total_energy_flux",
+  "vertical_integral_of_eastward_cloud_frozen_water_flux",
+  "vertical_integral_of_eastward_cloud_liquid_water_flux",
+  "vertical_integral_of_eastward_geopotential_flux",
+  "vertical_integral_of_eastward_heat_flux",
+  "vertical_integral_of_eastward_kinetic_energy_flux",
+  "vertical_integral_of_eastward_mass_flux",
+  "vertical_integral_of_eastward_ozone_flux",
+  "vertical_integral_of_eastward_total_energy_flux",
+  "vertical_integral_of_eastward_water_vapour_flux",
+  "vertical_integral_of_energy_conversion",
+  "vertical_integral_of_kinetic_energy",
+  "vertical_integral_of_mass_of_atmosphere",
+  "vertical_integral_of_mass_tendency",
+  "vertical_integral_of_northward_cloud_frozen_water_flux",
+  "vertical_integral_of_northward_cloud_liquid_water_flux",
+  "vertical_integral_of_northward_geopotential_flux",
+  "vertical_integral_of_northward_heat_flux",
+  "vertical_integral_of_northward_kinetic_energy_flux",
+  "vertical_integral_of_northward_mass_flux",
+  "vertical_integral_of_northward_ozone_flux",
+  "vertical_integral_of_northward_total_energy_flux",
+  "vertical_integral_of_northward_water_vapour_flux",
+  "vertical_integral_of_potential_and_internal_energy",
+  "vertical_integral_of_potential_internal_and_latent_energy",
+  "vertical_integral_of_temperature",
+  "vertical_integral_of_thermal_energy",
+  "vertical_integral_of_total_energy",
+  "vertical_velocity",
+  "vertically_integrated_moisture_divergence",
+  "volumetric_soil_water_layer_1",
+  "volumetric_soil_water_layer_2",
+  "volumetric_soil_water_layer_3",
+  "volumetric_soil_water_layer_4",
+  "wave_spectral_directional_width",
+  "wave_spectral_directional_width_for_swell",
+  "wave_spectral_directional_width_for_wind_waves",
+  "wave_spectral_kurtosis",
+  "wave_spectral_peakedness",
+  "wave_spectral_skewness",
+  "zero_degree_level"
+ ],
+ "dims": {
+  "latitude": 721,
+  "level": 37,
+  "longitude": 1440,
+  "time": 1323648
+ },
+ "static_vars": [],
+ "zarr_format": 2
+}

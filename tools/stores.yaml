@@ -1,0 +1,188 @@
+# The ARCO-ERA5 Zarr stores this catalog describes, one collection each.
+#
+# Everything a person wrote about a store lives here. tools/build_catalog.py
+# joins it with the measured state in tools/upstream.json (written by
+# tools/sync.py from each store's consolidated metadata) to produce the STAC
+# JSON and README.md files under catalog/. Edit this file, not the output.
+#
+# preview: the one field tools/render_previews.py draws for the thumbnail and
+# the overview COG. It reads one Zarr chunk (or one per level group) only.
+
+bucket: gcp-public-data-arco-era5
+https_base: https://storage.googleapis.com/gcp-public-data-arco-era5
+gs_base: gs://gcp-public-data-arco-era5
+
+subcatalogs:
+  analysis-ready:
+    title: ERA5 analysis-ready stores, 0.25 degree grid
+    prefix: ar/
+    description: >-
+      The `ar/` stores of [ARCO-ERA5](https://github.com/google-research/arco-era5#analysis-ready-data).
+      Google Research regridded ERA5 to a regular 0.25 degree latitude-longitude grid and merged
+      the surface, pressure-level and model-level variables into two Zarr stores. These are the
+      stores most people want: open them with xarray and index by time, level, latitude and
+      longitude.
+  cloud-optimized:
+    title: ERA5 cloud-optimized stores, native ECMWF grids
+    prefix: co/
+    description: >-
+      The `co/` stores of [ARCO-ERA5](https://github.com/google-research/arco-era5#raw-cloud-optimized-data).
+      Google Research converted the ERA5 GRIB files to Zarr with no regridding. The fields stay on
+      the grids ECMWF produced them on: the N320 reduced Gaussian grid, or T639 spherical harmonic
+      coefficients. Use them when you need the native data or want to control the interpolation
+      yourself.
+
+collections:
+  single-and-pressure-levels:
+    subcatalog: analysis-ready
+    store: ar/full_37-1h-0p25deg-chunk-1.zarr-v3
+    title: ERA5 hourly, surface and 37 pressure levels, 0.25 degree
+    summary: >-
+      Hourly ERA5 reanalysis from 1940 on a regular 0.25 degree grid: every surface (single-level)
+      variable that ARCO ingested, and the main upper-air variables on the 37 ERA5 pressure levels
+      from 1000 to 1 hPa, in one Zarr store.
+    grid: regular
+    access: map
+    upstream_docs: https://github.com/google-research/arco-era5#025-pressure-and-surface-level-data
+    cds_dataset: reanalysis-era5-single-levels
+    cds_dataset_extra: [reanalysis-era5-pressure-levels]
+    publisher_size: 2.05 PB
+    # The store's level coordinate, read 2026-12-24; the ARCO README lists the same 37.
+    levels_hpa: [1, 2, 3, 5, 7, 10, 20, 30, 50, 70, 100, 125, 150, 175, 200, 225, 250, 300,
+                 350, 400, 450, 500, 550, 600, 650, 700, 750, 775, 800, 825, 850, 875, 900,
+                 925, 950, 975, 1000]
+    preview:
+      variable: 2m_temperature
+      time: "2025-07-15T12:00"
+      transform: kelvin_to_celsius
+      unit: degrees C
+      vmin: -40
+      vmax: 45
+      cmap: RdYlBu_r
+  model-levels:
+    subcatalog: analysis-ready
+    store: ar/model-level-1h-0p25deg.zarr-v1
+    title: ERA5 hourly, 137 model levels, 0.25 degree
+    summary: >-
+      Hourly ERA5 upper-air variables on all 137 native model levels (hybrid sigma-pressure
+      coordinates), regridded to a regular 0.25 degree grid.
+    grid: regular
+    access: map
+    upstream_docs: https://github.com/google-research/arco-era5#025-model-level-data
+    cds_dataset: reanalysis-era5-complete
+    publisher_size: 5.88 PB
+    preview:
+      variable: u_component_of_wind
+      time: "2025-07-15T12:00"
+      target_pressure_hpa: 250
+      unit: m s-1
+      vmin: -60
+      vmax: 60
+      cmap: PuOr_r
+  single-level-reanalysis:
+    subcatalog: cloud-optimized
+    store: co/single-level-reanalysis.zarr-v2
+    title: ERA5 hourly surface analysis fields, native N320 grid
+    summary: >-
+      Hourly ERA5 single-level analysis fields, such as 2 m temperature, mean sea level pressure,
+      cloud cover, soil temperature and soil moisture, on the N320 reduced Gaussian grid ECMWF
+      produces them on.
+    grid: reduced_gaussian
+    access: map
+    upstream_docs: https://github.com/google-research/arco-era5#single-level-reanalysis
+    cds_dataset: reanalysis-era5-single-levels
+    publisher_size: 60.9 TB
+    preview:
+      variable: tcwv
+      time: "2025-07-15T12:00"
+      unit: kg m-2
+      vmin: 0
+      vmax: 70
+      cmap: BrBG
+  single-level-forecast:
+    subcatalog: cloud-optimized
+    store: co/single-level-forecast.zarr-v2
+    title: ERA5 surface forecast fields (precipitation, radiation, snow), native N320 grid
+    summary: >-
+      ERA5 single-level fields that come from the short forecasts ERA5 runs twice a day, at
+      06 and 18 UTC: accumulated precipitation and snowfall, radiation fluxes and snow depth, at
+      forecast steps 0 to 18 hours, on the N320 reduced Gaussian grid.
+    grid: reduced_gaussian
+    access: map
+    upstream_docs: https://github.com/google-research/arco-era5#single-level-forecast
+    cds_dataset: reanalysis-era5-single-levels
+    publisher_size: 53.2 TB
+    preview:
+      variable: tp
+      time: "2025-07-15T06:00"
+      step_hours: 6
+      transform: metres_to_mm
+      unit: mm in 6 hours
+      vmin: 0
+      vmax: 10
+      cmap: Blues
+      gamma: 0.4
+  single-level-surface:
+    subcatalog: cloud-optimized
+    store: co/single-level-surface.zarr-v2
+    title: ERA5 hourly surface pressure and orography, spherical harmonics
+    summary: >-
+      The two ERA5 single-level fields that ECMWF keeps in spectral form, the logarithm of surface
+      pressure and the surface geopotential, as T639 spherical harmonic coefficients. Together with
+      the model-level stores they define the pressure of every model level.
+    grid: spectral
+    access: map
+    upstream_docs: https://github.com/google-research/arco-era5#single-level-surface
+    cds_dataset: reanalysis-era5-complete
+    publisher_size: 2.42 TB
+    preview:
+      variable: lnsp
+      label: Surface pressure, from the logarithm of surface pressure
+      time: "2025-07-15T12:00"
+      transform: lnsp_to_hpa
+      unit: hPa
+      vmin: 500
+      vmax: 1040
+      cmap: cividis
+  model-level-wind:
+    subcatalog: cloud-optimized
+    store: co/model-level-wind.zarr-v2
+    title: ERA5 hourly model-level temperature, vorticity, divergence and vertical velocity, spherical harmonics
+    summary: >-
+      ERA5 temperature, relative vorticity, divergence and vertical velocity on all 137 model
+      levels, as T639 spherical harmonic coefficients, the form the ECMWF model computes them in.
+    grid: spectral
+    access: map
+    upstream_docs: https://github.com/google-research/arco-era5#model-level-wind
+    cds_dataset: reanalysis-era5-complete
+    publisher_size: 664 TB
+    preview:
+      variable: vo
+      time: "2025-07-15T12:00"
+      target_pressure_hpa: 500
+      transform: per_second_to_1e5
+      unit: 1e-5 s-1
+      vmin: -20
+      vmax: 20
+      cmap: RdBu_r
+  model-level-moisture:
+    subcatalog: cloud-optimized
+    store: co/model-level-moisture.zarr-v2
+    title: ERA5 hourly model-level humidity, cloud and ozone, native N320 grid
+    summary: >-
+      ERA5 specific humidity, cloud fraction, cloud liquid and ice, rain, snow and ozone on all 137
+      model levels, on the N320 reduced Gaussian grid.
+    grid: reduced_gaussian
+    access: map
+    upstream_docs: https://github.com/google-research/arco-era5#model-level-moisture
+    cds_dataset: reanalysis-era5-complete
+    publisher_size: 1.54 PB
+    preview:
+      variable: q
+      time: "2025-07-15T12:00"
+      target_pressure_hpa: 700
+      transform: kgkg_to_gkg
+      unit: g kg-1
+      vmin: 0
+      vmax: 14
+      cmap: YlGn

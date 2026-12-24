@@ -1,0 +1,346 @@
+{
+ "arrays": {
+  "cc": {
+   "attrs": {
+    "GRIB_gridType": "reduced_gg",
+    "GRIB_paramId": 248,
+    "GRIB_shortName": "cc",
+    "GRIB_stepType": "instant",
+    "long_name": "Fraction of cloud cover",
+    "standard_name": "unknown",
+    "units": "(0 - 1)"
+   },
+   "chunks": [
+    1,
+    1,
+    542080
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "hybrid",
+    "values"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    137,
+    542080
+   ]
+  },
+  "ciwc": {
+   "attrs": {
+    "GRIB_gridType": "reduced_gg",
+    "GRIB_paramId": 247,
+    "GRIB_shortName": "ciwc",
+    "GRIB_stepType": "instant",
+    "long_name": "Specific cloud ice water content",
+    "standard_name": "unknown",
+    "units": "kg kg**-1"
+   },
+   "chunks": [
+    1,
+    1,
+    542080
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "hybrid",
+    "values"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    137,
+    542080
+   ]
+  },
+  "clwc": {
+   "attrs": {
+    "GRIB_gridType": "reduced_gg",
+    "GRIB_paramId": 246,
+    "GRIB_shortName": "clwc",
+    "GRIB_stepType": "instant",
+    "long_name": "Specific cloud liquid water content",
+    "standard_name": "unknown",
+    "units": "kg kg**-1"
+   },
+   "chunks": [
+    1,
+    1,
+    542080
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "hybrid",
+    "values"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    137,
+    542080
+   ]
+  },
+  "crwc": {
+   "attrs": {
+    "GRIB_gridType": "reduced_gg",
+    "GRIB_paramId": 75,
+    "GRIB_shortName": "crwc",
+    "GRIB_stepType": "instant",
+    "long_name": "Specific rain water content",
+    "standard_name": "unknown",
+    "units": "kg kg**-1"
+   },
+   "chunks": [
+    1,
+    1,
+    542080
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "hybrid",
+    "values"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    137,
+    542080
+   ]
+  },
+  "cswc": {
+   "attrs": {
+    "GRIB_gridType": "reduced_gg",
+    "GRIB_paramId": 76,
+    "GRIB_shortName": "cswc",
+    "GRIB_stepType": "instant",
+    "long_name": "Specific snow water content",
+    "standard_name": "unknown",
+    "units": "kg kg**-1"
+   },
+   "chunks": [
+    1,
+    1,
+    542080
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "hybrid",
+    "values"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    137,
+    542080
+   ]
+  },
+  "hybrid": {
+   "attrs": {
+    "long_name": "hybrid level",
+    "standard_name": "atmosphere_hybrid_sigma_pressure_coordinate",
+    "units": "1"
+   },
+   "chunks": [
+    1
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "hybrid"
+   ],
+   "dtype": "<f8",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    137
+   ]
+  },
+  "latitude": {
+   "attrs": {
+    "long_name": "latitude",
+    "standard_name": "latitude",
+    "units": "degrees_north"
+   },
+   "chunks": [
+    542080
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "values"
+   ],
+   "dtype": "<f8",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    542080
+   ]
+  },
+  "longitude": {
+   "attrs": {
+    "long_name": "longitude",
+    "standard_name": "longitude",
+    "units": "degrees_east"
+   },
+   "chunks": [
+    542080
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "values"
+   ],
+   "dtype": "<f8",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    542080
+   ]
+  },
+  "o3": {
+   "attrs": {
+    "GRIB_gridType": "reduced_gg",
+    "GRIB_paramId": 203,
+    "GRIB_shortName": "o3",
+    "GRIB_stepType": "instant",
+    "long_name": "Ozone mass mixing ratio",
+    "standard_name": "mass_fraction_of_ozone_in_air",
+    "units": "kg kg**-1"
+   },
+   "chunks": [
+    1,
+    1,
+    542080
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "hybrid",
+    "values"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    137,
+    542080
+   ]
+  },
+  "q": {
+   "attrs": {
+    "GRIB_gridType": "reduced_gg",
+    "GRIB_paramId": 133,
+    "GRIB_shortName": "q",
+    "GRIB_stepType": "instant",
+    "long_name": "Specific humidity",
+    "standard_name": "specific_humidity",
+    "units": "kg kg**-1"
+   },
+   "chunks": [
+    1,
+    1,
+    542080
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "hybrid",
+    "values"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    137,
+    542080
+   ]
+  },
+  "step": {
+   "attrs": {
+    "long_name": "time since forecast_reference_time",
+    "standard_name": "forecast_period",
+    "units": "days"
+   },
+   "chunks": [],
+   "compressor": null,
+   "dims": [],
+   "dtype": "<i8",
+   "fill_value": null,
+   "order": "C",
+   "shape": []
+  },
+  "time": {
+   "attrs": {
+    "calendar": "proleptic_gregorian",
+    "long_name": "initial time of forecast",
+    "standard_name": "forecast_reference_time",
+    "units": "hours since 1900-01-01 00:00:00"
+   },
+   "chunks": [
+    1323648
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time"
+   ],
+   "dtype": "<i8",
+   "fill_value": null,
+   "order": "C",
+   "shape": [
+    1323648
+   ]
+  },
+  "valid_time": {
+   "attrs": {
+    "calendar": "proleptic_gregorian",
+    "long_name": "time",
+    "standard_name": "time",
+    "units": "hours since 1900-01-01 00:00:00"
+   },
+   "chunks": [
+    1323648
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time"
+   ],
+   "dtype": "<f8",
+   "fill_value": null,
+   "order": "C",
+   "shape": [
+    1323648
+   ]
+  }
+ },
+ "data_vars": [
+  "cc",
+  "ciwc",
+  "clwc",
+  "crwc",
+  "cswc",
+  "o3",
+  "q"
+ ],
+ "dims": {
+  "hybrid": 137,
+  "time": 1323648,
+  "values": 542080
+ },
+ "static_vars": [],
+ "zarr_format": 2
+}

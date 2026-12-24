@@ -1,0 +1,142 @@
+{
+  "model-level-moisture": {
+    "caption": "Specific humidity, model level 105 (about 693 hPa), 2025-07-15 12:00 UTC",
+    "field_max": 13.205,
+    "field_min": 0.0,
+    "long_name": "Specific humidity",
+    "model_level": 105,
+    "model_level_pressure_hpa": 693.3,
+    "overview": {
+      "file:checksum": "1220d7d628c215f23ec85e8f2fbb32b9c223f0bec4be958f633648b910be7e525a3d",
+      "file:size": 959230
+    },
+    "thumbnail": {
+      "file:checksum": "12202625b022f94723dfd5213b261fffc1ab75946a7e0d1c35ea763b67fbcf7e0bc3",
+      "file:size": 225120
+    },
+    "time": "2025-07-15T12:00:00Z",
+    "unit": "g kg-1",
+    "variable": "q",
+    "vmax": 14,
+    "vmin": 0
+  },
+  "model-level-wind": {
+    "caption": "Vorticity (relative), model level 96 (about 508 hPa), 2025-07-15 12:00 UTC",
+    "field_max": 71.18,
+    "field_min": -53.021,
+    "long_name": "Vorticity (relative)",
+    "model_level": 96,
+    "model_level_pressure_hpa": 507.5,
+    "overview": {
+      "file:checksum": "12209d2baf110d0d3e348bf1678e648078bf0572fcc8e7b93de283e93cb117f4c088",
+      "file:size": 1547452
+    },
+    "thumbnail": {
+      "file:checksum": "1220e1b923d4043fa14285f6afea27b22ddb190ff3501e7e8e348a905ce9bebf976b",
+      "file:size": 293387
+    },
+    "time": "2025-07-15T12:00:00Z",
+    "unit": "1e-5 s-1",
+    "variable": "vo",
+    "vmax": 20,
+    "vmin": -20
+  },
+  "model-levels": {
+    "caption": "U component of wind, model level 79 (about 248 hPa), 2025-07-15 12:00 UTC",
+    "field_max": 80.786,
+    "field_min": -42.455,
+    "long_name": "U component of wind",
+    "model_level": 79,
+    "model_level_pressure_hpa": 248.4,
+    "overview": {
+      "file:checksum": "1220f0b6e32a9afa8305ef478ba8d96d974f83257856b660bbb5a2175a8afde5f942",
+      "file:size": 860524
+    },
+    "thumbnail": {
+      "file:checksum": "12200655dd0a952d227b62fb07eea6a92b0886b92e21b3745d36c52b389e26f2db9a",
+      "file:size": 182282
+    },
+    "time": "2025-07-15T12:00:00Z",
+    "unit": "m s-1",
+    "variable": "u_component_of_wind",
+    "vmax": 60,
+    "vmin": -60
+  },
+  "single-and-pressure-levels": {
+    "caption": "2 metre temperature, 2025-07-15 12:00 UTC",
+    "field_max": 49.064,
+    "field_min": -76.598,
+    "long_name": "2 metre temperature",
+    "overview": {
+      "file:checksum": "1220a1b2d03e867cec32fac5654896385f5fe2129f470ac82ff09fff795984930cdc",
+      "file:size": 757574
+    },
+    "thumbnail": {
+      "file:checksum": "12205c3800791414c3b1e4af614051575a8f805bb929fd0909ce335094b025248f15",
+      "file:size": 149496
+    },
+    "time": "2025-07-15T12:00:00Z",
+    "unit": "degrees C",
+    "variable": "2m_temperature",
+    "vmax": 45,
+    "vmin": -40
+  },
+  "single-level-forecast": {
+    "caption": "Total precipitation, 6 h forecast from 2025-07-15 06:00 UTC",
+    "field_max": 31.109,
+    "field_min": 0.0,
+    "long_name": "Total precipitation",
+    "overview": {
+      "file:checksum": "12207c7b41dfd3625a596e2dada4a81d7458dfb75e08165f5f50f37de953efc17e86",
+      "file:size": 874565
+    },
+    "step_hours": 6.0,
+    "thumbnail": {
+      "file:checksum": "122033757702571a3ed8eb758b2b03fafe706ef0c83a497ab49d3255b7564b0cfe0d",
+      "file:size": 203451
+    },
+    "time": "2025-07-15T06:00:00Z",
+    "unit": "mm in 6 hours",
+    "variable": "tp",
+    "vmax": 10,
+    "vmin": 0
+  },
+  "single-level-reanalysis": {
+    "caption": "Total column water vapour, 2025-07-15 12:00 UTC",
+    "field_max": 79.781,
+    "field_min": 0.093,
+    "long_name": "Total column water vapour",
+    "overview": {
+      "file:checksum": "122009447cb89f965f16a5a9ae0b5480b3b82c556fb0742cb5f39d1e105249db6109",
+      "file:size": 1033358
+    },
+    "thumbnail": {
+      "file:checksum": "1220ee971c279ed5b9519d7ca059bf46139088395236abfc2a7e8494b9d5087be71b",
+      "file:size": 202412
+    },
+    "time": "2025-07-15T12:00:00Z",
+    "unit": "kg m-2",
+    "variable": "tcwv",
+    "vmax": 70,
+    "vmin": 0
+  },
+  "single-level-surface": {
+    "caption": "Surface pressure, from the logarithm of surface pressure, 2025-07-15 12:00 UTC",
+    "field_max": 1045.891,
+    "field_min": 497.818,
+    "long_name": "Logarithm of surface pressure",
+    "overview": {
+      "file:checksum": "122036e0bdaae696a2aad590d403327ccc0056a3d48bee549462b0f6bfa56aa22ed8",
+      "file:size": 608728
+    },
+    "thumbnail": {
+      "file:checksum": "1220d1a1e5fb0cd4eed863fa09b463ce0cb613123451105dfeecfd64560836dec6a2",
+      "file:size": 133260
+    },
+    "time": "2025-07-15T12:00:00Z",
+    "unit": "hPa",
+    "variable": "lnsp",
+    "vmax": 1040,
+    "vmin": 500
+  }
+}

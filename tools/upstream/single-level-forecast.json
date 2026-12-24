@@ -1,0 +1,796 @@
+{
+ "arrays": {
+  "cp": {
+   "attrs": {
+    "GRIB_gridType": "reduced_gg",
+    "GRIB_paramId": 143,
+    "GRIB_shortName": "cp",
+    "GRIB_stepType": "accum",
+    "long_name": "Convective precipitation",
+    "standard_name": "lwe_thickness_of_convective_precipitation_amount",
+    "units": "m"
+   },
+   "chunks": [
+    1,
+    1,
+    542080
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "step",
+    "values"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    110304,
+    19,
+    542080
+   ]
+  },
+  "crr": {
+   "attrs": {
+    "GRIB_gridType": "reduced_gg",
+    "GRIB_paramId": 228218,
+    "GRIB_shortName": "crr",
+    "GRIB_stepType": "instant",
+    "long_name": "Convective rain rate",
+    "standard_name": "unknown",
+    "units": "kg m**-2 s**-1"
+   },
+   "chunks": [
+    1,
+    1,
+    542080
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "step",
+    "values"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    110304,
+    19,
+    542080
+   ]
+  },
+  "csf": {
+   "attrs": {
+    "GRIB_gridType": "reduced_gg",
+    "GRIB_paramId": 239,
+    "GRIB_shortName": "csf",
+    "GRIB_stepType": "accum",
+    "long_name": "Convective snowfall",
+    "standard_name": "unknown",
+    "units": "m of water equivalent"
+   },
+   "chunks": [
+    1,
+    1,
+    542080
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "step",
+    "values"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    110304,
+    19,
+    542080
+   ]
+  },
+  "csfr": {
+   "attrs": {
+    "GRIB_gridType": "reduced_gg",
+    "GRIB_paramId": 228220,
+    "GRIB_shortName": "csfr",
+    "GRIB_stepType": "instant",
+    "long_name": "Convective snowfall rate water equivalent",
+    "standard_name": "unknown",
+    "units": "kg m**-2 s**-1"
+   },
+   "chunks": [
+    1,
+    1,
+    542080
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "step",
+    "values"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    110304,
+    19,
+    542080
+   ]
+  },
+  "es": {
+   "attrs": {
+    "GRIB_gridType": "reduced_gg",
+    "GRIB_paramId": 44,
+    "GRIB_shortName": "es",
+    "GRIB_stepType": "accum",
+    "long_name": "Snow evaporation",
+    "standard_name": "unknown",
+    "units": "m of water equivalent"
+   },
+   "chunks": [
+    1,
+    1,
+    542080
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "step",
+    "values"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    110304,
+    19,
+    542080
+   ]
+  },
+  "gwd": {
+   "attrs": {
+    "GRIB_gridType": "reduced_gg",
+    "GRIB_paramId": 197,
+    "GRIB_shortName": "gwd",
+    "GRIB_stepType": "accum",
+    "long_name": "Gravity wave dissipation",
+    "standard_name": "unknown",
+    "units": "J m**-2"
+   },
+   "chunks": [
+    1,
+    1,
+    542080
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "step",
+    "values"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    110304,
+    19,
+    542080
+   ]
+  },
+  "latitude": {
+   "attrs": {
+    "long_name": "latitude",
+    "standard_name": "latitude",
+    "units": "degrees_north"
+   },
+   "chunks": [
+    542080
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "values"
+   ],
+   "dtype": "<f8",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    542080
+   ]
+  },
+  "longitude": {
+   "attrs": {
+    "long_name": "longitude",
+    "standard_name": "longitude",
+    "units": "degrees_east"
+   },
+   "chunks": [
+    542080
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "values"
+   ],
+   "dtype": "<f8",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    542080
+   ]
+  },
+  "lsf": {
+   "attrs": {
+    "GRIB_gridType": "reduced_gg",
+    "GRIB_paramId": 240,
+    "GRIB_shortName": "lsf",
+    "GRIB_stepType": "accum",
+    "long_name": "Large-scale snowfall",
+    "standard_name": "unknown",
+    "units": "m of water equivalent"
+   },
+   "chunks": [
+    1,
+    1,
+    542080
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "step",
+    "values"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    110304,
+    19,
+    542080
+   ]
+  },
+  "lsp": {
+   "attrs": {
+    "GRIB_gridType": "reduced_gg",
+    "GRIB_paramId": 142,
+    "GRIB_shortName": "lsp",
+    "GRIB_stepType": "accum",
+    "long_name": "Large-scale precipitation",
+    "standard_name": "lwe_thickness_of_stratiform_precipitation_amount",
+    "units": "m"
+   },
+   "chunks": [
+    1,
+    1,
+    542080
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "step",
+    "values"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    110304,
+    19,
+    542080
+   ]
+  },
+  "lspf": {
+   "attrs": {
+    "GRIB_gridType": "reduced_gg",
+    "GRIB_paramId": 50,
+    "GRIB_shortName": "lspf",
+    "GRIB_stepType": "accum",
+    "long_name": "Large-scale precipitation fraction",
+    "standard_name": "unknown",
+    "units": "s"
+   },
+   "chunks": [
+    1,
+    1,
+    542080
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "step",
+    "values"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    110304,
+    19,
+    542080
+   ]
+  },
+  "lsrr": {
+   "attrs": {
+    "GRIB_gridType": "reduced_gg",
+    "GRIB_paramId": 228219,
+    "GRIB_shortName": "lsrr",
+    "GRIB_stepType": "instant",
+    "long_name": "Large scale rain rate",
+    "standard_name": "unknown",
+    "units": "kg m**-2 s**-1"
+   },
+   "chunks": [
+    1,
+    1,
+    542080
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "step",
+    "values"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    110304,
+    19,
+    542080
+   ]
+  },
+  "lssfr": {
+   "attrs": {
+    "GRIB_gridType": "reduced_gg",
+    "GRIB_paramId": 228221,
+    "GRIB_shortName": "lssfr",
+    "GRIB_stepType": "instant",
+    "long_name": "Large scale snowfall rate water equivalent",
+    "standard_name": "unknown",
+    "units": "kg m**-2 s**-1"
+   },
+   "chunks": [
+    1,
+    1,
+    542080
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "step",
+    "values"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    110304,
+    19,
+    542080
+   ]
+  },
+  "number": {
+   "attrs": {
+    "long_name": "ensemble member numerical id",
+    "standard_name": "realization",
+    "units": "1"
+   },
+   "chunks": [],
+   "compressor": null,
+   "dims": [],
+   "dtype": "<i8",
+   "fill_value": null,
+   "order": "C",
+   "shape": []
+  },
+  "ptype": {
+   "attrs": {
+    "GRIB_gridType": "reduced_gg",
+    "GRIB_paramId": 260015,
+    "GRIB_shortName": "ptype",
+    "GRIB_stepType": "instant",
+    "long_name": "Precipitation type",
+    "standard_name": "unknown",
+    "units": "code table (4.201)"
+   },
+   "chunks": [
+    1,
+    1,
+    542080
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "step",
+    "values"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    110304,
+    19,
+    542080
+   ]
+  },
+  "rsn": {
+   "attrs": {
+    "GRIB_gridType": "reduced_gg",
+    "GRIB_paramId": 33,
+    "GRIB_shortName": "rsn",
+    "GRIB_stepType": "instant",
+    "long_name": "Snow density",
+    "standard_name": "unknown",
+    "units": "kg m**-3"
+   },
+   "chunks": [
+    1,
+    1,
+    542080
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "step",
+    "values"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    110304,
+    19,
+    542080
+   ]
+  },
+  "sd": {
+   "attrs": {
+    "GRIB_gridType": "reduced_gg",
+    "GRIB_paramId": 141,
+    "GRIB_shortName": "sd",
+    "GRIB_stepType": "instant",
+    "long_name": "Snow depth",
+    "standard_name": "lwe_thickness_of_surface_snow_amount",
+    "units": "m of water equivalent"
+   },
+   "chunks": [
+    1,
+    1,
+    542080
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "step",
+    "values"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    110304,
+    19,
+    542080
+   ]
+  },
+  "sf": {
+   "attrs": {
+    "GRIB_gridType": "reduced_gg",
+    "GRIB_paramId": 144,
+    "GRIB_shortName": "sf",
+    "GRIB_stepType": "accum",
+    "long_name": "Snowfall",
+    "standard_name": "lwe_thickness_of_snowfall_amount",
+    "units": "m of water equivalent"
+   },
+   "chunks": [
+    1,
+    1,
+    542080
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "step",
+    "values"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    110304,
+    19,
+    542080
+   ]
+  },
+  "smlt": {
+   "attrs": {
+    "GRIB_gridType": "reduced_gg",
+    "GRIB_paramId": 45,
+    "GRIB_shortName": "smlt",
+    "GRIB_stepType": "accum",
+    "long_name": "Snowmelt",
+    "standard_name": "unknown",
+    "units": "m of water equivalent"
+   },
+   "chunks": [
+    1,
+    1,
+    542080
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "step",
+    "values"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    110304,
+    19,
+    542080
+   ]
+  },
+  "ssrd": {
+   "attrs": {
+    "GRIB_gridType": "reduced_gg",
+    "GRIB_paramId": 169,
+    "GRIB_shortName": "ssrd",
+    "GRIB_stepType": "accum",
+    "long_name": "Surface short-wave (solar) radiation downwards",
+    "standard_name": "surface_downwelling_shortwave_flux_in_air",
+    "units": "J m**-2"
+   },
+   "chunks": [
+    1,
+    1,
+    542080
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "step",
+    "values"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    110304,
+    19,
+    542080
+   ]
+  },
+  "step": {
+   "attrs": {
+    "long_name": "time since forecast_reference_time",
+    "standard_name": "forecast_period",
+    "units": "hours"
+   },
+   "chunks": [
+    1
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "step"
+   ],
+   "dtype": "<f8",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    19
+   ]
+  },
+  "str": {
+   "attrs": {
+    "GRIB_gridType": "reduced_gg",
+    "GRIB_paramId": 177,
+    "GRIB_shortName": "str",
+    "GRIB_stepType": "accum",
+    "long_name": "Surface net long-wave (thermal) radiation",
+    "standard_name": "surface_net_upward_longwave_flux",
+    "units": "J m**-2"
+   },
+   "chunks": [
+    1,
+    1,
+    542080
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "step",
+    "values"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    110304,
+    19,
+    542080
+   ]
+  },
+  "strd": {
+   "attrs": {
+    "GRIB_gridType": "reduced_gg",
+    "GRIB_paramId": 175,
+    "GRIB_shortName": "strd",
+    "GRIB_stepType": "accum",
+    "long_name": "Surface long-wave (thermal) radiation downwards",
+    "standard_name": "unknown",
+    "units": "J m**-2"
+   },
+   "chunks": [
+    1,
+    1,
+    542080
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "step",
+    "values"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    110304,
+    19,
+    542080
+   ]
+  },
+  "surface": {
+   "attrs": {
+    "long_name": "original GRIB coordinate for key: level(surface)",
+    "units": "1"
+   },
+   "chunks": [],
+   "compressor": null,
+   "dims": [],
+   "dtype": "<f8",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": []
+  },
+  "time": {
+   "attrs": {
+    "calendar": "proleptic_gregorian",
+    "long_name": "initial time of forecast",
+    "standard_name": "forecast_reference_time",
+    "units": "hours since 1900-01-01T06:00:00.000000"
+   },
+   "chunks": [
+    110304
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time"
+   ],
+   "dtype": "<i8",
+   "fill_value": null,
+   "order": "C",
+   "shape": [
+    110304
+   ]
+  },
+  "tp": {
+   "attrs": {
+    "GRIB_gridType": "reduced_gg",
+    "GRIB_paramId": 228,
+    "GRIB_shortName": "tp",
+    "GRIB_stepType": "accum",
+    "long_name": "Total precipitation",
+    "standard_name": "unknown",
+    "units": "m"
+   },
+   "chunks": [
+    1,
+    1,
+    542080
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "step",
+    "values"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    110304,
+    19,
+    542080
+   ]
+  },
+  "ttr": {
+   "attrs": {
+    "GRIB_gridType": "reduced_gg",
+    "GRIB_paramId": 179,
+    "GRIB_shortName": "ttr",
+    "GRIB_stepType": "accum",
+    "long_name": "Top net long-wave (thermal) radiation",
+    "standard_name": "toa_outgoing_longwave_flux",
+    "units": "J m**-2"
+   },
+   "chunks": [
+    1,
+    1,
+    542080
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "step",
+    "values"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    110304,
+    19,
+    542080
+   ]
+  },
+  "valid_time": {
+   "attrs": {
+    "calendar": "proleptic_gregorian",
+    "long_name": "time",
+    "standard_name": "time",
+    "units": "hours since 1900-01-01 06:00:00"
+   },
+   "chunks": [
+    1,
+    19
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "step"
+   ],
+   "dtype": "<i8",
+   "fill_value": null,
+   "order": "C",
+   "shape": [
+    110304,
+    19
+   ]
+  }
+ },
+ "data_vars": [
+  "cp",
+  "crr",
+  "csf",
+  "csfr",
+  "es",
+  "gwd",
+  "lsf",
+  "lsp",
+  "lspf",
+  "lsrr",
+  "lssfr",
+  "ptype",
+  "rsn",
+  "sd",
+  "sf",
+  "smlt",
+  "ssrd",
+  "str",
+  "strd",
+  "tp",
+  "ttr"
+ ],
+ "dims": {
+  "step": 19,
+  "time": 110304,
+  "values": 542080
+ },
+ "static_vars": [],
+ "zarr_format": 2
+}

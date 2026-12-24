@@ -1,0 +1,213 @@
+{
+ "arrays": {
+  "d": {
+   "attrs": {
+    "GRIB_gridType": "sh",
+    "GRIB_paramId": 155,
+    "GRIB_shortName": "d",
+    "GRIB_stepType": "instant",
+    "long_name": "Divergence",
+    "standard_name": "divergence_of_wind",
+    "units": "s**-1"
+   },
+   "chunks": [
+    1,
+    1,
+    410240
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "hybrid",
+    "values"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    137,
+    410240
+   ]
+  },
+  "hybrid": {
+   "attrs": {
+    "long_name": "hybrid level",
+    "standard_name": "atmosphere_hybrid_sigma_pressure_coordinate",
+    "units": "1"
+   },
+   "chunks": [
+    1
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "hybrid"
+   ],
+   "dtype": "<f8",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    137
+   ]
+  },
+  "step": {
+   "attrs": {
+    "long_name": "time since forecast_reference_time",
+    "standard_name": "forecast_period",
+    "units": "days"
+   },
+   "chunks": [],
+   "compressor": null,
+   "dims": [],
+   "dtype": "<i8",
+   "fill_value": null,
+   "order": "C",
+   "shape": []
+  },
+  "t": {
+   "attrs": {
+    "GRIB_gridType": "sh",
+    "GRIB_paramId": 130,
+    "GRIB_shortName": "t",
+    "GRIB_stepType": "instant",
+    "long_name": "Temperature",
+    "standard_name": "air_temperature",
+    "units": "K"
+   },
+   "chunks": [
+    1,
+    1,
+    410240
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "hybrid",
+    "values"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    137,
+    410240
+   ]
+  },
+  "time": {
+   "attrs": {
+    "calendar": "proleptic_gregorian",
+    "long_name": "initial time of forecast",
+    "standard_name": "forecast_reference_time",
+    "units": "hours since 1900-01-01 00:00:00"
+   },
+   "chunks": [
+    1323648
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time"
+   ],
+   "dtype": "<i8",
+   "fill_value": null,
+   "order": "C",
+   "shape": [
+    1323648
+   ]
+  },
+  "valid_time": {
+   "attrs": {
+    "calendar": "proleptic_gregorian",
+    "long_name": "time",
+    "standard_name": "time",
+    "units": "hours since 1900-01-01 00:00:00"
+   },
+   "chunks": [
+    1323648
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time"
+   ],
+   "dtype": "<f8",
+   "fill_value": null,
+   "order": "C",
+   "shape": [
+    1323648
+   ]
+  },
+  "vo": {
+   "attrs": {
+    "GRIB_gridType": "sh",
+    "GRIB_paramId": 138,
+    "GRIB_shortName": "vo",
+    "GRIB_stepType": "instant",
+    "long_name": "Vorticity (relative)",
+    "standard_name": "atmosphere_relative_vorticity",
+    "units": "s**-1"
+   },
+   "chunks": [
+    1,
+    1,
+    410240
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "hybrid",
+    "values"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    137,
+    410240
+   ]
+  },
+  "w": {
+   "attrs": {
+    "GRIB_gridType": "sh",
+    "GRIB_paramId": 135,
+    "GRIB_shortName": "w",
+    "GRIB_stepType": "instant",
+    "long_name": "Vertical velocity",
+    "standard_name": "lagrangian_tendency_of_air_pressure",
+    "units": "Pa s**-1"
+   },
+   "chunks": [
+    1,
+    1,
+    410240
+   ],
+   "compressor": "lz4",
+   "dims": [
+    "time",
+    "hybrid",
+    "values"
+   ],
+   "dtype": "<f4",
+   "fill_value": "NaN",
+   "order": "C",
+   "shape": [
+    1323648,
+    137,
+    410240
+   ]
+  }
+ },
+ "data_vars": [
+  "d",
+  "t",
+  "vo",
+  "w"
+ ],
+ "dims": {
+  "hybrid": 137,
+  "time": 1323648,
+  "values": 410240
+ },
+ "static_vars": [],
+ "zarr_format": 2
+}
