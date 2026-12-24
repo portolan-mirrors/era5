@@ -29,7 +29,7 @@ jobs:
       - name: Install the readers
         run: >-
           python -m pip install 'rashid>=0.5.2,<0.6.0' xarray==2026.12.0 zarr==3.5.0
-          gcsfs==2026.12.0 fsspec aiohttp numpy
+          gcsfs==2026.12.0 fsspec aiohttp numpy pyyaml==6.0.5
 
       - name: Documented examples, live stores
         env:

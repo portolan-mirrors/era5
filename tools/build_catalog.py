@@ -255,6 +255,14 @@ def check_preview(cid: str, coll: dict, rec: dict, summary: dict) -> None:
         raise SystemExit(
             f"{cid}: preview variable {pv!r} is no longer in the store. Choose another in "
             "tools/stores.yaml, run tools/render_previews.py, then rebuild.")
+    # The quickstart prints these, and its stated output must be what the code
+    # prints, so they cannot be sanitised. Values that would need it stop the
+    # build here, before any file is written.
+    arr = summary["arrays"][pv]
+    for value in (arr["attrs"].get("units", "unspecified"), *arr["dims"]):
+        if md_cell(value) != value:
+            raise SystemExit(f"{cid}: {pv} has units or a dimension name {value!r} that is not "
+                             "safe to print in a README; choose another preview variable.")
     for v in summary["data_vars"]:
         arr = summary["arrays"][v]
         for d, size, chunk in zip(arr["dims"], arr["shape"], arr["chunks"]):
@@ -465,12 +473,6 @@ def quickstart(cid: str, coll: dict, cfg: dict, summary: dict) -> str:
     arr = summary["arrays"][pv]
     units = arr["attrs"].get("units", "unspecified")
     dims = tuple(arr["dims"])
-    # The stated output must be what the code prints, so it cannot be
-    # sanitised. Upstream values that would need it stop the build instead.
-    for value in (units, *dims):
-        if md_cell(value) != value:
-            raise SystemExit(f"{cid}: {pv} has units or a dimension name {value!r} that is not "
-                             "safe to print in a README; choose another preview variable.")
     extra = ", decode_timedelta=False" if cid == FORECAST else ""
     fence = "`" * 3
     return f"""Needs `xarray`, `zarr` and `gcsfs`. It prints one variable's dimensions and units and
