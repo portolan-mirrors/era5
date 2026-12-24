@@ -11,7 +11,8 @@ Hourly ERA5 single-level analysis fields, such as 2 m temperature, mean sea leve
 | | |
 |---|---|
 | Store | [`co/single-level-reanalysis.zarr-v2`](https://github.com/google-research/arco-era5#single-level-reanalysis), Zarr v2, consolidated metadata |
-| HTTPS | `https://storage.googleapis.com/gcp-public-data-arco-era5/co/single-level-reanalysis.zarr-v2` |
+| HTTPS | `https://storage.googleapis.com/gcp-public-data-arco-era5/co/single-level-reanalysis.zarr-v2` (a prefix; GET on it returns 404) |
+| Metadata | [`.zmetadata`](https://storage.googleapis.com/gcp-public-data-arco-era5/co/single-level-reanalysis.zarr-v2/.zmetadata), the consolidated Zarr metadata |
 | Google Cloud | `gs://gcp-public-data-arco-era5/co/single-level-reanalysis.zarr-v2` (`storage_options={"token": "anon"}`) |
 | Time range | 1940-01-01T00:00:00Z to 2026-11-30T23:00:00Z, hourly |
 | Final ERA5 to | 2026-09-30 (later values are ERA5T and can still change) |

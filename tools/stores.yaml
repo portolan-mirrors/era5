@@ -51,6 +51,35 @@ collections:
     levels_hpa: [1, 2, 3, 5, 7, 10, 20, 30, 50, 70, 100, 125, 150, 175, 200, 225, 250, 300,
                  350, 400, 450, 500, 550, 600, 650, 700, 750, 775, 800, 825, 850, 875, 900,
                  925, 950, 975, 1000]
+    # styles: renders of the Zarr asset itself, for a TiTiler-xarray style
+    # tiler. Ranges are in the store's own units. Only the regular-grid stores
+    # have them: the N320 and T639 stores need regridding or a spectral
+    # transform first, which a render cannot express.
+    styles:
+      - id: 2m-temperature
+        title: 2 m temperature, K
+        variable: 2m_temperature
+        sel: {time: "2025-07-15T12:00:00"}
+        rescale: [213.15, 318.15]
+        colormap: rdylbu_r
+      - id: mean-sea-level-pressure
+        title: Mean sea level pressure, Pa
+        variable: mean_sea_level_pressure
+        sel: {time: "2025-07-15T12:00:00"}
+        rescale: [97000, 104000]
+        colormap: viridis
+      - id: total-column-water-vapour
+        title: Total column water vapour, kg m-2
+        variable: total_column_water_vapour
+        sel: {time: "2025-07-15T12:00:00"}
+        rescale: [0, 70]
+        colormap: brbg
+      - id: geopotential-500
+        title: Geopotential at 500 hPa, m2 s-2
+        variable: geopotential
+        sel: {time: "2025-07-15T12:00:00", level: 500}
+        rescale: [46500, 58500]
+        colormap: plasma
     preview:
       variable: 2m_temperature
       time: "2025-07-15T12:00"
@@ -71,6 +100,19 @@ collections:
     upstream_docs: https://github.com/google-research/arco-era5#025-model-level-data
     cds_dataset: reanalysis-era5-complete
     publisher_size: 5.88 PB
+    styles:
+      - id: u-wind-level-79
+        title: Eastward wind, model level 79 (about 248 hPa), m s-1
+        variable: u_component_of_wind
+        sel: {time: "2025-07-15T12:00:00", hybrid: 79}
+        rescale: [-60, 60]
+        colormap: puor_r
+      - id: temperature-level-137
+        title: Temperature, lowest model level 137, K
+        variable: temperature
+        sel: {time: "2025-07-15T12:00:00", hybrid: 137}
+        rescale: [213.15, 318.15]
+        colormap: rdylbu_r
     preview:
       variable: u_component_of_wind
       time: "2025-07-15T12:00"

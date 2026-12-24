@@ -11,7 +11,8 @@ ERA5 single-level fields that come from the short forecasts ERA5 runs twice a da
 | | |
 |---|---|
 | Store | [`co/single-level-forecast.zarr-v2`](https://github.com/google-research/arco-era5#single-level-forecast), Zarr v2, consolidated metadata |
-| HTTPS | `https://storage.googleapis.com/gcp-public-data-arco-era5/co/single-level-forecast.zarr-v2` |
+| HTTPS | `https://storage.googleapis.com/gcp-public-data-arco-era5/co/single-level-forecast.zarr-v2` (a prefix; GET on it returns 404) |
+| Metadata | [`.zmetadata`](https://storage.googleapis.com/gcp-public-data-arco-era5/co/single-level-forecast.zarr-v2/.zmetadata), the consolidated Zarr metadata |
 | Google Cloud | `gs://gcp-public-data-arco-era5/co/single-level-forecast.zarr-v2` (`storage_options={"token": "anon"}`) |
 | Time range | 1940-01-01T06:00:00Z to 2026-11-30T18:00:00Z, forecasts from 06 and 18 UTC, steps 0 to 18 h |
 | Final ERA5 to | 2026-09-30 (later values are ERA5T and can still change) |

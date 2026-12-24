@@ -4,7 +4,8 @@
 Checks, per collection: one `zarr` data asset with an https href to the
 public bucket, the Zarr v2 media type, an integer file:size, a gs:// alternate
 and xarray open kwargs; the datacube extension, with cube:variables matching
-the store summary in tools/upstream/; a render of the RGB overview COG; a temporal
+the store summary in tools/upstream/; a preview render of the RGB overview COG, and
+data renders that name a store variable and select every non-spatial dimension; a temporal
 extent that matches the store's time attributes in tools/upstream.json.
 """
 import json
@@ -43,9 +44,21 @@ for path in sorted((ROOT / "catalog").rglob("collection.json")):
     have = set(doc.get("cube:variables", {}))
     if not have or not have <= want or not set(summary["data_vars"]) <= have:
         errors.append(f"{rel}: cube:variables do not match the store summary")
-    renders = doc.get("renders", {}).values()
-    if not renders or any(r.get("assets") != ["overview"] for r in renders):
-        errors.append(f"{rel}: the render must target the RGB overview asset")
+    renders = doc.get("renders", {})
+    if renders.get("preview", {}).get("assets") != ["overview"]:
+        errors.append(f"{rel}: the preview render must target the RGB overview asset")
+    summary_arrays = summary["arrays"]
+    for key, r in renders.items():
+        if key == "preview":
+            continue
+        # A data style renders the Zarr asset: it must name a variable of the
+        # store, select every non-spatial dimension, and give a range.
+        arr = summary_arrays.get(r.get("variable"))
+        sel = {x.split("=", 1)[0] for x in r.get("sel", [])}
+        if r.get("assets") != ["zarr"] or arr is None or not r.get("rescale"):
+            errors.append(f"{rel}: render {key} needs the zarr asset, a store variable and a rescale")
+        elif set(arr["dims"]) - {"latitude", "longitude"} != sel:
+            errors.append(f"{rel}: render {key} must select exactly {set(arr['dims']) - {'latitude', 'longitude'}}")
     ov = doc.get("assets", {}).get("overview", {})
     if "visual" not in ov.get("roles", []) or not ov.get("datetime"):
         errors.append(f"{rel}: no visual overview COG with a datetime")

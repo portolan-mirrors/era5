@@ -358,6 +358,12 @@
       "title": "Zarr store root"
     },
     {
+      "rel": "describedby",
+      "href": "https://storage.googleapis.com/gcp-public-data-arco-era5/co/model-level-moisture.zarr-v2/.zmetadata",
+      "type": "application/json",
+      "title": "Consolidated Zarr metadata of the store"
+    },
+    {
       "rel": "related",
       "href": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-complete",
       "type": "text/html",

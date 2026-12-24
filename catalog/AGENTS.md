@@ -64,7 +64,10 @@ The `gs://` form in each asset's `alternate.gs.href` works the same with `gcsfs`
 - **Recent data are preliminary.** Times after `valid_time_stop` are ERA5T. ARCO's README
   says ERA5T comes "with approximately 1 week delay" and final ERA5 "with a 3 month delay".
   ECMWF overwrites ERA5T with final ERA5, so the last three months can change.
-- **Longitudes run 0 to 359.75 east.** Convert a western longitude with `lon % 360`.
+- **Longitudes run eastward from 0.** Convert a western longitude with `lon % 360`. The
+  regular 0.25 degree stores end at 359.75. The N320 stores' `longitude` array ends at
+  359.71875, and spacing differs by row. The T639 stores have no `longitude` at all:
+  synthesise a grid from the coefficients first (see the cloud-optimized guide).
 - **No CORS.** The bucket sends no `Access-Control-Allow-Origin` header, so a browser cannot
   read the stores. Python, R and command-line clients are not affected.
 - **Units are GRIB strings**, such as `m s**-1` and `(0 - 1)`, in each variable's `units`

@@ -255,6 +255,11 @@ def check_preview(cid: str, coll: dict, rec: dict, summary: dict) -> None:
         raise SystemExit(
             f"{cid}: preview variable {pv!r} is no longer in the store. Choose another in "
             "tools/stores.yaml, run tools/render_previews.py, then rebuild.")
+    for st in coll.get("styles", []):
+        sv = summary["arrays"].get(st["variable"])
+        if sv is None or not set(st["sel"]) <= set(sv["dims"]):
+            raise SystemExit(f"{cid}: style {st['id']!r} names {st['variable']!r} or a dimension "
+                             "the store no longer has; fix styles in tools/stores.yaml.")
     # The quickstart prints these, and its stated output must be what the code
     # prints, so they cannot be sanitised. Values that would need it stop the
     # build here, before any file is written.
@@ -347,7 +352,18 @@ def collection_doc(cid: str, coll: dict, cfg: dict, rec: dict, summary: dict,
                 "title": f"{preview['caption']} ({p['unit']}, colour range {p['vmin']} to "
                          f"{p['vmax']}, {p['cmap']})",
                 "assets": ["overview"],
-            }
+            },
+            # Data styles: renders of the Zarr asset, with the variable and
+            # the selection a TiTiler-xarray style tiler takes. Ranges are in
+            # store units.
+            **{st["id"]: {
+                "title": st["title"],
+                "assets": ["zarr"],
+                "variable": st["variable"],
+                "sel": [f"{k}={v}" for k, v in st["sel"].items()],
+                "rescale": [st["rescale"]],
+                "colormap_name": st["colormap"],
+            } for st in coll.get("styles", [])},
         },
         "assets": {
             "zarr": {
@@ -396,6 +412,10 @@ def collection_doc(cid: str, coll: dict, cfg: dict, rec: dict, summary: dict,
             {"rel": "via", "href": coll["upstream_docs"], "type": "text/html",
              "title": f"ARCO-ERA5 documentation for {store}"},
             {"rel": "store", "href": https, "type": ZARR_V2, "title": "Zarr store root"},
+            # A store root is a prefix, and GET on it returns 404. The
+            # consolidated metadata is a real object a client can fetch.
+            {"rel": "describedby", "href": f"{https}/.zmetadata", "type": "application/json",
+             "title": "Consolidated Zarr metadata of the store"},
             *[{"rel": "related", "href": f"{CDS}{d}", "type": "text/html",
                "title": f"{DOIS[d][1]} in the Copernicus Climate Data Store"} for d in datasets],
             {"rel": "cite-as", "href": f"https://doi.org/{doi}", "type": "text/html",
@@ -461,6 +481,28 @@ def access_text(cid: str, coll: dict, pv: str, per_chunk: float, full: int,
             f"{human_bytes(per_chunk * month_steps)} for `{pv}`, to keep {month_steps} numbers.")
 
 
+def styles_text(coll: dict) -> str:
+    """A README section for the data styles in `renders`, when there are any."""
+    styles = coll.get("styles", [])
+    if not styles:
+        return ""
+    rows = "\n".join(
+        f"| `{st['id']}` | `{st['variable']}` | "
+        f"{', '.join(f'{k}={v}' for k, v in st['sel'].items())} | "
+        f"{st['rescale'][0]} to {st['rescale'][1]} | `{st['colormap']}` |" for st in styles)
+    return f"""## Styles
+
+The `renders` of `collection.json` hold these styles of the Zarr asset, for a
+TiTiler-xarray style tiler. Ranges are in the store's own units. Change `sel` to map
+another time or level.
+
+| Render | Variable | Selection | Range | Colormap |
+|---|---|---|---|---|
+{rows}
+
+"""
+
+
 def quickstart(cid: str, coll: dict, cfg: dict, summary: dict) -> str:
     """Open the store and print one variable's dimensions and units.
 
@@ -516,7 +558,8 @@ def collection_readme(cid: str, coll: dict, cfg: dict, rec: dict, summary: dict,
 | | |
 |---|---|
 | Store | [`{store}`]({coll['upstream_docs']}), Zarr v2, consolidated metadata |
-| HTTPS | `{cfg['https_base']}/{store}` |
+| HTTPS | `{cfg['https_base']}/{store}` (a prefix; GET on it returns 404) |
+| Metadata | [`.zmetadata`]({cfg['https_base']}/{store}/.zmetadata), the consolidated Zarr metadata |
 | Google Cloud | `{cfg['gs_base']}/{store}` (`storage_options={{"token": "anon"}}`) |
 | Time range | {start} to {end}, {"forecasts from 06 and 18 UTC, steps 0 to 18 h" if cid == FORECAST else "hourly"} |
 | Final ERA5 to | {a['valid_time_stop']} (later values are ERA5T and can still change) |
@@ -532,7 +575,7 @@ def collection_readme(cid: str, coll: dict, cfg: dict, rec: dict, summary: dict,
 
 {access_text(cid, coll, pv, per_chunk, full, month_steps)}
 
-## Quickstart
+{styles_text(coll)}## Quickstart
 
 {quickstart(cid, coll, cfg, summary)}
 

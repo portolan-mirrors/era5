@@ -436,6 +436,42 @@
       "assets": [
         "overview"
       ]
+    },
+    "u-wind-level-79": {
+      "title": "Eastward wind, model level 79 (about 248 hPa), m s-1",
+      "assets": [
+        "zarr"
+      ],
+      "variable": "u_component_of_wind",
+      "sel": [
+        "time=2025-07-15T12:00:00",
+        "hybrid=79"
+      ],
+      "rescale": [
+        [
+          -60,
+          60
+        ]
+      ],
+      "colormap_name": "puor_r"
+    },
+    "temperature-level-137": {
+      "title": "Temperature, lowest model level 137, K",
+      "assets": [
+        "zarr"
+      ],
+      "variable": "temperature",
+      "sel": [
+        "time=2025-07-15T12:00:00",
+        "hybrid=137"
+      ],
+      "rescale": [
+        [
+          213.15,
+          318.15
+        ]
+      ],
+      "colormap_name": "rdylbu_r"
     }
   },
   "assets": {
@@ -524,6 +560,12 @@
       "href": "https://storage.googleapis.com/gcp-public-data-arco-era5/ar/model-level-1h-0p25deg.zarr-v1",
       "type": "application/vnd.zarr; version=2",
       "title": "Zarr store root"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://storage.googleapis.com/gcp-public-data-arco-era5/ar/model-level-1h-0p25deg.zarr-v1/.zmetadata",
+      "type": "application/json",
+      "title": "Consolidated Zarr metadata of the store"
     },
     {
       "rel": "related",

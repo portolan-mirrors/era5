@@ -11,7 +11,8 @@ Hourly ERA5 reanalysis from 1940 on a regular 0.25 degree grid: every surface (s
 | | |
 |---|---|
 | Store | [`ar/full_37-1h-0p25deg-chunk-1.zarr-v3`](https://github.com/google-research/arco-era5#025-pressure-and-surface-level-data), Zarr v2, consolidated metadata |
-| HTTPS | `https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3` |
+| HTTPS | `https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3` (a prefix; GET on it returns 404) |
+| Metadata | [`.zmetadata`](https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3/.zmetadata), the consolidated Zarr metadata |
 | Google Cloud | `gs://gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3` (`storage_options={"token": "anon"}`) |
 | Time range | 1940-01-01T00:00:00Z to 2026-12-18T23:00:00Z, hourly |
 | Final ERA5 to | 2026-09-30 (later values are ERA5T and can still change) |
@@ -26,6 +27,19 @@ Hourly ERA5 reanalysis from 1940 on a regular 0.25 degree grid: every surface (s
 ## Access pattern
 
 Reading one time step of `2m_temperature` is one chunk read, about 2.4 MB. A month at one grid point reads 744 chunks, about 1.7 GB for `2m_temperature`, to keep 744 numbers.
+
+## Styles
+
+The `renders` of `collection.json` hold these styles of the Zarr asset, for a
+TiTiler-xarray style tiler. Ranges are in the store's own units. Change `sel` to map
+another time or level.
+
+| Render | Variable | Selection | Range | Colormap |
+|---|---|---|---|---|
+| `2m-temperature` | `2m_temperature` | time=2025-07-15T12:00:00 | 213.15 to 318.15 | `rdylbu_r` |
+| `mean-sea-level-pressure` | `mean_sea_level_pressure` | time=2025-07-15T12:00:00 | 97000 to 104000 | `viridis` |
+| `total-column-water-vapour` | `total_column_water_vapour` | time=2025-07-15T12:00:00 | 0 to 70 | `brbg` |
+| `geopotential-500` | `geopotential` | time=2025-07-15T12:00:00, level=500 | 46500 to 58500 | `plasma` |
 
 ## Quickstart
 

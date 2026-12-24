@@ -11,7 +11,8 @@ Hourly ERA5 upper-air variables on all 137 native model levels (hybrid sigma-pre
 | | |
 |---|---|
 | Store | [`ar/model-level-1h-0p25deg.zarr-v1`](https://github.com/google-research/arco-era5#025-model-level-data), Zarr v2, consolidated metadata |
-| HTTPS | `https://storage.googleapis.com/gcp-public-data-arco-era5/ar/model-level-1h-0p25deg.zarr-v1` |
+| HTTPS | `https://storage.googleapis.com/gcp-public-data-arco-era5/ar/model-level-1h-0p25deg.zarr-v1` (a prefix; GET on it returns 404) |
+| Metadata | [`.zmetadata`](https://storage.googleapis.com/gcp-public-data-arco-era5/ar/model-level-1h-0p25deg.zarr-v1/.zmetadata), the consolidated Zarr metadata |
 | Google Cloud | `gs://gcp-public-data-arco-era5/ar/model-level-1h-0p25deg.zarr-v1` (`storage_options={"token": "anon"}`) |
 | Time range | 1940-01-01T00:00:00Z to 2026-09-30T23:00:00Z, hourly |
 | Final ERA5 to | 2026-09-30 (later values are ERA5T and can still change) |
@@ -26,6 +27,17 @@ Hourly ERA5 upper-air variables on all 137 native model levels (hybrid sigma-pre
 ## Access pattern
 
 Reading one level chunk of one time step of `u_component_of_wind` is one chunk read, about 53.3 MB. A full time step of `u_component_of_wind`, every level, is 8 chunks, about 426.2 MB. A month of one level at one point reads 744 chunks, about 39.6 GB for `u_component_of_wind`, to keep 744 numbers.
+
+## Styles
+
+The `renders` of `collection.json` hold these styles of the Zarr asset, for a
+TiTiler-xarray style tiler. Ranges are in the store's own units. Change `sel` to map
+another time or level.
+
+| Render | Variable | Selection | Range | Colormap |
+|---|---|---|---|---|
+| `u-wind-level-79` | `u_component_of_wind` | time=2025-07-15T12:00:00, hybrid=79 | -60 to 60 | `puor_r` |
+| `temperature-level-137` | `temperature` | time=2025-07-15T12:00:00, hybrid=137 | 213.15 to 318.15 | `rdylbu_r` |
 
 ## Quickstart
 

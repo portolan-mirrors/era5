@@ -4615,6 +4615,75 @@
       "assets": [
         "overview"
       ]
+    },
+    "2m-temperature": {
+      "title": "2 m temperature, K",
+      "assets": [
+        "zarr"
+      ],
+      "variable": "2m_temperature",
+      "sel": [
+        "time=2025-07-15T12:00:00"
+      ],
+      "rescale": [
+        [
+          213.15,
+          318.15
+        ]
+      ],
+      "colormap_name": "rdylbu_r"
+    },
+    "mean-sea-level-pressure": {
+      "title": "Mean sea level pressure, Pa",
+      "assets": [
+        "zarr"
+      ],
+      "variable": "mean_sea_level_pressure",
+      "sel": [
+        "time=2025-07-15T12:00:00"
+      ],
+      "rescale": [
+        [
+          97000,
+          104000
+        ]
+      ],
+      "colormap_name": "viridis"
+    },
+    "total-column-water-vapour": {
+      "title": "Total column water vapour, kg m-2",
+      "assets": [
+        "zarr"
+      ],
+      "variable": "total_column_water_vapour",
+      "sel": [
+        "time=2025-07-15T12:00:00"
+      ],
+      "rescale": [
+        [
+          0,
+          70
+        ]
+      ],
+      "colormap_name": "brbg"
+    },
+    "geopotential-500": {
+      "title": "Geopotential at 500 hPa, m2 s-2",
+      "assets": [
+        "zarr"
+      ],
+      "variable": "geopotential",
+      "sel": [
+        "time=2025-07-15T12:00:00",
+        "level=500"
+      ],
+      "rescale": [
+        [
+          46500,
+          58500
+        ]
+      ],
+      "colormap_name": "plasma"
     }
   },
   "assets": {
@@ -4703,6 +4772,12 @@
       "href": "https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3",
       "type": "application/vnd.zarr; version=2",
       "title": "Zarr store root"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3/.zmetadata",
+      "type": "application/json",
+      "title": "Consolidated Zarr metadata of the store"
     },
     {
       "rel": "related",
