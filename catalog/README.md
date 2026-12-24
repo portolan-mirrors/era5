@@ -36,11 +36,12 @@ point series, fetch the time-chunked ERA5 from the
 [Copernicus Climate Data Store](https://cds.climate.copernicus.eu/), which needs an
 account, or read a short window here. Units are written the way GRIB writes them:
 `m s**-1` is metres per second. In the collection READMEs, the time range, ERA5 and ERA5T
-dates, grid, chunking and variables come from each store's metadata at the last sync. The
-stored size is an estimate: mean sampled chunk size times the chunks written, with chunk
-sizes re-sampled only when a variable is new, rechunked or had no chunks at the last
-sample. The uncompressed size is the
-publisher's figure, and the citations are kept by hand in `tools/stores.yaml`.
+dates, chunking and variables come from each store's metadata at the last sync. The stored
+size is an estimate: mean sampled chunk size times the chunks written, with chunk sizes
+re-sampled only when a variable is new, rechunked or had no chunks at the last sample. The
+rest is kept by hand: the grid description and the publisher's uncompressed size in
+`tools/stores.yaml` and `tools/build_catalog.py`, the choice of Climate Data Store dataset
+in `tools/stores.yaml`, and the dataset titles and DOIs in `tools/build_catalog.py`.
 
 ## What is not here
 
