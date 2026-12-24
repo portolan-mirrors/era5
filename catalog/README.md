@@ -38,6 +38,15 @@ each store's metadata at the last sync.
   them. `ar/model-level-1h-0p25deg.zarr-v2` holds only a `.zgroup` and is left out.
 - **The raw GRIB and NetCDF files** under `raw/`.
 
+## Update lag
+
+ARCO's documentation says the final ERA5 is "updated on a monthly cadence (on roughly the 9th
+of each month) with a 3 month delay", and the preliminary ERA5T arrives "with approximately 1
+week delay". Each store's `.zattrs` records both ends: `valid_time_stop` for ERA5 and
+`valid_time_stop_era5t` for ERA5T, and each collection README shows them. ECMWF replaces
+ERA5T with final ERA5 once it is ready, so values in the last three months can change.
+Source: [ARCO-ERA5 overview](https://github.com/google-research/arco-era5#overview).
+
 ## License and attribution
 
 ERA5 is released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/legalcode). The Climate Data Store's catalogue API

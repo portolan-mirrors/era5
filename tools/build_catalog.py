@@ -488,19 +488,11 @@ These values come from the store's own metadata at the last sync and change with
 
 ## Which access pattern this store suits
 
-Every array has a chunk length of 1 on `time`, and each chunk spans the whole globe.
+Every data variable has a chunk length of 1 on `time`, and each chunk spans the whole globe.
 {access_text(cid, coll, pv, per_chunk, full, month_steps)}
 For long point series, fetch the time-chunked ERA5 time series from the
 [Copernicus Climate Data Store](https://cds.climate.copernicus.eu/), which needs an
 account, or read a short window here.
-
-## Update lag
-
-ARCO's documentation says the final ERA5 is "updated on a monthly cadence (on roughly the 9th
-of each month) with a 3 month delay", and the preliminary ERA5T arrives "with approximately 1
-week delay". The store's `.zattrs` records both ends: `valid_time_stop` for ERA5 and
-`valid_time_stop_era5t` for ERA5T. ECMWF replaces ERA5T with final ERA5 once it is ready, so
-values in the last three months can change. Source: [ARCO-ERA5 overview]({ARCO_REPO}#overview).
 
 ## Variables
 
@@ -518,23 +510,15 @@ Cite the dataset:
 
 {cite_rows}
 
-Before 2 July 2025 the Copernicus data stores licensed ERA5 under the Licence to use
-Copernicus Products. ECMWF [replaced it with CC BY 4.0]({LICENCE_NOTICE}) on that date.
-The ARCO-ERA5 README still cites the old licence, at a URL that now returns 404.
+## Updates and provenance
 
-## Where the data comes from
-
-ECMWF produces ERA5 for the Copernicus Climate Change Service. Google Research converted it
-to Zarr in [ARCO-ERA5]({ARCO_REPO}) and serves the stores from the public bucket
-`gcp-public-data-arco-era5`, which is not requester-pays. This catalog links the store in
-place. It hosts only the metadata, the thumbnail and a small colour-mapped preview COG of
-one field at one time ({preview['caption']}).
-
-## How this catalog stays current
-
-A daily job reads this store's `.zattrs` and the checksum of its `.zmetadata`. When the time
-range or the variables change, it rebuilds this collection and publishes the new metadata.
-See the [catalog README](../../README.md#how-this-catalog-stays-current).
+ERA5T values, after the final ERA5 date in the table above, can still change. The
+[catalog README](../../README.md#update-lag) gives ARCO's update cadence, the
+[licence history](../../README.md#license-and-attribution) and how the
+[daily sync](../../README.md#how-this-catalog-stays-current) keeps this page current.
+Google Research's [ARCO-ERA5]({ARCO_REPO}) serves the store; this catalog links it in place
+and hosts only the metadata, the thumbnail and a colour-mapped preview COG of
+{preview['caption']}.
 """
 
 
@@ -660,6 +644,15 @@ each store's metadata at the last sync.
   copies and coarser regriddings (64 by 32 up to 1440 by 721 points) under `ar/1959-*`. The stores here supersede
   them. `ar/model-level-1h-0p25deg.zarr-v2` holds only a `.zgroup` and is left out.
 - **The raw GRIB and NetCDF files** under `raw/`.
+
+## Update lag
+
+ARCO's documentation says the final ERA5 is "updated on a monthly cadence (on roughly the 9th
+of each month) with a 3 month delay", and the preliminary ERA5T arrives "with approximately 1
+week delay". Each store's `.zattrs` records both ends: `valid_time_stop` for ERA5 and
+`valid_time_stop_era5t` for ERA5T, and each collection README shows them. ECMWF replaces
+ERA5T with final ERA5 once it is ready, so values in the last three months can change.
+Source: [ARCO-ERA5 overview]({ARCO_REPO}#overview).
 
 ## License and attribution
 
