@@ -1,0 +1,176 @@
+name: Sync
+
+# Keeps the catalog in step with the ARCO-ERA5 bucket. See "How this mirror
+# stays current" in README.md and the docstring of tools/sync.py.
+#
+# sync:    about 20 small requests. Most days it ends with changed=false.
+#          When a store moved, it rebuilds, gates, and publishes the metadata.
+# commit:  a separate job with contents: write and no cloud credentials
+#          commits the regenerated metadata and tools/upstream*.
+# notice:  opens or comments on one issue for a new store or a failed run.
+
+on:
+  schedule:
+    # Daily: ERA5T reaches the stores daily, about a week behind real time.
+    - cron: "17 8 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Report what changed and stop before writing anything"
+        type: boolean
+        default: false
+      force:
+        description: "Rebuild and publish even if nothing changed"
+        type: boolean
+        default: false
+
+# One writer at a time: a sync never overlaps a publish or another sync.
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      id-token: write
+      actions: write
+    outputs:
+      changed: ${{ steps.sync.outputs.changed }}
+      new_stores: ${{ steps.sync.outputs.new_stores }}
+      removed_stores: ${{ steps.sync.outputs.removed_stores }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: "24"
+          package-manager-cache: false
+
+      - name: Install the tools
+        run: |
+          python -m pip install pyyaml==6.0.5 boto3==1.45.8 'rashid>=0.5.2,<0.6.0' pyflakes
+          npm install --global stac-node-validator@2.0.0
+
+      - name: Probe the bucket, rebuild what changed
+        id: sync
+        env:
+          DRY_RUN: ${{ inputs.dry_run }}
+          FORCE: ${{ inputs.force }}
+        run: |
+          args=()
+          if [ "$DRY_RUN" = "true" ]; then args+=(--dry-run); fi
+          if [ "$FORCE" = "true" ]; then args+=(--force); fi
+          python3 tools/sync.py "${args[@]}"
+
+      # GitHub disables a schedule after 60 days with no repository activity.
+      # Re-enabling the workflow keeps it alive in a quiet stretch.
+      - name: Keep the schedule alive
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow enable sync.yml --repo "${{ github.repository }}"
+
+      - name: Gate the rebuilt catalog
+        if: steps.sync.outputs.changed == 'true' && inputs.dry_run != true
+        env:
+          CI_LIGHT: "1"
+        run: python3 tests/run_all.py
+
+      # The checked-in config publishes through data.source.coop with the
+      # maintainer's login. CI writes the same objects through the bucket
+      # behind Source Cooperative, with the org-wide role.
+      - name: Point the publisher at the bucket behind Source Cooperative
+        if: steps.sync.outputs.changed == 'true' && inputs.dry_run != true
+        run: |
+          sed -i 's#^write_prefix: .*#write_prefix: s3://us-west-2.opendata.source.coop/portolan-mirrors/era5#' catalog.publish.yaml
+          sed -i '/^profile:/d' catalog.publish.yaml
+
+      - name: Assume the Source Cooperative write role
+        if: steps.sync.outputs.changed == 'true' && inputs.dry_run != true
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::939788573396:role/source-coop-portolan-mirrors
+          role-session-name: ${{ github.event.repository.name }}-${{ github.run_id }}
+          aws-region: us-west-2
+
+      - name: Publish the metadata
+        if: steps.sync.outputs.changed == 'true' && inputs.dry_run != true
+        run: python3 tools/publish.py --confirm
+
+      # Straight after the publish, so a later failure cannot lose the
+      # metadata that now matches the bucket.
+      - name: Keep the regenerated metadata
+        if: steps.sync.outputs.changed == 'true' && inputs.dry_run != true
+        uses: actions/upload-artifact@v4
+        with:
+          name: synced-metadata
+          path: |
+            catalog/**/*.json
+            catalog/**/README.md
+            tools/upstream.json
+            tools/upstream/
+
+  commit:
+    needs: sync
+    if: needs.sync.outputs.changed == 'true' && inputs.dry_run != true
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: synced-metadata
+
+      - name: Commit what was published
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A catalog tools/upstream.json tools/upstream
+          git diff --cached --quiet && exit 0
+          git commit -m "chore(sync): update store metadata from ARCO-ERA5 (run ${{ github.run_id }})"
+          git push
+
+  notice:
+    needs: [sync, commit]
+    if: >-
+      always() && (failure() || needs.sync.outputs.new_stores != ''
+      || needs.sync.outputs.removed_stores != '')
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - name: Open or update the sync issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          NEW: ${{ needs.sync.outputs.new_stores }}
+          REMOVED: ${{ needs.sync.outputs.removed_stores }}
+          RESULT: ${{ needs.sync.result }}/${{ needs.commit.result }}
+        run: |
+          body="Run: $RUN (sync/commit: $RESULT)"
+          if [ -n "$NEW" ]; then
+            body="$body"$'\n\n'"New stores in the bucket, not catalogued: $NEW. Read them before adding any to tools/stores.yaml."
+          fi
+          if [ -n "$REMOVED" ]; then
+            body="$body"$'\n\n'"Catalogued stores gone from the bucket: $REMOVED."
+          fi
+          n=$(gh issue list --repo "$REPO" --state open --label sync --json number --jq '.[0].number')
+          if [ -n "$n" ]; then
+            gh issue comment "$n" --repo "$REPO" --body "$body"
+          else
+            gh label create sync --repo "$REPO" --force --color B60205
+            gh issue create --repo "$REPO" --label sync --title "Sync needs attention" --body "$body"
+          fi

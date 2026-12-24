@@ -1,0 +1,57 @@
+#!/usr/bin/env python3
+"""Each collection describes its Zarr store the way the catalog promises.
+
+Checks, per collection: one `zarr` data asset with an https href to the
+public bucket, the Zarr v2 media type, an integer file:size, a gs:// alternate
+and xarray open kwargs; the datacube extension, with cube:variables matching
+the store summary in tools/upstream/; a render with a rescale; a temporal
+extent that matches the store's time attributes in tools/upstream.json.
+"""
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+STATE = json.loads((ROOT / "tools" / "upstream.json").read_text())
+BUCKET = "https://storage.googleapis.com/gcp-public-data-arco-era5/"
+errors = []
+seen = 0
+for path in sorted((ROOT / "catalog").rglob("collection.json")):
+    doc = json.loads(path.read_text())
+    cid = doc["id"]
+    rel = path.relative_to(ROOT)
+    seen += 1
+    z = doc.get("assets", {}).get("zarr")
+    if not z:
+        errors.append(f"{rel}: no zarr asset")
+        continue
+    store = STATE["collections"][cid]["store"]
+    if z["href"] != BUCKET + store:
+        errors.append(f"{rel}: zarr href {z['href']} is not {BUCKET + store}")
+    if z.get("type") != "application/vnd.zarr; version=2":
+        errors.append(f"{rel}: zarr media type {z.get('type')}")
+    if not isinstance(z.get("file:size"), int) or z["file:size"] <= 0:
+        errors.append(f"{rel}: zarr file:size missing")
+    if z.get("alternate", {}).get("gs", {}).get("href") != f"gs://gcp-public-data-arco-era5/{store}":
+        errors.append(f"{rel}: gs alternate missing or wrong")
+    if "xarray:open_kwargs" not in z:
+        errors.append(f"{rel}: no xarray:open_kwargs")
+    if not any("datacube" in e for e in doc["stac_extensions"]):
+        errors.append(f"{rel}: datacube extension not declared")
+    summary = json.loads((ROOT / "tools" / "upstream" / f"{cid}.json").read_text())
+    want = set(summary["data_vars"]) | set(summary["static_vars"])
+    have = set(doc.get("cube:variables", {}))
+    if not have or not have <= want or not set(summary["data_vars"]) <= have:
+        errors.append(f"{rel}: cube:variables do not match the store summary")
+    if not any(r.get("rescale") for r in doc.get("renders", {}).values()):
+        errors.append(f"{rel}: no render with a rescale")
+    a = STATE["collections"][cid]["attrs"]
+    start, end = doc["extent"]["temporal"]["interval"][0]
+    stop = max(a["valid_time_stop"], a["valid_time_stop_era5t"])
+    if start[:10] != a["valid_time_start"] or end[:10] != stop:
+        errors.append(f"{rel}: temporal extent {start}..{end} does not match the store "
+                      f"({a['valid_time_start']}..{stop})")
+for e in errors:
+    print("FAIL", e)
+print(f"{seen} collections checked")
+sys.exit(1 if errors or not seen else 0)

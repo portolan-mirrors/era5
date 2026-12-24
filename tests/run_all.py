@@ -13,12 +13,16 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 
 TESTS = [
-    "test_setup.py",       # delete this one once setup is done
     "test_links.py",
     "test_publish.py",
     "test_upload_data.py",
     "test_stac_valid.py",
     "test_conformance.py",
+    "test_items_parquet.py",
+    "test_zarr_assets.py",
+    "test_build.py",
+    "test_sync.py",
+    "test_queries.py",     # runs the examples only with ERA5_QUERY_REMOTE=1
 ]
 
 failed = []

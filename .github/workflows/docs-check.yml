@@ -1,0 +1,40 @@
+name: Docs check
+
+# Run every Python example in catalog/**/AGENTS.md against the real stores and
+# compare its output with the guide, then run rashid on the published catalog.
+# Weekly: the examples read fixed 2025 dates, which change only if ECMWF
+# revises ERA5 or ARCO restructures a store.
+
+on:
+  schedule:
+    - cron: "41 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  docs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.12"
+
+      - name: Install the readers
+        run: >-
+          python -m pip install 'rashid>=0.5.2,<0.6.0' xarray==2026.12.0 zarr==3.5.0
+          gcsfs==2026.12.0 fsspec aiohttp numpy
+
+      - name: Documented examples, live stores
+        env:
+          ERA5_QUERY_REMOTE: "1"
+        run: python3 tests/test_queries.py
+
+      - name: rashid on the published catalog
+        run: rashid check https://data.source.coop/portolan-mirrors/era5/catalog.json --no-data

@@ -1,0 +1,52 @@
+#!/usr/bin/env python3
+"""Run every Python example in the published agent guides against the real stores.
+
+Each ```python block in catalog/**/AGENTS.md runs in a fresh interpreter. When
+the next fenced block after it is ```text, the example's output must equal
+that block, so a stated result cannot drift from what the code prints.
+
+The examples read the public ARCO-ERA5 bucket and the published catalog, so
+this runs only when ERA5_QUERY_REMOTE=1 (the weekly docs-check workflow and
+the verify step of the sync). Without it the test lists the blocks and passes.
+Needs xarray, zarr, gcsfs, fsspec and aiohttp.
+"""
+import os
+import re
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+FENCE = re.compile(r"```(\w+)\n(.*?)```", re.S)
+REMOTE = os.environ.get("ERA5_QUERY_REMOTE") == "1"
+
+blocks = []
+for md in sorted((ROOT / "catalog").rglob("AGENTS.md")):
+    fences = FENCE.findall(md.read_text())
+    for i, (lang, body) in enumerate(fences):
+        if lang != "python":
+            continue
+        expect = fences[i + 1][1] if i + 1 < len(fences) and fences[i + 1][0] == "text" else None
+        blocks.append((md.relative_to(ROOT), body, expect))
+
+if not REMOTE:
+    print(f"{len(blocks)} Python examples found; set ERA5_QUERY_REMOTE=1 to run them")
+    sys.exit(0 if blocks else 1)
+
+errors = []
+with tempfile.TemporaryDirectory() as tmp:
+    for n, (where, body, expect) in enumerate(blocks):
+        script = Path(tmp) / f"example_{n}.py"
+        script.write_text(body)
+        proc = subprocess.run([sys.executable, "-I", str(script)], capture_output=True,
+                              text=True, cwd=tmp, timeout=900)
+        if proc.returncode != 0:
+            errors.append(f"{where}: example {n} failed:\n{proc.stderr[-2000:]}")
+        elif expect is not None and proc.stdout.strip() != expect.strip():
+            errors.append(f"{where}: example {n} printed\n{proc.stdout}\nbut the guide says\n{expect}")
+        else:
+            print(f"ok {where} example {n}")
+for e in errors:
+    print("FAIL", e)
+sys.exit(1 if errors else 0)
