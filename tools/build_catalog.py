@@ -400,14 +400,24 @@ def collection_doc(cid: str, coll: dict, cfg: dict, rec: dict, summary: dict,
     return doc
 
 
+def md_cell(text: str) -> str:
+    """Upstream text, made safe for one Markdown table cell.
+
+    Long names and units come from the store's metadata, which this repository
+    does not control. Backticks, pipes and newlines are neutralised so no
+    upstream value can open a code fence or break out of its cell.
+    """
+    return " ".join(str(text).split()).replace("`", "'").replace("|", "/")
+
+
 def variable_table(summary: dict) -> str:
     rows = ["| Variable | Long name | Units | Dimensions |", "|---|---|---|---|"]
     for v in summary["data_vars"] + summary["static_vars"]:
         if v in COORDS:
             continue
         a = summary["arrays"][v]
-        rows.append(f"| `{v}` | {a['attrs'].get('long_name', '')} | "
-                    f"{a['attrs'].get('units', '').replace('|', '/')} | {', '.join(a['dims'])} |")
+        rows.append(f"| `{md_cell(v)}` | {md_cell(a['attrs'].get('long_name', ''))} | "
+                    f"{md_cell(a['attrs'].get('units', ''))} | {md_cell(', '.join(a['dims']))} |")
     return "\n".join(rows)
 
 
@@ -453,9 +463,13 @@ def quickstart(cid: str, coll: dict, cfg: dict, summary: dict) -> str:
     """
     pv = coll["preview"]["variable"]
     arr = summary["arrays"][pv]
+    units = md_cell(arr["attrs"].get("units", "unspecified"))
+    dims = tuple(md_cell(d) for d in arr["dims"])
     extra = ", decode_timedelta=False" if cid == FORECAST else ""
     fence = "`" * 3
-    return f"""Needs `xarray`, `zarr` and `gcsfs`. Opening reads only the consolidated metadata.
+    return f"""Needs `xarray`, `zarr` and `gcsfs`. It prints one variable's dimensions and units and
+reads no meteorological data: opening reads the consolidated metadata and the coordinate
+arrays.
 
 {fence}python
 import gcsfs  # noqa: F401  (xarray reads gs:// through it)
@@ -464,11 +478,11 @@ import zarr  # noqa: F401
 
 ds = xr.open_zarr("{cfg['gs_base']}/{coll['store']}", chunks=None,
                   storage_options={{"token": "anon"}}{extra})
-print(ds["{pv}"].dims, ds["{pv}"].attrs["units"])
+print(ds["{pv}"].dims, ds["{pv}"].attrs.get("units", "unspecified"))
 {fence}
 
 {fence}text
-{tuple(arr['dims'])} {arr['attrs']['units']}
+{dims} {units}
 {fence}"""
 
 
@@ -525,7 +539,7 @@ account, or read a short window here.
 
 {quickstart(cid, coll, cfg, summary)}
 
-[AGENTS.md](AGENTS.md) reads a time series and a map from this store.
+[AGENTS.md](AGENTS.md) has a worked query for this store, with its output.
 
 ## Variables
 

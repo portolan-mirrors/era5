@@ -36,7 +36,9 @@ account, or read a short window here.
 
 ## Quickstart
 
-Needs `xarray`, `zarr` and `gcsfs`. Opening reads only the consolidated metadata.
+Needs `xarray`, `zarr` and `gcsfs`. It prints one variable's dimensions and units and
+reads no meteorological data: opening reads the consolidated metadata and the coordinate
+arrays.
 
 ```python
 import gcsfs  # noqa: F401  (xarray reads gs:// through it)
@@ -45,14 +47,14 @@ import zarr  # noqa: F401
 
 ds = xr.open_zarr("gs://gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3", chunks=None,
                   storage_options={"token": "anon"})
-print(ds["2m_temperature"].dims, ds["2m_temperature"].attrs["units"])
+print(ds["2m_temperature"].dims, ds["2m_temperature"].attrs.get("units", "unspecified"))
 ```
 
 ```text
 ('time', 'latitude', 'longitude') K
 ```
 
-[AGENTS.md](AGENTS.md) reads a time series and a map from this store.
+[AGENTS.md](AGENTS.md) has a worked query for this store, with its output.
 
 ## Variables
 
@@ -304,7 +306,7 @@ print(ds["2m_temperature"].dims, ds["2m_temperature"].attrs["units"])
 | `vertical_integral_of_kinetic_energy` | Vertical integral of kinetic energy | J m**-2 | time, latitude, longitude |
 | `vertical_integral_of_mass_of_atmosphere` | Vertical integral of mass of atmosphere | kg m**-2 | time, latitude, longitude |
 | `vertical_integral_of_mass_tendency` | Vertical integral of mass tendency | kg m**-2 s**-1 | time, latitude, longitude |
-| `vertical_integral_of_northward_cloud_frozen_water_flux` | Vertical integral of northward cloud frozen water flux  | kg m**-1 s**-1 | time, latitude, longitude |
+| `vertical_integral_of_northward_cloud_frozen_water_flux` | Vertical integral of northward cloud frozen water flux | kg m**-1 s**-1 | time, latitude, longitude |
 | `vertical_integral_of_northward_cloud_liquid_water_flux` | Vertical integral of northward cloud liquid water flux | kg m**-1 s**-1 | time, latitude, longitude |
 | `vertical_integral_of_northward_geopotential_flux` | Vertical integral of northward geopotential flux | W m**-1 | time, latitude, longitude |
 | `vertical_integral_of_northward_heat_flux` | Vertical integral of northward heat flux | W m**-1 | time, latitude, longitude |

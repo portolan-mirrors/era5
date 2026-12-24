@@ -36,7 +36,9 @@ account, or read a short window here.
 
 ## Quickstart
 
-Needs `xarray`, `zarr` and `gcsfs`. Opening reads only the consolidated metadata.
+Needs `xarray`, `zarr` and `gcsfs`. It prints one variable's dimensions and units and
+reads no meteorological data: opening reads the consolidated metadata and the coordinate
+arrays.
 
 ```python
 import gcsfs  # noqa: F401  (xarray reads gs:// through it)
@@ -45,14 +47,14 @@ import zarr  # noqa: F401
 
 ds = xr.open_zarr("gs://gcp-public-data-arco-era5/co/single-level-forecast.zarr-v2", chunks=None,
                   storage_options={"token": "anon"}, decode_timedelta=False)
-print(ds["tp"].dims, ds["tp"].attrs["units"])
+print(ds["tp"].dims, ds["tp"].attrs.get("units", "unspecified"))
 ```
 
 ```text
 ('time', 'step', 'values') m
 ```
 
-[AGENTS.md](AGENTS.md) reads a time series and a map from this store.
+[AGENTS.md](AGENTS.md) has a worked query for this store, with its output.
 
 ## Variables
 
