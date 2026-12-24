@@ -25,8 +25,10 @@ on:
         default: false
 
 # One writer at a time: a sync never overlaps a publish or another sync.
+# A dry run writes nothing, so it gets its own group and can never displace a
+# pending writer.
 concurrency:
-  group: publish
+  group: ${{ inputs.dry_run && format('dry-run-{0}', github.run_id) || 'publish' }}
   cancel-in-progress: false
 
 permissions:
@@ -89,8 +91,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow enable sync.yml --repo "${{ github.repository }}"
 
-      - name: Gate the rebuilt catalog
-        if: steps.sync.outputs.changed == 'true' && inputs.dry_run != true
+      # The gates and the publish run on every real run, changed or not. The
+      # publish uploads only objects that differ from the bucket, so on a quiet
+      # day it uploads nothing; and it reconciles main with the bucket if a
+      # publish-on-merge run was displaced from the concurrency queue.
+      - name: Gate the catalog
+        if: inputs.dry_run != true
         env:
           CI_LIGHT: "1"
         run: python3 tests/run_all.py
@@ -99,13 +105,13 @@ jobs:
       # maintainer's login. CI writes the same objects through the bucket
       # behind Source Cooperative, with the org-wide role.
       - name: Point the publisher at the bucket behind Source Cooperative
-        if: steps.sync.outputs.changed == 'true' && inputs.dry_run != true
+        if: inputs.dry_run != true
         run: |
           sed -i 's#^write_prefix: .*#write_prefix: s3://us-west-2.opendata.source.coop/portolan-mirrors/era5#' catalog.publish.yaml
           sed -i '/^profile:/d' catalog.publish.yaml
 
       - name: Assume the Source Cooperative write role
-        if: steps.sync.outputs.changed == 'true' && inputs.dry_run != true
+        if: inputs.dry_run != true
         uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: arn:aws:iam::939788573396:role/source-coop-portolan-mirrors
@@ -113,7 +119,7 @@ jobs:
           aws-region: us-west-2
 
       - name: Publish the metadata
-        if: steps.sync.outputs.changed == 'true' && inputs.dry_run != true
+        if: inputs.dry_run != true
         run: python3 tools/publish.py --confirm
 
       # Straight after the publish, so a later failure cannot lose the
@@ -156,7 +162,7 @@ jobs:
           git add -A catalog tools/upstream.json tools/upstream
           git diff --cached --quiet && exit 0
           git commit -m "chore(sync): update store metadata from ARCO-ERA5 (run ${{ github.run_id }})"
-          git push
+          git push origin HEAD:refs/heads/main
 
   notice:
     needs: [sync, commit]

@@ -43,8 +43,6 @@ CDS = "https://cds.climate.copernicus.eu/datasets/"
 LICENCE_URL = "https://creativecommons.org/licenses/by/4.0/legalcode"
 LICENCE_NOTICE = ("https://forum.ecmwf.int/t/cc-by-licence-to-replace-licence-to-use-"
                   "copernicus-products-on-02-july-2025/13464")
-OLD_LICENCE = ("https://cds.climate.copernicus.eu/api/v2/terms/static/"
-               "licence-to-use-copernicus-products.pdf")
 ZARR_V2 = "application/vnd.zarr; version=2"
 COG = "image/tiff; application=geotiff; profile=cloud-optimized"
 PORTOLAN = "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json"
@@ -257,6 +255,15 @@ def check_preview(cid: str, coll: dict, rec: dict, summary: dict) -> None:
         raise SystemExit(
             f"{cid}: preview variable {pv!r} is no longer in the store. Choose another in "
             "tools/stores.yaml, run tools/render_previews.py, then rebuild.")
+    for v in summary["data_vars"]:
+        arr = summary["arrays"][v]
+        for d, size, chunk in zip(arr["dims"], arr["shape"], arr["chunks"]):
+            if (d == "time" and chunk != 1) or (d in ("latitude", "longitude", "values")
+                                                and chunk != size):
+                raise SystemExit(
+                    f"{cid}: {v} is chunked {arr['chunks']} on {arr['dims']}. The size "
+                    "estimate and the access text assume one time step per chunk and whole-"
+                    "globe chunks; update estimated_bytes and access_text before publishing.")
     missing = sorted(set(summary["data_vars"]) - set(rec.get("chunk_bytes", {})))
     if missing:
         raise SystemExit(f"{cid}: no sampled chunk size for {missing}; run tools/sync.py --resample")
@@ -503,9 +510,9 @@ Cite the dataset:
 
 {cite_rows}
 
-Before 2 July 2025 the Copernicus data stores licensed ERA5 under the
-[Licence to use Copernicus Products]({OLD_LICENCE}). ECMWF [replaced it with CC BY
-4.0]({LICENCE_NOTICE}) on that date. The ARCO-ERA5 README still points at the old licence.
+Before 2 July 2025 the Copernicus data stores licensed ERA5 under the Licence to use
+Copernicus Products. ECMWF [replaced it with CC BY 4.0]({LICENCE_NOTICE}) on that date.
+The ARCO-ERA5 README still cites the old licence, at a URL that now returns 404.
 
 ## Where the data comes from
 
@@ -653,19 +660,22 @@ gives `CC-BY-4.0` for each ERA5 dataset. Credit it as:
 
 > {ATTRIBUTION}
 
-Before 2 July 2025, ERA5 was under the [Licence to use Copernicus Products]({OLD_LICENCE}).
-ECMWF [replaced that licence with CC BY 4.0]({LICENCE_NOTICE}) for the Climate Data Store,
-the Atmosphere Data Store and the CEMS Early Warning Data Store on that date. The ARCO-ERA5
-README still cites the old licence. Each collection lists its Climate Data Store DOI.
+Before 2 July 2025, ERA5 was under the Licence to use Copernicus Products. ECMWF
+[replaced that licence with CC BY 4.0]({LICENCE_NOTICE}) for the Climate Data Store, the
+Atmosphere Data Store and the CEMS Early Warning Data Store on that date. The ARCO-ERA5
+README still cites the old licence, at a URL that now returns 404. Each collection lists its
+Climate Data Store DOI.
 
 ## How this catalog stays current
 
-`.github/workflows/sync.yml` runs daily, because ERA5T arrives daily. It reads the bucket
-listing of `ar/` and `co/` (two requests), each store's `.zattrs`, and the md5 of each
-`.zmetadata`. Nothing else is read. When a store's time range or variables change, the job
-rewrites that collection's extent, `cube:dimensions`, variables, size estimate and README,
-publishes the metadata to Source Cooperative, and commits it. When nothing changed, it does
-nothing. A store that appears in the bucket is reported in an issue, not added: a person
+`.github/workflows/sync.yml` runs daily, because ERA5T arrives daily. It checks that the
+bucket is not requester-pays, then reads the bucket listing of `ar/` and `co/` (two
+requests), each store's `.zattrs`, and the md5 of each `.zmetadata`. It downloads a
+`.zmetadata` only when that md5 moved, and lists one page of chunk objects only for a
+variable that is new or rechunked, for the size estimate. It never reads a data chunk. When
+a store's time range or metadata change, the job rewrites that collection's extent,
+`cube:dimensions`, variables, size estimate and README, publishes the metadata to Source
+Cooperative, and commits it. When nothing changed, it commits nothing and uploads nothing. A store that appears in the bucket is reported in an issue, not added: a person
 reads it first. The thumbnails and preview COGs show a fixed date and are not rebuilt.
 
 ## Where the data comes from

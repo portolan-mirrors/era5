@@ -8,7 +8,9 @@ ECMWF short names (`t2m`, `msl`, `tcwv`); `cube:variables` in
 
 ```python
 import numpy as np
+import gcsfs  # noqa: F401  (xarray reads gs:// through it)
 import xarray as xr
+import zarr  # noqa: F401
 
 ds = xr.open_zarr("gs://gcp-public-data-arco-era5/co/single-level-reanalysis.zarr-v2",
                   chunks=None, storage_options={"token": "anon"})

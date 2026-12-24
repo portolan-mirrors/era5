@@ -11,7 +11,9 @@ This is the query the catalog was built to answer. It reads 744 hourly chunks of
 global `2m_temperature` field, one per hour, and keeps one value from each:
 
 ```python
+import gcsfs  # noqa: F401  (xarray reads gs:// through it)
 import xarray as xr
+import zarr  # noqa: F401
 
 ds = xr.open_zarr(
     "gs://gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3",

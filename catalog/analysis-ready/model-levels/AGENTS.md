@@ -7,7 +7,9 @@ Store: `gs://gcp-public-data-arco-era5/ar/model-level-1h-0p25deg.zarr-v1`. Varia
 ## Read one level over a region
 
 ```python
+import gcsfs  # noqa: F401  (xarray reads gs:// through it)
 import xarray as xr
+import zarr  # noqa: F401
 
 ds = xr.open_zarr("gs://gcp-public-data-arco-era5/ar/model-level-1h-0p25deg.zarr-v1",
                   chunks=None, storage_options={"token": "anon"})

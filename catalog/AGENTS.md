@@ -27,7 +27,10 @@ needs `xarray`, `zarr`, `fsspec` and `aiohttp`. It reads only the consolidated m
 import json
 import urllib.request
 
+import aiohttp  # noqa: F401  (fsspec reads https:// through it)
+import fsspec  # noqa: F401
 import xarray as xr
+import zarr  # noqa: F401
 
 base = "https://data.source.coop/portolan-mirrors/era5"
 url = f"{base}/analysis-ready/single-and-pressure-levels/collection.json"
@@ -46,8 +49,10 @@ The `gs://` form in each asset's `alternate.gs.href` works the same with `gcsfs`
 
 ## Quirks that apply to every store
 
-- **Open with `chunks=None`.** Every array has one chunk per time step, and the time axis
-  has more than a million entries. `chunks={}` builds a dask graph with a task per chunk
+- **Open with `chunks=None`.** Every array has a chunk length of 1 on `time`, and the time
+  axis has 1,323,648 hourly entries (110,304 forecast starts in `single-level-forecast`).
+  A full time step is 1 chunk for a surface variable, but 8 to 137 chunks for a
+  model-level variable and 19 for a forecast variable. `chunks={}` builds a dask graph with a task per chunk
   before it reads anything: opening `single-and-pressure-levels` that way and reading one
   month at a point took 77 s, against 22 s with `chunks=None` (measured 2026-12-24).
 - **The time axis runs to the end of 2050.** ARCO allocates the whole axis up front. Steps

@@ -130,12 +130,20 @@ def fresh_copy(parent: Path) -> Path:
     shutil.copytree(ROOT / "tools", tmp / "tools", ignore=shutil.ignore_patterns("__pycache__"))
     shutil.copytree(ROOT / "catalog", tmp / "catalog",
                     ignore=shutil.ignore_patterns("*.tif", "*.png"))
+    # The scratch repository starts from the same baseline as the fake bucket.
+    (tmp / "tools" / "upstream.json").write_text(json.dumps(state, indent=1, sort_keys=True) + "\n")
     return tmp
 
 
 with tempfile.TemporaryDirectory() as d:
     parent = Path(d)
     state = json.loads((ROOT / "tools" / "upstream.json").read_text())
+    # A consistent baseline: every configured store is listed, whatever the
+    # repository's last sync saw. Removal scenarios remove a store explicitly.
+    import yaml
+    cfg = yaml.safe_load((ROOT / "tools" / "stores.yaml").read_text())
+    state["stores_seen"] = sorted(set(state["stores_seen"])
+                                  | {c["store"] for c in cfg["collections"].values()})
 
     tmp = fresh_copy(parent)
     before = (tmp / "tools" / "upstream.json").read_text()

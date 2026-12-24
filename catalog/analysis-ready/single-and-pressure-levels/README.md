@@ -333,9 +333,9 @@ Cite the dataset:
 - [ERA5 hourly data on single levels from 1940 to present](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels), DOI [10.24381/cds.adbb2d47](https://doi.org/10.24381/cds.adbb2d47)
 - [ERA5 hourly data on pressure levels from 1940 to present](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-pressure-levels), DOI [10.24381/cds.bd0915c6](https://doi.org/10.24381/cds.bd0915c6)
 
-Before 2 July 2025 the Copernicus data stores licensed ERA5 under the
-[Licence to use Copernicus Products](https://cds.climate.copernicus.eu/api/v2/terms/static/licence-to-use-copernicus-products.pdf). ECMWF [replaced it with CC BY
-4.0](https://forum.ecmwf.int/t/cc-by-licence-to-replace-licence-to-use-copernicus-products-on-02-july-2025/13464) on that date. The ARCO-ERA5 README still points at the old licence.
+Before 2 July 2025 the Copernicus data stores licensed ERA5 under the Licence to use
+Copernicus Products. ECMWF [replaced it with CC BY 4.0](https://forum.ecmwf.int/t/cc-by-licence-to-replace-licence-to-use-copernicus-products-on-02-july-2025/13464) on that date.
+The ARCO-ERA5 README still cites the old licence, at a URL that now returns 404.
 
 ## Where the data comes from
 

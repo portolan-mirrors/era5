@@ -128,7 +128,9 @@ def probe_store(cid: str, store: str, old: dict, old_summary: dict | None,
         rec["chunk_bytes_sampled"] = now()
         changes.append(f"{cid}: chunk sizes sampled")
     else:
-        added = [v for v in summary["data_vars"] if v not in sizes]
+        # A variable with no chunks written yet sampled nothing; retry it.
+        added = [v for v in summary["data_vars"]
+                 if v not in sizes or not sizes[v].get("sampled")]
         relaid = [v for v in summary["data_vars"] if v in sizes and old_summary is not None
                   and v in old_summary["arrays"]
                   and old_summary["arrays"][v]["chunks"] != summary["arrays"][v]["chunks"]]
@@ -160,7 +162,9 @@ def main() -> int:
 
     listed = upstream.list_stores("ar/") + upstream.list_stores("co/")
     seen = set(state.get("stores_seen", []))
-    new_stores = sorted(set(listed) - seen) if seen else []
+    configured = {c["store"] for c in cfg["collections"].values()}
+    # A catalogued store that vanished and came back is not new.
+    new_stores = sorted(set(listed) - seen - configured) if seen else []
     removed = sorted(c["store"] for c in cfg["collections"].values() if c["store"] not in listed)
 
     new_state = json.loads(json.dumps(state))
