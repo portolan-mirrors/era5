@@ -13,7 +13,7 @@
   ],
   "id": "single-and-pressure-levels",
   "title": "ERA5 hourly, surface and 37 pressure levels, 0.25 degree",
-  "description": "Hourly ERA5 reanalysis from 1940 on a regular 0.25 degree grid: every surface (single-level) variable that ARCO ingested, and the main upper-air variables on the 37 ERA5 pressure levels from 1000 to 1 hPa, in one Zarr store. The Zarr store is [ar/full_37-1h-0p25deg-chunk-1.zarr-v3](https://github.com/google-research/arco-era5#025-pressure-and-surface-level-data) in Google's public ARCO-ERA5 bucket, linked in place and read anonymously. The `zarr` asset opens it with xarray; [AGENTS.md](AGENTS.md) has the quirks and a worked query. Every chunk holds one time step of the whole globe, so the store suits reading maps, not long time series at one point.",
+  "description": "Hourly ERA5 reanalysis from 1940 on a regular 0.25 degree grid: every surface (single-level) variable that ARCO ingested, and the main upper-air variables on the 37 ERA5 pressure levels from 1000 to 1 hPa, in one Zarr store. The Zarr store is [ar/full_37-1h-0p25deg-chunk-1.zarr-v3](https://github.com/google-research/arco-era5#025-pressure-and-surface-level-data) in Google's public ARCO-ERA5 bucket, linked in place and read anonymously. The `zarr` asset opens it with xarray; [AGENTS.md](AGENTS.md) has the quirks and a worked query. Every data chunk holds one time step of the whole globe, so the store suits reading maps, not long time series at one point.",
   "license": "CC-BY-4.0",
   "keywords": [
     "ERA5",
@@ -103,7 +103,7 @@
   "era5:valid_time_stop": "2026-09-30",
   "era5:valid_time_stop_era5t": "2026-12-18",
   "era5:grid": "regular",
-  "era5:access_pattern": "map: each chunk is one time step of the whole globe; a full time step of one variable is 1 chunk(s)",
+  "era5:access_pattern": "map: each data-variable chunk is one time step of the whole globe; a full time step of one variable is 1 chunk(s)",
   "cube:dimensions": {
     "time": {
       "type": "temporal",

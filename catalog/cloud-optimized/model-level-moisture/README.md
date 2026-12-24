@@ -5,7 +5,7 @@
 > Agents and scripts: read [AGENTS.md](AGENTS.md) first. It has the quirks of this store
 > and a query that was run against it.
 
-ERA5 specific humidity, cloud fraction, cloud liquid and ice, rain, snow and ozone on all 137 model levels, on the N320 reduced Gaussian grid. The Zarr store is [co/model-level-moisture.zarr-v2](https://github.com/google-research/arco-era5#model-level-moisture) in Google's public ARCO-ERA5 bucket, linked in place and read anonymously. The `zarr` asset opens it with xarray; [AGENTS.md](AGENTS.md) has the quirks and a worked query. Every chunk holds one time step of the whole globe, so the store suits reading maps, not long time series at one point.
+ERA5 specific humidity, cloud fraction, cloud liquid and ice, rain, snow and ozone on all 137 model levels, on the N320 reduced Gaussian grid. The Zarr store is [co/model-level-moisture.zarr-v2](https://github.com/google-research/arco-era5#model-level-moisture) in Google's public ARCO-ERA5 bucket, linked in place and read anonymously. The `zarr` asset opens it with xarray; [AGENTS.md](AGENTS.md) has the quirks and a worked query. Every data chunk holds one time step of the whole globe, so the store suits reading maps, not long time series at one point.
 
 ![Specific humidity, model level 105 (about 693 hPa), 2025-07-15 12:00 UTC](thumbnail.png)
 
@@ -33,6 +33,26 @@ Reading one level chunk of one time step of `q` is one chunk read, about 1.1 MB.
 For long point series, fetch the time-chunked ERA5 time series from the
 [Copernicus Climate Data Store](https://cds.climate.copernicus.eu/), which needs an
 account, or read a short window here.
+
+## Quickstart
+
+Needs `xarray`, `zarr` and `gcsfs`. Opening reads only the consolidated metadata.
+
+```python
+import gcsfs  # noqa: F401  (xarray reads gs:// through it)
+import xarray as xr
+import zarr  # noqa: F401
+
+ds = xr.open_zarr("gs://gcp-public-data-arco-era5/co/model-level-moisture.zarr-v2", chunks=None,
+                  storage_options={"token": "anon"})
+print(ds["q"].dims, ds["q"].attrs["units"])
+```
+
+```text
+('time', 'hybrid', 'values') kg kg**-1
+```
+
+[AGENTS.md](AGENTS.md) reads a time series and a map from this store.
 
 ## Variables
 
@@ -63,7 +83,9 @@ Cite the dataset:
 ERA5T values, after the final ERA5 date in the table above, can still change. The
 [catalog README](../../README.md#update-lag) gives ARCO's update cadence, the
 [licence history](../../README.md#license-and-attribution) and how the
-[daily sync](../../README.md#how-this-catalog-stays-current) keeps this page current.
+[daily sync](../../README.md#how-this-catalog-stays-current) keeps this page current, and
+[where the data comes from](../../README.md#where-the-data-comes-from) names the producer
+and the host.
 Google Research's [ARCO-ERA5](https://github.com/google-research/arco-era5) serves the store; this catalog links it in place
 and hosts only the metadata, the thumbnail and a colour-mapped preview COG of
 Specific humidity, model level 105 (about 693 hPa), 2025-07-15 12:00 UTC.

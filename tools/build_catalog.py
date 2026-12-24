@@ -297,7 +297,7 @@ def collection_doc(cid: str, coll: dict, cfg: dict, rec: dict, summary: dict,
         f"[{store}]({coll['upstream_docs']}) in Google's public ARCO-ERA5 bucket, linked in "
         "place and read anonymously. The `zarr` asset opens it with xarray; "
         "[AGENTS.md](AGENTS.md) has the quirks and a worked query. "
-        f"Every chunk holds one time step of the whole globe, so the store suits reading "
+        f"Every data chunk holds one time step of the whole globe, so the store suits reading "
         "maps, not long time series at one point."
     )
     doc = {
@@ -325,7 +325,7 @@ def collection_doc(cid: str, coll: dict, cfg: dict, rec: dict, summary: dict,
         "era5:valid_time_stop": rec["attrs"]["valid_time_stop"],
         "era5:valid_time_stop_era5t": rec["attrs"]["valid_time_stop_era5t"],
         "era5:grid": coll["grid"],
-        "era5:access_pattern": ("map: each chunk is one time step of the whole globe; "
+        "era5:access_pattern": ("map: each data-variable chunk is one time step of the whole globe; "
                                 f"a full time step of one variable is "
                                 f"{chunks_per_step(summary['arrays'][p['variable']])} chunk(s)"),
         "cube:dimensions": cube_dimensions(cid, coll, summary, start, end),
@@ -445,6 +445,33 @@ def access_text(cid: str, coll: dict, pv: str, per_chunk: float, full: int,
             f"to keep {month_steps} numbers.")
 
 
+def quickstart(cid: str, coll: dict, cfg: dict, summary: dict) -> str:
+    """Open the store and print one variable's dimensions and units.
+
+    The stated output comes from the same summary the sync writes, and
+    tests/test_queries.py checks it against the live store.
+    """
+    pv = coll["preview"]["variable"]
+    arr = summary["arrays"][pv]
+    extra = ", decode_timedelta=False" if cid == FORECAST else ""
+    fence = "`" * 3
+    return f"""Needs `xarray`, `zarr` and `gcsfs`. Opening reads only the consolidated metadata.
+
+{fence}python
+import gcsfs  # noqa: F401  (xarray reads gs:// through it)
+import xarray as xr
+import zarr  # noqa: F401
+
+ds = xr.open_zarr("{cfg['gs_base']}/{coll['store']}", chunks=None,
+                  storage_options={{"token": "anon"}}{extra})
+print(ds["{pv}"].dims, ds["{pv}"].attrs["units"])
+{fence}
+
+{fence}text
+{tuple(arr['dims'])} {arr['attrs']['units']}
+{fence}"""
+
+
 def collection_readme(cid: str, coll: dict, cfg: dict, rec: dict, summary: dict,
                       preview: dict, doc: dict) -> str:
     url = f"{PUBLIC_BASE}/{coll['subcatalog']}/{cid}/collection.json"
@@ -494,6 +521,12 @@ For long point series, fetch the time-chunked ERA5 time series from the
 [Copernicus Climate Data Store](https://cds.climate.copernicus.eu/), which needs an
 account, or read a short window here.
 
+## Quickstart
+
+{quickstart(cid, coll, cfg, summary)}
+
+[AGENTS.md](AGENTS.md) reads a time series and a map from this store.
+
 ## Variables
 
 {variable_table(summary)}
@@ -515,7 +548,9 @@ Cite the dataset:
 ERA5T values, after the final ERA5 date in the table above, can still change. The
 [catalog README](../../README.md#update-lag) gives ARCO's update cadence, the
 [licence history](../../README.md#license-and-attribution) and how the
-[daily sync](../../README.md#how-this-catalog-stays-current) keeps this page current.
+[daily sync](../../README.md#how-this-catalog-stays-current) keeps this page current, and
+[where the data comes from](../../README.md#where-the-data-comes-from) names the producer
+and the host.
 Google Research's [ARCO-ERA5]({ARCO_REPO}) serves the store; this catalog links it in place
 and hosts only the metadata, the thumbnail and a colour-mapped preview COG of
 {preview['caption']}.

@@ -13,7 +13,7 @@
   ],
   "id": "model-level-wind",
   "title": "ERA5 hourly model-level temperature, vorticity, divergence and vertical velocity, spherical harmonics",
-  "description": "ERA5 temperature, relative vorticity, divergence and vertical velocity on all 137 model levels, as T639 spherical harmonic coefficients, the form the ECMWF model computes them in. The Zarr store is [co/model-level-wind.zarr-v2](https://github.com/google-research/arco-era5#model-level-wind) in Google's public ARCO-ERA5 bucket, linked in place and read anonymously. The `zarr` asset opens it with xarray; [AGENTS.md](AGENTS.md) has the quirks and a worked query. Every chunk holds one time step of the whole globe, so the store suits reading maps, not long time series at one point.",
+  "description": "ERA5 temperature, relative vorticity, divergence and vertical velocity on all 137 model levels, as T639 spherical harmonic coefficients, the form the ECMWF model computes them in. The Zarr store is [co/model-level-wind.zarr-v2](https://github.com/google-research/arco-era5#model-level-wind) in Google's public ARCO-ERA5 bucket, linked in place and read anonymously. The `zarr` asset opens it with xarray; [AGENTS.md](AGENTS.md) has the quirks and a worked query. Every data chunk holds one time step of the whole globe, so the store suits reading maps, not long time series at one point.",
   "license": "CC-BY-4.0",
   "keywords": [
     "ERA5",
@@ -103,7 +103,7 @@
   "era5:valid_time_stop": "2026-09-30",
   "era5:valid_time_stop_era5t": "2026-12-18",
   "era5:grid": "spectral",
-  "era5:access_pattern": "map: each chunk is one time step of the whole globe; a full time step of one variable is 137 chunk(s)",
+  "era5:access_pattern": "map: each data-variable chunk is one time step of the whole globe; a full time step of one variable is 137 chunk(s)",
   "cube:dimensions": {
     "time": {
       "type": "temporal",

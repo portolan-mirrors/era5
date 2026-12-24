@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Run every Python example in the published agent guides against the real stores.
 
-Each ```python block in catalog/**/AGENTS.md runs in a fresh interpreter. The
+Each ```python block in catalog/**/AGENTS.md and README.md runs in a fresh interpreter. The
 next fenced block after it must be ```text, and the example's output must
 equal that block, so a stated result cannot drift from what the code prints.
 An example with no stated output fails, so none goes unchecked.
@@ -23,7 +23,8 @@ FENCE = re.compile(r"```(\w+)\n(.*?)```", re.S)
 REMOTE = os.environ.get("ERA5_QUERY_REMOTE") == "1"
 
 blocks = []
-for md in sorted((ROOT / "catalog").rglob("AGENTS.md")):
+docs = sorted([*(ROOT / "catalog").rglob("AGENTS.md"), *(ROOT / "catalog").rglob("README.md")])
+for md in docs:
     fences = FENCE.findall(md.read_text())
     for i, (lang, body) in enumerate(fences):
         if lang != "python":

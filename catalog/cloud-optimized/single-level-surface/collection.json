@@ -13,7 +13,7 @@
   ],
   "id": "single-level-surface",
   "title": "ERA5 hourly surface pressure and orography, spherical harmonics",
-  "description": "The two ERA5 single-level fields that ECMWF keeps in spectral form, the logarithm of surface pressure and the surface geopotential, as T639 spherical harmonic coefficients. Together with the model-level stores they define the pressure of every model level. The Zarr store is [co/single-level-surface.zarr-v2](https://github.com/google-research/arco-era5#single-level-surface) in Google's public ARCO-ERA5 bucket, linked in place and read anonymously. The `zarr` asset opens it with xarray; [AGENTS.md](AGENTS.md) has the quirks and a worked query. Every chunk holds one time step of the whole globe, so the store suits reading maps, not long time series at one point.",
+  "description": "The two ERA5 single-level fields that ECMWF keeps in spectral form, the logarithm of surface pressure and the surface geopotential, as T639 spherical harmonic coefficients. Together with the model-level stores they define the pressure of every model level. The Zarr store is [co/single-level-surface.zarr-v2](https://github.com/google-research/arco-era5#single-level-surface) in Google's public ARCO-ERA5 bucket, linked in place and read anonymously. The `zarr` asset opens it with xarray; [AGENTS.md](AGENTS.md) has the quirks and a worked query. Every data chunk holds one time step of the whole globe, so the store suits reading maps, not long time series at one point.",
   "license": "CC-BY-4.0",
   "keywords": [
     "ERA5",
@@ -103,7 +103,7 @@
   "era5:valid_time_stop": "2026-09-30",
   "era5:valid_time_stop_era5t": "2026-11-30",
   "era5:grid": "spectral",
-  "era5:access_pattern": "map: each chunk is one time step of the whole globe; a full time step of one variable is 1 chunk(s)",
+  "era5:access_pattern": "map: each data-variable chunk is one time step of the whole globe; a full time step of one variable is 1 chunk(s)",
   "cube:dimensions": {
     "time": {
       "type": "temporal",

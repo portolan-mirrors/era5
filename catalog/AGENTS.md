@@ -54,12 +54,11 @@ The `gs://` form in each asset's `alternate.gs.href` works the same with `gcsfs`
   axis has 1,323,648 hourly entries (110,304 forecast starts in `single-level-forecast`).
   A full time step is 1 chunk for a surface variable, but 8 to 137 chunks for a
   model-level variable and 19 for a forecast variable. `chunks={}` builds a dask graph with a task per chunk
-  before it reads anything: opening `single-and-pressure-levels` that way and reading one
-  month at a point took 77 s, against 22 s with `chunks=None` (measured 2026-12-24).
+  before it reads anything, which on these stores means over a million tasks.
 - **The time axis runs to the end of 2050.** ARCO allocates the whole axis up front. Steps
   after the later of the store's `valid_time_stop` and `valid_time_stop_era5t` attributes
-  are unwritten and read as NaN. The later one is usually `valid_time_stop_era5t`, but not
-  always: in `model-levels` on 2026-12-24 it was `valid_time_stop`. Slice with both:
+  are unwritten and read as NaN. Which one is later differs from store to store and from
+  month to month; each collection README shows both. Slice with both:
   `stop = max(ds.attrs["valid_time_stop"], ds.attrs["valid_time_stop_era5t"])`, then
   `ds.sel(time=slice(ds.attrs["valid_time_start"], stop + "T23:00"))`.
 - **Recent data are preliminary.** Times after `valid_time_stop` are ERA5T. ARCO's README
