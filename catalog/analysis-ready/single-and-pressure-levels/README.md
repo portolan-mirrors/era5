@@ -2,7 +2,7 @@
 
 [Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/era5/analysis-ready/single-and-pressure-levels/collection.json) · [Source repository](https://github.com/portolan-mirrors/era5) · [Report a problem](https://github.com/portolan-mirrors/era5/issues) · [Hosting repository](https://source.coop/portolan-mirrors/era5) · [AGENTS.md](AGENTS.md): quirks and a worked query
 
-Hourly ERA5 reanalysis from 1940 on a regular 0.25 degree grid: every surface (single-level) variable that ARCO ingested, and the main upper-air variables on the 37 ERA5 pressure levels from 1000 to 1 hPa, in one Zarr store. The Zarr store is [ar/full_37-1h-0p25deg-chunk-1.zarr-v3](https://github.com/google-research/arco-era5#025-pressure-and-surface-level-data) in Google's public ARCO-ERA5 bucket, linked in place and read anonymously. The `zarr` asset opens it with xarray; [AGENTS.md](AGENTS.md) has the quirks and a worked query. Every data chunk holds one time step of the whole globe, so the store suits reading maps, not long time series at one point.
+Hourly ERA5 reanalysis from 1940 on a regular 0.25 degree grid: every surface (single-level) variable that ARCO ingested, and the main upper-air variables on the 37 ERA5 pressure levels from 1000 to 1 hPa, in one Zarr store.
 
 ![2 metre temperature, 2025-07-15 12:00 UTC](thumbnail.png)
 
@@ -25,7 +25,7 @@ Hourly ERA5 reanalysis from 1940 on a regular 0.25 degree grid: every surface (s
 
 ## Access pattern
 
-Reading one time step of `2m_temperature` is one chunk read, about 2.4 MB. That makes the store good for maps: one time step of the globe, or a region at a time. It is poor for long time series at one point: a month at one grid point reads 744 chunks, about 1.7 GB for `2m_temperature`, to keep 744 numbers.
+Reading one time step of `2m_temperature` is one chunk read, about 2.4 MB. A month at one grid point reads 744 chunks, about 1.7 GB for `2m_temperature`, to keep 744 numbers.
 
 ## Quickstart
 

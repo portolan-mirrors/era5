@@ -35,8 +35,12 @@ series at one point: each collection README gives the read cost for its store. F
 point series, fetch the time-chunked ERA5 from the
 [Copernicus Climate Data Store](https://cds.climate.copernicus.eu/), which needs an
 account, or read a short window here. Units are written the way GRIB writes them:
-`m s**-1` is metres per second. Store tables, variables and sizes in the collection READMEs
-come from each store's metadata at the last sync.
+`m s**-1` is metres per second. In the collection READMEs, the time range, ERA5 and ERA5T
+dates, grid, chunking and variables come from each store's metadata at the last sync. The
+stored size is an estimate: mean sampled chunk size times the chunks written, with chunk
+sizes re-sampled only when a variable is new, rechunked or had no chunks at the last
+sample. The uncompressed size is the
+publisher's figure, and the citations are kept by hand in `tools/stores.yaml`.
 
 ## What is not here
 

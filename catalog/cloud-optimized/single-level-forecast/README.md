@@ -2,7 +2,7 @@
 
 [Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/era5/cloud-optimized/single-level-forecast/collection.json) · [Source repository](https://github.com/portolan-mirrors/era5) · [Report a problem](https://github.com/portolan-mirrors/era5/issues) · [Hosting repository](https://source.coop/portolan-mirrors/era5) · [AGENTS.md](AGENTS.md): quirks and a worked query
 
-ERA5 single-level fields that come from the short forecasts ERA5 runs twice a day, at 06 and 18 UTC: accumulated precipitation and snowfall, radiation fluxes and snow depth, at forecast steps 0 to 18 hours, on the N320 reduced Gaussian grid. The Zarr store is [co/single-level-forecast.zarr-v2](https://github.com/google-research/arco-era5#single-level-forecast) in Google's public ARCO-ERA5 bucket, linked in place and read anonymously. The `zarr` asset opens it with xarray; [AGENTS.md](AGENTS.md) has the quirks and a worked query. Every data chunk holds one time step of the whole globe, so the store suits reading maps, not long time series at one point.
+ERA5 single-level fields that come from the short forecasts ERA5 runs twice a day, at 06 and 18 UTC: accumulated precipitation and snowfall, radiation fluxes and snow depth, at forecast steps 0 to 18 hours, on the N320 reduced Gaussian grid.
 
 ![Total precipitation, 6 h forecast from 2025-07-15 06:00 UTC](thumbnail.png)
 
@@ -25,7 +25,7 @@ ERA5 single-level fields that come from the short forecasts ERA5 runs twice a da
 
 ## Access pattern
 
-Reading one forecast step of one time step of `tp` is one chunk read, about 673.3 kB. A full time step of `tp`, every step, is 19 chunks, about 12.8 MB. That makes the store good for maps: one time step of the globe, or a region at a time. It is poor for long time series at one point: a month of one forecast step at one point reads 62 chunks, about 41.7 MB for `tp`, to keep 62 numbers.
+Reading one forecast step of one time step of `tp` is one chunk read, about 673.3 kB. A full time step of `tp`, every step, is 19 chunks, about 12.8 MB. A month of one forecast step at one point reads 62 chunks, about 41.7 MB for `tp`, to keep 62 numbers.
 
 ## Quickstart
 

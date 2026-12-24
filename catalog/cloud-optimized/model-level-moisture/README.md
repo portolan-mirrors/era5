@@ -2,7 +2,7 @@
 
 [Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/era5/cloud-optimized/model-level-moisture/collection.json) · [Source repository](https://github.com/portolan-mirrors/era5) · [Report a problem](https://github.com/portolan-mirrors/era5/issues) · [Hosting repository](https://source.coop/portolan-mirrors/era5) · [AGENTS.md](AGENTS.md): quirks and a worked query
 
-ERA5 specific humidity, cloud fraction, cloud liquid and ice, rain, snow and ozone on all 137 model levels, on the N320 reduced Gaussian grid. The Zarr store is [co/model-level-moisture.zarr-v2](https://github.com/google-research/arco-era5#model-level-moisture) in Google's public ARCO-ERA5 bucket, linked in place and read anonymously. The `zarr` asset opens it with xarray; [AGENTS.md](AGENTS.md) has the quirks and a worked query. Every data chunk holds one time step of the whole globe, so the store suits reading maps, not long time series at one point.
+ERA5 specific humidity, cloud fraction, cloud liquid and ice, rain, snow and ozone on all 137 model levels, on the N320 reduced Gaussian grid.
 
 ![Specific humidity, model level 105 (about 693 hPa), 2025-07-15 12:00 UTC](thumbnail.png)
 
@@ -25,7 +25,7 @@ ERA5 specific humidity, cloud fraction, cloud liquid and ice, rain, snow and ozo
 
 ## Access pattern
 
-Reading one level chunk of one time step of `q` is one chunk read, about 1.1 MB. A full time step of `q`, every level, is 137 chunks, about 154.0 MB. That makes the store good for maps: one time step of the globe, or a region at a time. It is poor for long time series at one point: a month of one level at one point reads 744 chunks, about 836.4 MB for `q`, to keep 744 numbers.
+Reading one level chunk of one time step of `q` is one chunk read, about 1.1 MB. A full time step of `q`, every level, is 137 chunks, about 154.0 MB. A month of one level at one point reads 744 chunks, about 836.4 MB for `q`, to keep 744 numbers.
 
 ## Quickstart
 

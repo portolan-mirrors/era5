@@ -2,7 +2,7 @@
 
 [Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/era5/cloud-optimized/single-level-surface/collection.json) · [Source repository](https://github.com/portolan-mirrors/era5) · [Report a problem](https://github.com/portolan-mirrors/era5/issues) · [Hosting repository](https://source.coop/portolan-mirrors/era5) · [AGENTS.md](AGENTS.md): quirks and a worked query
 
-The two ERA5 single-level fields that ECMWF keeps in spectral form, the logarithm of surface pressure and the surface geopotential, as T639 spherical harmonic coefficients. Together with the model-level stores they define the pressure of every model level. The Zarr store is [co/single-level-surface.zarr-v2](https://github.com/google-research/arco-era5#single-level-surface) in Google's public ARCO-ERA5 bucket, linked in place and read anonymously. The `zarr` asset opens it with xarray; [AGENTS.md](AGENTS.md) has the quirks and a worked query. Every data chunk holds one time step of the whole globe, so the store suits reading maps, not long time series at one point.
+The two ERA5 single-level fields that ECMWF keeps in spectral form, the logarithm of surface pressure and the surface geopotential, as T639 spherical harmonic coefficients. Together with the model-level stores they define the pressure of every model level.
 
 ![Surface pressure, from the logarithm of surface pressure, 2025-07-15 12:00 UTC](thumbnail.png)
 
@@ -25,7 +25,7 @@ The two ERA5 single-level fields that ECMWF keeps in spectral form, the logarith
 
 ## Access pattern
 
-Reading one time step of `lnsp` is one chunk read, about 1.6 MB. That makes the store good for maps: one time step of the globe, or a region at a time. It is poor for long time series at one point: a month at one grid point reads 744 chunks, about 1.2 GB for `lnsp`, to keep 744 numbers.
+Reading one time step of `lnsp` is one chunk read, about 1.6 MB. A month at one grid point reads 744 chunks, about 1.2 GB for `lnsp`, to keep 744 numbers.
 
 ## Quickstart
 

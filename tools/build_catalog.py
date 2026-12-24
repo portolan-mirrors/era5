@@ -457,10 +457,8 @@ def access_text(cid: str, coll: dict, pv: str, per_chunk: float, full: int,
     month = ("a month of one forecast step at one point" if cid == FORECAST
              else ("a month of one level at one point" if full > 1
                    else "a month at one grid point"))
-    return (f"{step_text} That makes the store good for maps: one time step of the globe, or a "
-            f"region at a time. It is poor for long time series at one point: {month} reads "
-            f"{month_steps} chunks, about {human_bytes(per_chunk * month_steps)} for `{pv}`, "
-            f"to keep {month_steps} numbers.")
+    return (f"{step_text} {month[0].upper()}{month[1:]} reads {month_steps} chunks, about "
+            f"{human_bytes(per_chunk * month_steps)} for `{pv}`, to keep {month_steps} numbers.")
 
 
 def quickstart(cid: str, coll: dict, cfg: dict, summary: dict) -> str:
@@ -509,7 +507,7 @@ def collection_readme(cid: str, coll: dict, cfg: dict, rec: dict, summary: dict,
 
 {nav_line(url)} · [AGENTS.md](AGENTS.md): quirks and a worked query
 
-{doc['description']}
+{coll['summary'].strip()}
 
 ![{preview['caption']}](thumbnail.png)
 
@@ -668,8 +666,12 @@ series at one point: each collection README gives the read cost for its store. F
 point series, fetch the time-chunked ERA5 from the
 [Copernicus Climate Data Store](https://cds.climate.copernicus.eu/), which needs an
 account, or read a short window here. Units are written the way GRIB writes them:
-`m s**-1` is metres per second. Store tables, variables and sizes in the collection READMEs
-come from each store's metadata at the last sync.
+`m s**-1` is metres per second. In the collection READMEs, the time range, ERA5 and ERA5T
+dates, grid, chunking and variables come from each store's metadata at the last sync. The
+stored size is an estimate: mean sampled chunk size times the chunks written, with chunk
+sizes re-sampled only when a variable is new, rechunked or had no chunks at the last
+sample. The uncompressed size is the
+publisher's figure, and the citations are kept by hand in `tools/stores.yaml`.
 
 ## What is not here
 

@@ -2,7 +2,7 @@
 
 [Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/era5/analysis-ready/model-levels/collection.json) · [Source repository](https://github.com/portolan-mirrors/era5) · [Report a problem](https://github.com/portolan-mirrors/era5/issues) · [Hosting repository](https://source.coop/portolan-mirrors/era5) · [AGENTS.md](AGENTS.md): quirks and a worked query
 
-Hourly ERA5 upper-air variables on all 137 native model levels (hybrid sigma-pressure coordinates), regridded to a regular 0.25 degree grid. The Zarr store is [ar/model-level-1h-0p25deg.zarr-v1](https://github.com/google-research/arco-era5#025-model-level-data) in Google's public ARCO-ERA5 bucket, linked in place and read anonymously. The `zarr` asset opens it with xarray; [AGENTS.md](AGENTS.md) has the quirks and a worked query. Every data chunk holds one time step of the whole globe, so the store suits reading maps, not long time series at one point.
+Hourly ERA5 upper-air variables on all 137 native model levels (hybrid sigma-pressure coordinates), regridded to a regular 0.25 degree grid.
 
 ![U component of wind, model level 79 (about 248 hPa), 2025-07-15 12:00 UTC](thumbnail.png)
 
@@ -25,7 +25,7 @@ Hourly ERA5 upper-air variables on all 137 native model levels (hybrid sigma-pre
 
 ## Access pattern
 
-Reading one level chunk of one time step of `u_component_of_wind` is one chunk read, about 53.3 MB. A full time step of `u_component_of_wind`, every level, is 8 chunks, about 426.2 MB. That makes the store good for maps: one time step of the globe, or a region at a time. It is poor for long time series at one point: a month of one level at one point reads 744 chunks, about 39.6 GB for `u_component_of_wind`, to keep 744 numbers.
+Reading one level chunk of one time step of `u_component_of_wind` is one chunk read, about 53.3 MB. A full time step of `u_component_of_wind`, every level, is 8 chunks, about 426.2 MB. A month of one level at one point reads 744 chunks, about 39.6 GB for `u_component_of_wind`, to keep 744 numbers.
 
 ## Quickstart
 
