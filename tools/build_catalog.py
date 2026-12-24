@@ -430,7 +430,7 @@ def chunk_text(summary: dict) -> str:
     for (dims, chunks), vs in sorted(groups.items(), key=lambda kv: -len(kv[1])):
         shape = ", ".join(f"{d} {c}" for d, c in zip(dims, chunks))
         parts.append(f"{len(vs)} variable{'s' if len(vs) > 1 else ''}: {shape}")
-    return "; ".join(parts)
+    return md_cell("; ".join(parts))
 
 
 def access_text(cid: str, coll: dict, pv: str, per_chunk: float, full: int,
@@ -463,8 +463,14 @@ def quickstart(cid: str, coll: dict, cfg: dict, summary: dict) -> str:
     """
     pv = coll["preview"]["variable"]
     arr = summary["arrays"][pv]
-    units = md_cell(arr["attrs"].get("units", "unspecified"))
-    dims = tuple(md_cell(d) for d in arr["dims"])
+    units = arr["attrs"].get("units", "unspecified")
+    dims = tuple(arr["dims"])
+    # The stated output must be what the code prints, so it cannot be
+    # sanitised. Upstream values that would need it stop the build instead.
+    for value in (units, *dims):
+        if md_cell(value) != value:
+            raise SystemExit(f"{cid}: {pv} has units or a dimension name {value!r} that is not "
+                             "safe to print in a README; choose another preview variable.")
     extra = ", decode_timedelta=False" if cid == FORECAST else ""
     fence = "`" * 3
     return f"""Needs `xarray`, `zarr` and `gcsfs`. It prints one variable's dimensions and units and

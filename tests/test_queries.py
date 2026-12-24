@@ -24,6 +24,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 FENCE = re.compile(r"```(\w+)\n(.*?)```", re.S)
+# Any Markdown fence that opens a Python block: backticks or tildes, with or
+# without a space before the language.
+ANY_PY_FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})\s*(python|py)\b", re.M | re.I)
 REMOTE = os.environ.get("ERA5_QUERY_REMOTE") == "1"
 
 sys.path.insert(0, str(ROOT / "tools"))
@@ -43,7 +46,13 @@ errors = []
 docs = sorted([*(ROOT / "catalog").rglob("AGENTS.md"), *(ROOT / "catalog").rglob("README.md")])
 for md in docs:
     rel = md.relative_to(ROOT)
-    fences = FENCE.findall(md.read_text())
+    text = md.read_text()
+    fences = FENCE.findall(text)
+    if md.name == "README.md":
+        found = [b for lang, b in fences if lang == "python" and b in trusted.get(rel, [])]
+        if len(ANY_PY_FENCE.findall(text)) != len(found):
+            errors.append(f"{rel}: a Python block that is not the generated quickstart; not run")
+            continue
     for i, (lang, body) in enumerate(fences):
         if lang != "python":
             continue
