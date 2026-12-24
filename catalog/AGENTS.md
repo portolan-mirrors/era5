@@ -49,7 +49,8 @@ The `gs://` form in each asset's `alternate.gs.href` works the same with `gcsfs`
 
 ## Quirks that apply to every store
 
-- **Open with `chunks=None`.** Every array has a chunk length of 1 on `time`, and the time
+- **Open with `chunks=None`.** Every data variable has a chunk length of 1 on `time` (the
+  coordinate arrays are chunked differently), and the time
   axis has 1,323,648 hourly entries (110,304 forecast starts in `single-level-forecast`).
   A full time step is 1 chunk for a surface variable, but 8 to 137 chunks for a
   model-level variable and 19 for a forecast variable. `chunks={}` builds a dask graph with a task per chunk

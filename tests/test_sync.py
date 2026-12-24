@@ -30,7 +30,7 @@ errors: list[str] = []
 
 def fake_bucket(state: dict, extra_store: str | None = None, era5t: dict | None = None,
                 pays: bool = False, add_var: tuple[str, str] | None = None,
-                gone: str | None = None):
+                gone: str | None = None, pending: tuple[str, dict] | None = None):
     era5t = era5t or {}
     calls: list[str] = []
 
@@ -95,6 +95,8 @@ def fake_bucket(state: dict, extra_store: str | None = None, era5t: dict | None 
         @staticmethod
         def sample_chunk_sizes(store, variables):
             guard("sample_chunk_sizes", store)
+            if pending and list(variables) == [pending[0]]:
+                return {pending[0]: pending[1]}
             if not add_var or list(variables) != [add_var[1]]:
                 raise AssertionError(f"unexpected chunk-size sample of {variables}")
             return {v: {"mean_bytes": 1000.0, "sampled": 1000} for v in variables}
@@ -144,6 +146,11 @@ with tempfile.TemporaryDirectory() as d:
     cfg = yaml.safe_load((ROOT / "tools" / "stores.yaml").read_text())
     state["stores_seen"] = sorted(set(state["stores_seen"])
                                   | {c["store"] for c in cfg["collections"].values()})
+    # ...and every variable has a completed chunk-size sample.
+    for rec in state["collections"].values():
+        for v, smp in rec["chunk_bytes"].items():
+            if not smp.get("sampled"):
+                rec["chunk_bytes"][v] = {"mean_bytes": 1000.0, "sampled": 1}
 
     tmp = fresh_copy(parent)
     before = (tmp / "tools" / "upstream.json").read_text()
@@ -198,6 +205,24 @@ with tempfile.TemporaryDirectory() as d:
     summary = json.loads((tmp / "tools" / "upstream" / f"{cid}.json").read_text())
     if "newvar" not in summary["data_vars"]:
         errors.append("added variable: summary not rewritten")
+
+    # A variable sampled while it had no chunks is retried. Still empty: no
+    # change. Chunks arrived: the size estimate moves.
+    cid = "single-level-surface"
+    var = state["collections"][cid]["chunk_bytes"]
+    pvar = sorted(var)[0]
+    saved = var[pvar]
+    var[pvar] = {"mean_bytes": 0.0, "sampled": 0}
+    tmp = fresh_copy(parent)
+    code, out = run(tmp, fake_bucket(state, pending=(pvar, dict(var[pvar]))), [])
+    if "changed=false" not in out:
+        errors.append(f"pending sample, still empty: reported a change: {out!r}")
+    tmp = fresh_copy(parent)
+    code, out = run(tmp, fake_bucket(state, pending=(pvar, {"mean_bytes": 5e6, "sampled": 9})), [])
+    new = json.loads((tmp / "tools" / "upstream.json").read_text())
+    if "changed=true" not in out or new["collections"][cid]["chunk_bytes"][pvar]["sampled"] != 9:
+        errors.append(f"pending sample, chunks arrived: not picked up: {out!r}")
+    var[pvar] = saved
 
     tmp = fresh_copy(parent)
     gone = state["collections"]["model-level-wind"]["store"]

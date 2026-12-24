@@ -135,8 +135,13 @@ def probe_store(cid: str, store: str, old: dict, old_summary: dict | None,
                   and v in old_summary["arrays"]
                   and old_summary["arrays"][v]["chunks"] != summary["arrays"][v]["chunks"]]
         if added or relaid:
-            sizes.update(upstream.sample_chunk_sizes(store, added + relaid))
-            changes.append(f"{cid}: chunk sizes sampled for {added + relaid}")
+            fresh = upstream.sample_chunk_sizes(store, added + relaid)
+            # A variable that still has no chunks samples the same empty record:
+            # not a change, so a quiet day stays quiet.
+            moved = sorted(v for v in fresh if fresh[v] != sizes.get(v))
+            sizes.update(fresh)
+            if moved:
+                changes.append(f"{cid}: chunk sizes sampled for {moved}")
         for v in [v for v in sizes if v not in summary["data_vars"]]:
             del sizes[v]
     rec["chunk_bytes"] = sizes

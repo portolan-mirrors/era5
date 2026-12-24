@@ -57,7 +57,7 @@ Climate Data Store DOI.
 bucket is not requester-pays, then reads the bucket listing of `ar/` and `co/` (two
 requests), each store's `.zattrs`, and the md5 of each `.zmetadata`. It downloads a
 `.zmetadata` only when that md5 moved, and lists one page of chunk objects only for a
-variable that is new or rechunked, for the size estimate. It never reads a data chunk. When
+variable that is new, rechunked, or had no chunks at the last sample, for the size estimate. It never reads a data chunk. When
 a store's time range or metadata change, the job rewrites that collection's extent,
 `cube:dimensions`, variables, size estimate and README, publishes the metadata to Source
 Cooperative, and commits it. When nothing changed, it commits nothing and uploads nothing. A store that appears in the bucket is reported in an issue, not added: a person
