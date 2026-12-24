@@ -1,0 +1,106 @@
+{
+  "type": "Catalog",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json"
+  ],
+  "id": "cloud-optimized",
+  "title": "ERA5 cloud-optimized stores, native ECMWF grids",
+  "description": "The `co/` stores of [ARCO-ERA5](https://github.com/google-research/arco-era5#raw-cloud-optimized-data). Google Research converted the ERA5 GRIB files to Zarr with no regridding. The fields stay on the grids ECMWF produced them on: the N320 reduced Gaussian grid, or T639 spherical harmonic coefficients. Use them when you need the native data or want to control the interpolation yourself. Read [AGENTS.md](AGENTS.md) to choose a store.",
+  "updated": "2026-12-24T22:57:40Z",
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/era5/cloud-optimized/catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Subcatalog README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Subcatalog agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://github.com/google-research/arco-era5#raw-cloud-optimized-data",
+      "type": "text/html",
+      "title": "ARCO-ERA5 documentation"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/legalcode",
+      "type": "text/html",
+      "title": "Creative Commons Attribution 4.0 International"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/era5/cloud-optimized/catalog.json",
+      "type": "text/html",
+      "title": "ERA5 cloud-optimized stores, native ECMWF grids in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/era5",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/era5/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/era5",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    },
+    {
+      "rel": "child",
+      "href": "./single-level-reanalysis/collection.json",
+      "type": "application/json",
+      "title": "ERA5 hourly surface analysis fields, native N320 grid"
+    },
+    {
+      "rel": "child",
+      "href": "./single-level-forecast/collection.json",
+      "type": "application/json",
+      "title": "ERA5 surface forecast fields (precipitation, radiation, snow), native N320 grid"
+    },
+    {
+      "rel": "child",
+      "href": "./single-level-surface/collection.json",
+      "type": "application/json",
+      "title": "ERA5 hourly surface pressure and orography, spherical harmonics"
+    },
+    {
+      "rel": "child",
+      "href": "./model-level-wind/collection.json",
+      "type": "application/json",
+      "title": "ERA5 hourly model-level temperature, vorticity, divergence and vertical velocity, spherical harmonics"
+    },
+    {
+      "rel": "child",
+      "href": "./model-level-moisture/collection.json",
+      "type": "application/json",
+      "title": "ERA5 hourly model-level humidity, cloud and ozone, native N320 grid"
+    }
+  ]
+}

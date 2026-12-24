@@ -1,97 +1,41 @@
-# Portolan Catalog Template
+# ERA5 reanalysis catalog (ARCO-ERA5 Zarr stores)
 
-A starting point for a [Portolan](https://www.portolan-sdi.org/) catalog whose
-metadata lives in git. Click **Use this template**, work through
-[SETUP.md](SETUP.md), and you have a repository whose CI validates every change
-before it publishes.
+[Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/era5/catalog.json) · [Published catalog](https://data.source.coop/portolan-mirrors/era5/catalog.json) · [Report a problem](https://github.com/portolan-mirrors/era5/issues) · [Hosting repository](https://source.coop/portolan-mirrors/era5)
 
-**`catalog/` is the published catalog.** Everything in it is published.
-Everything outside it never is. That boundary is the whole publish contract,
-and `tools/publish.py` has no flag or config key that widens it.
+A [Portolan](https://www.portolan-sdi.org/) catalog of
+[ERA5](https://www.ecmwf.int/en/forecasts/dataset/ecmwf-reanalysis-v5), ECMWF's hourly
+global reanalysis from 1940, produced for the Copernicus Climate Change Service. It
+describes the seven current Zarr stores of Google Research's
+[ARCO-ERA5](https://github.com/google-research/arco-era5) and links them in place in the
+public bucket `gcp-public-data-arco-era5`. The catalog adds STAC metadata with the datacube
+extension, documentation, thumbnails and small preview COGs. It copies no ERA5 data.
 
-## Three kinds of file
+Start at the [catalog README](catalog/README.md) and the [agent guide](catalog/AGENTS.md).
+ERA5 is CC BY 4.0; the catalog README has the attribution and the licence history.
 
-| Kind | Where | Example |
-|---|---|---|
-| Tracked and published | inside `catalog/` | STAC JSON, `README.md`, `AGENTS.md`, thumbnails, logos |
-| Tracked, never published | outside `catalog/` | `tools/`, `tests/`, `docs/`, this README, `catalog.publish.yaml` |
-| Neither | gitignored | GeoParquet, COGs, PMTiles, credentials |
+## How this mirror stays current
 
-The data lives in object storage next to the published metadata. The
-repository references it by URL and never stores it.
+`.github/workflows/sync.yml` runs daily at 08:17 UTC. ERA5T, the preliminary data, reaches
+the stores about a week after real time, and ARCO rewrites each store's metadata on every
+ingest. The job:
 
-## Layout
+1. stops if the bucket has become requester-pays;
+2. lists `ar/` and `co/` with a delimiter (two requests) to see new or removed stores;
+3. reads each catalogued store's `.zattrs` (about 200 bytes) and the md5 of its
+   `.zmetadata`, and downloads `.zmetadata` only if that md5 moved;
+4. when a store's time range or variables changed, rebuilds the catalog
+   (`tools/build_catalog.py`), runs the gates, publishes the metadata to Source Cooperative
+   with the org-wide OIDC role, and commits it in a separate job;
+5. does nothing when nothing changed;
+6. opens or updates one issue when a new store appears or a run fails.
 
-| Path | What it is |
-|---|---|
-| `catalog/` | The published tree, synced 1:1 to object storage |
-| `catalog.publish.yaml` | Where it publishes, and under what public URL |
-| `tools/publish.py` | The sync. Dry run by default |
-| `tools/upload_data.py` | The data upload. Dry run by default |
-| `tests/` | The gates CI runs on every pull request |
-| `docs/conformance.md` | Any validator finding this catalog accepts, and why |
-| `SETUP.md` | The checklist. Delete it when you are done |
+The state lives in `tools/upstream.json`. A run that changed nothing writes nothing. To
+see what a run would do: `python3 tools/sync.py --dry-run`.
 
-## Publish
+## Working on it
 
-```bash
-python3 tools/publish.py            # dry run: what would change
-python3 tools/publish.py --confirm  # upload; needs AWS credentials
-```
+See [AGENTS.md](AGENTS.md) for the layout, what is generated, and how publishing works.
+Run `python3 tests/run_all.py` before you commit.
 
-It never deletes. Removing a file from `catalog/` does not unpublish it, so
-delete the object yourself if that is what you meant.
-
-## Upload the data
-
-The data is too large for git, so it lives outside `catalog/`.
-`tools/upload_data.py` carries it to the same bucket prefix. Set `data_dir` in
-`catalog.publish.yaml` to the directory that holds it.
-
-```bash
-python3 tools/upload_data.py            # dry run: what would change
-python3 tools/upload_data.py --confirm  # upload; needs AWS credentials
-```
-
-Both scripts share one set of rules. `upload_data.py` imports the sentinel
-guard, the content types, the change detection, and the upload pool from
-`publish.py`. It changes one thing, the directory it walks. Only the suffixes
-in its allow-list upload, so staged scratch files stay out of the bucket.
-
-## Test
-
-```bash
-python3 tests/run_all.py
-```
-
-| Gate | What it checks |
-|---|---|
-| `test_setup.py` | Template placeholders are all edited, or all untouched |
-| `test_links.py` | Every relative link and asset href resolves |
-| `test_publish.py` | Nothing outside `catalog/` can be uploaded |
-| `test_upload_data.py` | Only staged files with an allowed suffix upload |
-| `test_stac_valid.py` | Valid STAC 1.1.0 and declared extensions, via `stac-node-validator` |
-| `test_conformance.py` | Portolan conformance, via `rashid` |
-
-Both validator gates fail when their tools are absent. CI installs both.
-For local runs, install them first (Node.js 22.12.0 or newer is required):
-
-```bash
-python -m pip install 'rashid>=0.5.2,<0.6.0'
-npm install --global stac-node-validator@2.0.0
-```
-
-## What this template does not decide
-
-How a published catalog points back at the repository that maintains it. Three
-encodings are in use across real catalogs and none is standardized, so this
-template ships none of them rather than freezing one in by default. The
-tradeoffs are in
-[portolan-spec#145](https://github.com/portolan-sdi/portolan-spec/issues/145)
-and in the
-[git-backed catalogs guidance](https://github.com/portolan-sdi/portolan-spec/blob/main/specs/best-practices/git-backed-catalogs.md).
-
-## License
-
-Apache-2.0, covering the tooling in this repository. The data you catalog
-carries its own license, which belongs in `catalog/README.md`.
+Metadata in this repository: CC BY 4.0, like the data it describes. Code: see
+[LICENSE](LICENSE).

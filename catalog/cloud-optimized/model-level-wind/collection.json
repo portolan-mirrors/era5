@@ -1,0 +1,358 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/datacube/v2.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/alternate-assets/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/xarray-assets/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/render/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/contacts/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/scientific/v1.0.0/schema.json"
+  ],
+  "id": "model-level-wind",
+  "title": "ERA5 hourly model-level temperature, vorticity, divergence and vertical velocity, spherical harmonics",
+  "description": "ERA5 temperature, relative vorticity, divergence and vertical velocity on all 137 model levels, as T639 spherical harmonic coefficients, the form the ECMWF model computes them in. The Zarr store is [co/model-level-wind.zarr-v2](https://github.com/google-research/arco-era5#model-level-wind) in Google's public ARCO-ERA5 bucket, linked in place and read anonymously. The `zarr` asset opens it with xarray; [AGENTS.md](AGENTS.md) has the quirks and a worked query. Every chunk holds one time step, so the store suits reading maps of the globe, not long time series at one point.",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "ERA5",
+    "reanalysis",
+    "climate",
+    "weather",
+    "ECMWF",
+    "Copernicus Climate Change Service",
+    "ARCO-ERA5",
+    "Zarr"
+  ],
+  "providers": [
+    {
+      "name": "European Centre for Medium-Range Weather Forecasts (ECMWF), for the Copernicus Climate Change Service (C3S)",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.ecmwf.int/en/forecasts/dataset/ecmwf-reanalysis-v5",
+      "description": "Produces ERA5 and publishes it in the Copernicus Climate Data Store under CC BY 4.0."
+    },
+    {
+      "name": "Google Research (ARCO-ERA5)",
+      "roles": [
+        "processor"
+      ],
+      "url": "https://github.com/google-research/arco-era5",
+      "description": "Converted ERA5 to the analysis-ready, cloud-optimized Zarr stores and serves them from the public Google Cloud bucket gcp-public-data-arco-era5. This catalog links those stores in place."
+    },
+    {
+      "name": "Portolan Mirrors",
+      "roles": [
+        "host"
+      ],
+      "url": "https://source.coop/portolan-mirrors/era5",
+      "email": "nissim@radiant.earth",
+      "description": "Maintains this catalog: the STAC metadata, the previews and the documentation. It hosts none of the ERA5 data."
+    }
+  ],
+  "contacts": [
+    {
+      "name": "Portolan Mirrors",
+      "organization": "Portolan Mirrors",
+      "emails": [
+        {
+          "value": "nissim@radiant.earth"
+        }
+      ],
+      "links": [
+        {
+          "rel": "about",
+          "href": "https://source.coop/portolan-mirrors/era5",
+          "type": "text/html"
+        }
+      ],
+      "roles": [
+        "host",
+        "maintainer"
+      ]
+    }
+  ],
+  "attribution": "Contains modified Copernicus Climate Change Service (C3S) information. ERA5 is produced by ECMWF for C3S; the ARCO-ERA5 Zarr conversion is by Google Research. Neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains.",
+  "sci:doi": "10.24381/cds.143582cf",
+  "sci:citation": "Hersbach, H. et al. (2023): Complete ERA5 global atmospheric reanalysis. Copernicus Climate Change Service (C3S) Climate Data Store (CDS), DOI: 10.24381/cds.143582cf",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -180.0,
+          -90.0,
+          180.0,
+          90.0
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "1940-01-01T00:00:00Z",
+          "2026-12-18T23:00:00Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-24T22:57:39Z",
+  "era5:valid_time_start": "1940-01-01",
+  "era5:valid_time_stop": "2026-09-30",
+  "era5:valid_time_stop_era5t": "2026-12-18",
+  "era5:grid": "spectral",
+  "era5:access_pattern": "map: one chunk per time step",
+  "cube:dimensions": {
+    "time": {
+      "type": "temporal",
+      "extent": [
+        "1940-01-01T00:00:00Z",
+        "2026-12-18T23:00:00Z"
+      ],
+      "step": "PT1H",
+      "description": "Written time steps. The store's time coordinate is allocated further, to 1323648 entries; steps after the end of this extent read as NaN."
+    },
+    "values": {
+      "type": "spectral_coefficient",
+      "extent": [
+        0,
+        410239
+      ],
+      "description": "410240 real numbers: the 205120 complex spherical harmonic coefficients of a T639 triangular truncation, real and imaginary parts interleaved, ordered by zonal wavenumber m then total wavenumber n. Not a grid: transform before you map it."
+    },
+    "hybrid": {
+      "type": "model_level",
+      "extent": [
+        1,
+        137
+      ],
+      "step": 1,
+      "description": "ERA5's 137 hybrid sigma-pressure model levels (L137), 1 at the top of the atmosphere, 137 at the surface."
+    }
+  },
+  "cube:variables": {
+    "d": {
+      "dimensions": [
+        "time",
+        "hybrid",
+        "values"
+      ],
+      "type": "data",
+      "description": "Divergence",
+      "unit": "s**-1",
+      "era5:short_name": "d",
+      "era5:param_id": 155,
+      "era5:standard_name": "divergence_of_wind",
+      "era5:step_type": "instant",
+      "era5:chunks": [
+        1,
+        1,
+        410240
+      ]
+    },
+    "t": {
+      "dimensions": [
+        "time",
+        "hybrid",
+        "values"
+      ],
+      "type": "data",
+      "description": "Temperature",
+      "unit": "K",
+      "era5:short_name": "t",
+      "era5:param_id": 130,
+      "era5:standard_name": "air_temperature",
+      "era5:step_type": "instant",
+      "era5:chunks": [
+        1,
+        1,
+        410240
+      ]
+    },
+    "vo": {
+      "dimensions": [
+        "time",
+        "hybrid",
+        "values"
+      ],
+      "type": "data",
+      "description": "Vorticity (relative)",
+      "unit": "s**-1",
+      "era5:short_name": "vo",
+      "era5:param_id": 138,
+      "era5:standard_name": "atmosphere_relative_vorticity",
+      "era5:step_type": "instant",
+      "era5:chunks": [
+        1,
+        1,
+        410240
+      ]
+    },
+    "w": {
+      "dimensions": [
+        "time",
+        "hybrid",
+        "values"
+      ],
+      "type": "data",
+      "description": "Vertical velocity",
+      "unit": "Pa s**-1",
+      "era5:short_name": "w",
+      "era5:param_id": 135,
+      "era5:standard_name": "lagrangian_tendency_of_air_pressure",
+      "era5:step_type": "instant",
+      "era5:chunks": [
+        1,
+        1,
+        410240
+      ]
+    }
+  },
+  "renders": {
+    "preview": {
+      "title": "Vorticity (relative), model level 96 (about 508 hPa), 2025-07-15 12:00 UTC (1e-5 s-1)",
+      "assets": [
+        "zarr"
+      ],
+      "rescale": [
+        [
+          -20,
+          20
+        ]
+      ],
+      "colormap_name": "rdbu_r"
+    }
+  },
+  "assets": {
+    "zarr": {
+      "href": "https://storage.googleapis.com/gcp-public-data-arco-era5/co/model-level-wind.zarr-v2",
+      "type": "application/vnd.zarr; version=2",
+      "roles": [
+        "data"
+      ],
+      "title": "ARCO-ERA5 Zarr store co/model-level-wind.zarr-v2 (Google Cloud, linked in place)",
+      "description": "Zarr v2 with consolidated metadata, read anonymously over HTTPS or as `gs://gcp-public-data-arco-era5/co/model-level-wind.zarr-v2`. 4 variables. file:size is an estimate, not a measured total: the store holds too many objects to list. It is the mean size of up to 1,000 listed chunk objects per variable, times the chunks written so far. The publisher quotes 664 TB for the uncompressed data.",
+      "file:size": 650660000000000,
+      "alternate": {
+        "gs": {
+          "href": "gs://gcp-public-data-arco-era5/co/model-level-wind.zarr-v2",
+          "title": "Google Cloud Storage URI (gcsfs, token='anon')"
+        }
+      },
+      "xarray:open_kwargs": {
+        "engine": "zarr",
+        "consolidated": true,
+        "chunks": null
+      }
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "roles": [
+        "thumbnail"
+      ],
+      "title": "Vorticity (relative), model level 96 (about 508 hPa), 2025-07-15 12:00 UTC",
+      "description": "Vorticity (relative), model level 96 (about 508 hPa), 2025-07-15 12:00 UTC, read from one chunk of the linked store, in 1e-5 s-1, with coastlines from ERA5's land-sea mask.",
+      "file:checksum": "1220e1b923d4043fa14285f6afea27b22ddb190ff3501e7e8e348a905ce9bebf976b",
+      "file:size": 293387
+    },
+    "overview": {
+      "href": "./overview.tif",
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "roles": [
+        "visual",
+        "overview"
+      ],
+      "title": "Colour-mapped preview: Vorticity (relative), model level 96 (about 508 hPa), 2025-07-15 12:00 UTC",
+      "description": "An 8-bit RGB picture of the thumbnail's field on the 0.25 degree grid, colour range -20 to 20 1e-5 s-1. For display only: the data values are in the Zarr store.",
+      "datetime": "2025-07-15T12:00:00Z",
+      "file:checksum": "12209d2baf110d0d3e348bf1678e648078bf0572fcc8e7b93de283e93cb117f4c088",
+      "file:size": 1547452
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/era5/cloud-optimized/model-level-wind/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://github.com/google-research/arco-era5#model-level-wind",
+      "type": "text/html",
+      "title": "ARCO-ERA5 documentation for co/model-level-wind.zarr-v2"
+    },
+    {
+      "rel": "store",
+      "href": "https://storage.googleapis.com/gcp-public-data-arco-era5/co/model-level-wind.zarr-v2",
+      "type": "application/vnd.zarr; version=2",
+      "title": "Zarr store root"
+    },
+    {
+      "rel": "related",
+      "href": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-complete",
+      "type": "text/html",
+      "title": "Complete ERA5 global atmospheric reanalysis in the Copernicus Climate Data Store"
+    },
+    {
+      "rel": "cite-as",
+      "href": "https://doi.org/10.24381/cds.143582cf",
+      "type": "text/html",
+      "title": "Complete ERA5 global atmospheric reanalysis"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/legalcode",
+      "type": "text/html",
+      "title": "Creative Commons Attribution 4.0 International"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/era5/cloud-optimized/model-level-wind/collection.json",
+      "type": "text/html",
+      "title": "ERA5 hourly model-level temperature, vorticity, divergence and vertical velocity, spherical harmonics in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/era5",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/era5/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/era5",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ]
+}

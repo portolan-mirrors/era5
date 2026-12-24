@@ -1,37 +1,78 @@
-# AGENTS.md — Example Catalog
+# AGENTS.md: ERA5 reanalysis, ARCO-ERA5 Zarr stores
 
-Guidance for AI agents and automated clients working with this catalog.
-
-**One rule survives every edit to this file.** Every claim here is either quoted
-from a source or measured from the data. If you cannot point at where a fact
-came from, it does not belong in this file. An agent acting on an invented join
-key or an invented column name produces a confident wrong answer, and nothing
-downstream catches it.
+Every claim here is quoted from a source or was measured from the stores. The published
+root is `https://data.source.coop/portolan-mirrors/era5/catalog.json`.
 
 ## What this catalog holds
 
-TODO(setup): the collections, and what each one covers. Name the public root
-URL so a client that arrived here by another route can orient itself.
+Seven collections, one per Zarr store in Google's public bucket `gcp-public-data-arco-era5`.
+The catalog hosts no ERA5 bytes. Each collection's `zarr` asset links the store in place.
+
+- `analysis-ready/` (bucket prefix `ar/`): regular 0.25 degree grid. Start here.
+  - [single-and-pressure-levels](analysis-ready/single-and-pressure-levels/AGENTS.md): surface
+    variables and 37 pressure levels in one store.
+  - [model-levels](analysis-ready/model-levels/AGENTS.md): the 137 native model levels.
+- `cloud-optimized/` (bucket prefix `co/`): ECMWF's native grids, for users who do their own
+  interpolation. Two of the five stores hold spherical harmonic coefficients, not grid values.
+
+Pick a store with [analysis-ready/AGENTS.md](analysis-ready/AGENTS.md) or
+[cloud-optimized/AGENTS.md](cloud-optimized/AGENTS.md).
 
 ## How to read it
 
-TODO(setup): one worked query per format you publish, each one run against the
-published files before it was written down.
+Find a store through the STAC and open it with the asset's own `xarray:open_kwargs`. This
+needs `xarray`, `zarr`, `fsspec` and `aiohttp`. It reads only the consolidated metadata:
+
+```python
+import json
+import urllib.request
+
+import xarray as xr
+
+base = "https://data.source.coop/portolan-mirrors/era5"
+url = f"{base}/analysis-ready/single-and-pressure-levels/collection.json"
+coll = json.load(urllib.request.urlopen(url))
+asset = coll["assets"]["zarr"]
+ds = xr.open_dataset(asset["href"], **asset["xarray:open_kwargs"])
+print(ds.attrs["valid_time_start"], ds.sizes["level"], len(ds.data_vars))
+```
+
+```text
+1940-01-01 37 273
+```
+
+The `gs://` form in each asset's `alternate.gs.href` works the same with `gcsfs` and
+`storage_options={"token": "anon"}`.
+
+## Quirks that apply to every store
+
+- **Open with `chunks=None`.** Every array has one chunk per time step, and the time axis
+  has more than a million entries. `chunks={}` builds a dask graph with a task per chunk
+  before it reads anything: opening `single-and-pressure-levels` that way and reading one
+  month at a point took 77 s, against 22 s with `chunks=None` (measured 2026-12-24).
+- **The time axis runs to the end of 2050.** ARCO allocates the whole axis up front. Steps
+  after the store's `valid_time_stop_era5t` attribute are unwritten and read as NaN. Slice
+  with the store attributes, as the ARCO README does:
+  `ds.sel(time=slice(ds.attrs["valid_time_start"], ds.attrs["valid_time_stop_era5t"]))`.
+- **Recent data are preliminary.** Times after `valid_time_stop` are ERA5T. ARCO's README
+  says ERA5T comes "with approximately 1 week delay" and final ERA5 "with a 3 month delay".
+  ECMWF overwrites ERA5T with final ERA5, so the last three months can change.
+- **Longitudes run 0 to 359.75 east.** Convert a western longitude with `lon % 360`.
+- **No CORS.** The bucket sends no `Access-Control-Allow-Origin` header, so a browser cannot
+  read the stores. Python, R and command-line clients are not affected.
+- **Units are GRIB strings**, such as `m s**-1` and `(0 - 1)`, in each variable's `units`
+  attribute and in `cube:variables`.
 
 ## Join keys
 
-TODO(setup): the columns that join collections to each other, and their types.
-State which side is unique. If no two collections join, say that instead.
+The analysis-ready stores share the same `time`, `latitude` and `longitude` coordinates, so
+they align with `xarray.merge`. The ARCO README merges `model-levels` with the surface
+variables of `single-and-pressure-levels` that way. The cloud-optimized stores share `time`
+with each other. Their `values` index is a grid point in the N320 stores and a spherical
+harmonic coefficient in the T639 stores: the two never join.
 
-## Quirks that produce silently wrong answers
+## What is missing
 
-TODO(setup): the traps. A projection that is not WGS84, so lengths come out in
-feet. A column whose name differs from the one the source documentation uses. A
-category field with inconsistent casing. A geometry column that GDAL names
-`geometry_bbox` where the query you copied says `bbox`. These are the entries
-that earn this file, so write them as you find them.
-
-## Structure
-
-Assets and structural links resolve relative to the object that carries them.
-Catalogs here carry no `self` link, so a client tracks its own location.
+ERA5-Land is not in ARCO-ERA5. ECMWF's own
+[ERA5-Land ARCO Zarr](https://confluence.ecmwf.int/spaces/CKB/pages/536218894/ERA5-Land+hourly+Analysis+Ready+Cloud+Optimised+ARCO+data+on+single+levels+from+1950+to+present+Product+User+Guide+PUG) needs a Climate Data Store account and API key. The catalog README lists the bucket's other stores that are
+left out, and why.

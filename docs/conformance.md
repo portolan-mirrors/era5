@@ -29,7 +29,18 @@ means. Review the new rules before you raise the bounds.
 
 ## Accepted deviations
 
-None.
+None. rashid reports 0 errors and 0 warnings on `catalog/`.
+
+## Exceptions this catalog documents
+
+These are not rashid findings, so they are not in `ACCEPTED`. They are places where the
+catalog does less than a general rule asks, and why.
+
+| Rule | Where | Why | Test |
+|---|---|---|---|
+| stac-geoparquet `items.parquet` on every collection with items (PORTO-FMT-040/041) | all 7 collections | No collection has items. Each describes one Zarr store as a collection-level `zarr` asset (PORTO-CORE-017), so there is nothing to mirror. | `tests/test_items_parquet.py` fails if a collection gains items without the mirror, or loses its collection-level Zarr asset |
+| `file:size` is the total size of a Zarr store (incubating zarr.md) | each `zarr` asset | The stores hold hundreds of millions of objects; listing them all is not feasible. The value is an estimate, and the asset description says so and how it is made (`estimated_bytes` in `tools/build_catalog.py`) | `tests/test_zarr_assets.py` checks it is a positive integer |
+| Incubating Zarr profile (specs/incubating/zarr.md) | each `zarr` asset | The upstream stores are Zarr v2, declare no `zarr_conventions`, have no multiscale pyramid, put longitude 0 to 360 and send no CORS header. They belong to Google Research; this catalog links them as they are and declares `version=2` honestly. rashid checks these rules only in its data pass, as incubating warnings. | none: upstream |
 
 <!--
 When you accept one, add a row and a section explaining it, like this:

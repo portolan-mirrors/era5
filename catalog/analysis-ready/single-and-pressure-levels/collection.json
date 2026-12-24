@@ -1,0 +1,4763 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/datacube/v2.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/alternate-assets/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/xarray-assets/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/render/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/contacts/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/scientific/v1.0.0/schema.json"
+  ],
+  "id": "single-and-pressure-levels",
+  "title": "ERA5 hourly, surface and 37 pressure levels, 0.25 degree",
+  "description": "Hourly ERA5 reanalysis from 1940 on a regular 0.25 degree grid: every surface (single-level) variable that ARCO ingested, and the main upper-air variables on the 37 ERA5 pressure levels from 1000 to 1 hPa, in one Zarr store. The Zarr store is [ar/full_37-1h-0p25deg-chunk-1.zarr-v3](https://github.com/google-research/arco-era5#025-pressure-and-surface-level-data) in Google's public ARCO-ERA5 bucket, linked in place and read anonymously. The `zarr` asset opens it with xarray; [AGENTS.md](AGENTS.md) has the quirks and a worked query. Every chunk holds one time step, so the store suits reading maps of the globe, not long time series at one point.",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "ERA5",
+    "reanalysis",
+    "climate",
+    "weather",
+    "ECMWF",
+    "Copernicus Climate Change Service",
+    "ARCO-ERA5",
+    "Zarr"
+  ],
+  "providers": [
+    {
+      "name": "European Centre for Medium-Range Weather Forecasts (ECMWF), for the Copernicus Climate Change Service (C3S)",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.ecmwf.int/en/forecasts/dataset/ecmwf-reanalysis-v5",
+      "description": "Produces ERA5 and publishes it in the Copernicus Climate Data Store under CC BY 4.0."
+    },
+    {
+      "name": "Google Research (ARCO-ERA5)",
+      "roles": [
+        "processor"
+      ],
+      "url": "https://github.com/google-research/arco-era5",
+      "description": "Converted ERA5 to the analysis-ready, cloud-optimized Zarr stores and serves them from the public Google Cloud bucket gcp-public-data-arco-era5. This catalog links those stores in place."
+    },
+    {
+      "name": "Portolan Mirrors",
+      "roles": [
+        "host"
+      ],
+      "url": "https://source.coop/portolan-mirrors/era5",
+      "email": "nissim@radiant.earth",
+      "description": "Maintains this catalog: the STAC metadata, the previews and the documentation. It hosts none of the ERA5 data."
+    }
+  ],
+  "contacts": [
+    {
+      "name": "Portolan Mirrors",
+      "organization": "Portolan Mirrors",
+      "emails": [
+        {
+          "value": "nissim@radiant.earth"
+        }
+      ],
+      "links": [
+        {
+          "rel": "about",
+          "href": "https://source.coop/portolan-mirrors/era5",
+          "type": "text/html"
+        }
+      ],
+      "roles": [
+        "host",
+        "maintainer"
+      ]
+    }
+  ],
+  "attribution": "Contains modified Copernicus Climate Change Service (C3S) information. ERA5 is produced by ECMWF for C3S; the ARCO-ERA5 Zarr conversion is by Google Research. Neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains.",
+  "sci:doi": "10.24381/cds.adbb2d47",
+  "sci:citation": "Hersbach, H. et al. (2023): ERA5 hourly data on single levels from 1940 to present. Copernicus Climate Change Service (C3S) Climate Data Store (CDS), DOI: 10.24381/cds.adbb2d47",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -180.0,
+          -90.0,
+          180.0,
+          90.0
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "1940-01-01T00:00:00Z",
+          "2026-12-18T23:00:00Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-24T22:57:36Z",
+  "era5:valid_time_start": "1940-01-01",
+  "era5:valid_time_stop": "2026-09-30",
+  "era5:valid_time_stop_era5t": "2026-12-18",
+  "era5:grid": "regular",
+  "era5:access_pattern": "map: one chunk per time step",
+  "cube:dimensions": {
+    "time": {
+      "type": "temporal",
+      "extent": [
+        "1940-01-01T00:00:00Z",
+        "2026-12-18T23:00:00Z"
+      ],
+      "step": "PT1H",
+      "description": "Written time steps. The store's time coordinate is allocated further, to 1323648 entries; steps after the end of this extent read as NaN."
+    },
+    "latitude": {
+      "type": "spatial",
+      "axis": "y",
+      "extent": [
+        -90.0,
+        90.0
+      ],
+      "step": -0.25,
+      "reference_system": 4326,
+      "unit": "degrees_north",
+      "description": "721 latitudes, stored from 90 N down to 90 S."
+    },
+    "longitude": {
+      "type": "spatial",
+      "axis": "x",
+      "extent": [
+        0.0,
+        359.75
+      ],
+      "step": 0.25,
+      "reference_system": 4326,
+      "unit": "degrees_east",
+      "description": "1440 longitudes from 0 to 359.75 E, not -180 to 180."
+    },
+    "level": {
+      "type": "pressure",
+      "unit": "hPa",
+      "values": [
+        1,
+        2,
+        3,
+        5,
+        7,
+        10,
+        20,
+        30,
+        50,
+        70,
+        100,
+        125,
+        150,
+        175,
+        200,
+        225,
+        250,
+        300,
+        350,
+        400,
+        450,
+        500,
+        550,
+        600,
+        650,
+        700,
+        750,
+        775,
+        800,
+        825,
+        850,
+        875,
+        900,
+        925,
+        950,
+        975,
+        1000
+      ],
+      "description": "37 pressure levels."
+    }
+  },
+  "cube:variables": {
+    "100m_u_component_of_wind": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "100 metre U wind component",
+      "unit": "m s**-1",
+      "era5:short_name": "u100",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "100m_v_component_of_wind": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "100 metre V wind component",
+      "unit": "m s**-1",
+      "era5:short_name": "v100",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "10m_u_component_of_neutral_wind": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Neutral wind at 10 m u-component",
+      "unit": "m s**-1",
+      "era5:short_name": "u10n",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "10m_u_component_of_wind": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "10 metre U wind component",
+      "unit": "m s**-1",
+      "era5:short_name": "u10",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "10m_v_component_of_neutral_wind": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Neutral wind at 10 m v-component",
+      "unit": "m s**-1",
+      "era5:short_name": "v10n",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "10m_v_component_of_wind": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "10 metre V wind component",
+      "unit": "m s**-1",
+      "era5:short_name": "v10",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "10m_wind_gust_since_previous_post_processing": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "10 metre wind gust since previous post-processing",
+      "unit": "m s**-1",
+      "era5:short_name": "fg10",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "2m_dewpoint_temperature": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "2 metre dewpoint temperature",
+      "unit": "K",
+      "era5:short_name": "d2m",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "2m_temperature": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "2 metre temperature",
+      "unit": "K",
+      "era5:short_name": "t2m",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "air_density_over_the_oceans": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Air density over the oceans",
+      "unit": "kg m**-3",
+      "era5:short_name": "p140209",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "angle_of_sub_gridscale_orography": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Angle of sub-gridscale orography",
+      "unit": "radians",
+      "era5:short_name": "anor",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "anisotropy_of_sub_gridscale_orography": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Anisotropy of sub-gridscale orography",
+      "unit": "~",
+      "era5:short_name": "isor",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "benjamin_feir_index": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Benjamin-Feir index",
+      "unit": "dimensionless",
+      "era5:short_name": "bfi",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "boundary_layer_dissipation": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Boundary layer dissipation",
+      "unit": "J m**-2",
+      "era5:short_name": "bld",
+      "era5:standard_name": "kinetic_energy_dissipation_in_atmosphere_boundary_layer",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "boundary_layer_height": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Boundary layer height",
+      "unit": "m",
+      "era5:short_name": "blh",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "charnock": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Charnock",
+      "unit": "~",
+      "era5:short_name": "chnk",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "clear_sky_direct_solar_radiation_at_surface": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Clear-sky direct solar radiation at surface",
+      "unit": "J m**-2",
+      "era5:short_name": "cdir",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "cloud_base_height": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Cloud base height",
+      "unit": "m",
+      "era5:short_name": "cbh",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "coefficient_of_drag_with_waves": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Coefficient of drag with waves",
+      "unit": "dimensionless",
+      "era5:short_name": "cdww",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "convective_available_potential_energy": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Convective available potential energy",
+      "unit": "J kg**-1",
+      "era5:short_name": "cape",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "convective_inhibition": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Convective inhibition",
+      "unit": "J kg**-1",
+      "era5:short_name": "cin",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "convective_precipitation": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Convective precipitation",
+      "unit": "m",
+      "era5:short_name": "cp",
+      "era5:standard_name": "lwe_thickness_of_convective_precipitation_amount",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "convective_rain_rate": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Convective rain rate",
+      "unit": "kg m**-2 s**-1",
+      "era5:short_name": "crr",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "convective_snowfall": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Convective snowfall",
+      "unit": "m of water equivalent",
+      "era5:short_name": "csf",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "convective_snowfall_rate_water_equivalent": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Convective snowfall rate water equivalent",
+      "unit": "kg m**-2 s**-1",
+      "era5:short_name": "csfr",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "downward_uv_radiation_at_the_surface": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Downward UV radiation at the surface",
+      "unit": "J m**-2",
+      "era5:short_name": "uvb",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "duct_base_height": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Duct base height",
+      "unit": "m",
+      "era5:short_name": "dctb",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "eastward_gravity_wave_surface_stress": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Eastward gravity wave surface stress",
+      "unit": "N m**-2 s",
+      "era5:short_name": "lgws",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "eastward_turbulent_surface_stress": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Eastward turbulent surface stress",
+      "unit": "N m**-2 s",
+      "era5:short_name": "ewss",
+      "era5:standard_name": "surface_downward_eastward_stress",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "evaporation": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Evaporation",
+      "unit": "m of water equivalent",
+      "era5:short_name": "e",
+      "era5:standard_name": "lwe_thickness_of_water_evaporation_amount",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "forecast_albedo": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Forecast albedo",
+      "unit": "(0 - 1)",
+      "era5:short_name": "fal",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "forecast_logarithm_of_surface_roughness_for_heat": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Forecast logarithm of surface roughness for heat",
+      "unit": "~",
+      "era5:short_name": "flsr",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "forecast_surface_roughness": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Forecast surface roughness",
+      "unit": "m",
+      "era5:short_name": "fsr",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "fraction_of_cloud_cover": {
+      "dimensions": [
+        "time",
+        "level",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Fraction of cloud cover",
+      "unit": "(0 - 1)",
+      "era5:short_name": "cc",
+      "era5:chunks": [
+        1,
+        37,
+        721,
+        1440
+      ]
+    },
+    "free_convective_velocity_over_the_oceans": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Free convective velocity over the oceans",
+      "unit": "m s**-1",
+      "era5:short_name": "p140208",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "friction_velocity": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Friction velocity",
+      "unit": "m s**-1",
+      "era5:short_name": "zust",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "geopotential": {
+      "dimensions": [
+        "time",
+        "level",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Geopotential",
+      "unit": "m**2 s**-2",
+      "era5:short_name": "z",
+      "era5:standard_name": "geopotential",
+      "era5:chunks": [
+        1,
+        37,
+        721,
+        1440
+      ]
+    },
+    "geopotential_at_surface": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Geopotential",
+      "unit": "m**2 s**-2",
+      "era5:short_name": "z",
+      "era5:standard_name": "geopotential",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "gravity_wave_dissipation": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Gravity wave dissipation",
+      "unit": "J m**-2",
+      "era5:short_name": "gwd",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "high_cloud_cover": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "High cloud cover",
+      "unit": "(0 - 1)",
+      "era5:short_name": "hcc",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "high_vegetation_cover": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "High vegetation cover",
+      "unit": "(0 - 1)",
+      "era5:short_name": "cvh",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "ice_temperature_layer_1": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Ice temperature layer 1",
+      "unit": "K",
+      "era5:short_name": "istl1",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "ice_temperature_layer_2": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Ice temperature layer 2",
+      "unit": "K",
+      "era5:short_name": "istl2",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "ice_temperature_layer_3": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Ice temperature layer 3",
+      "unit": "K",
+      "era5:short_name": "istl3",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "ice_temperature_layer_4": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Ice temperature layer 4",
+      "unit": "K",
+      "era5:short_name": "istl4",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "instantaneous_10m_wind_gust": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Instantaneous 10 metre wind gust",
+      "unit": "m s**-1",
+      "era5:short_name": "i10fg",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "instantaneous_eastward_turbulent_surface_stress": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Instantaneous eastward turbulent surface stress",
+      "unit": "N m**-2",
+      "era5:short_name": "iews",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "instantaneous_large_scale_surface_precipitation_fraction": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Instantaneous large-scale surface precipitation fraction",
+      "unit": "(0 - 1)",
+      "era5:short_name": "ilspf",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "instantaneous_moisture_flux": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Instantaneous moisture flux",
+      "unit": "kg m**-2 s**-1",
+      "era5:short_name": "ie",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "instantaneous_northward_turbulent_surface_stress": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Instantaneous northward turbulent surface stress",
+      "unit": "N m**-2",
+      "era5:short_name": "inss",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "instantaneous_surface_sensible_heat_flux": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Instantaneous surface sensible heat flux",
+      "unit": "W m**-2",
+      "era5:short_name": "ishf",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "k_index": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "K index",
+      "unit": "K",
+      "era5:short_name": "kx",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "lake_bottom_temperature": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Lake bottom temperature",
+      "unit": "K",
+      "era5:short_name": "lblt",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "lake_cover": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Lake cover",
+      "unit": "(0 - 1)",
+      "era5:short_name": "cl",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "lake_depth": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Lake total depth",
+      "unit": "m",
+      "era5:short_name": "dl",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "lake_ice_depth": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Lake ice total depth",
+      "unit": "m",
+      "era5:short_name": "licd",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "lake_ice_temperature": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Lake ice surface temperature",
+      "unit": "K",
+      "era5:short_name": "lict",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "lake_mix_layer_depth": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Lake mix-layer depth",
+      "unit": "m",
+      "era5:short_name": "lmld",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "lake_mix_layer_temperature": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Lake mix-layer temperature",
+      "unit": "K",
+      "era5:short_name": "lmlt",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "lake_shape_factor": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Lake shape factor",
+      "unit": "dimensionless",
+      "era5:short_name": "lshf",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "lake_total_layer_temperature": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Lake total layer temperature",
+      "unit": "K",
+      "era5:short_name": "ltlt",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "land_sea_mask": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Land-sea mask",
+      "unit": "(0 - 1)",
+      "era5:short_name": "lsm",
+      "era5:standard_name": "land_binary_mask",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "large_scale_precipitation": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Large-scale precipitation",
+      "unit": "m",
+      "era5:short_name": "lsp",
+      "era5:standard_name": "lwe_thickness_of_stratiform_precipitation_amount",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "large_scale_precipitation_fraction": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Large-scale precipitation fraction",
+      "unit": "s",
+      "era5:short_name": "lspf",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "large_scale_rain_rate": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Large scale rain rate",
+      "unit": "kg m**-2 s**-1",
+      "era5:short_name": "lsrr",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "large_scale_snowfall": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Large-scale snowfall",
+      "unit": "m of water equivalent",
+      "era5:short_name": "lsf",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "large_scale_snowfall_rate_water_equivalent": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Large scale snowfall rate water equivalent",
+      "unit": "kg m**-2 s**-1",
+      "era5:short_name": "lssfr",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "leaf_area_index_high_vegetation": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Leaf area index, high vegetation",
+      "unit": "m**2 m**-2",
+      "era5:short_name": "lai_hv",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "leaf_area_index_low_vegetation": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Leaf area index, low vegetation",
+      "unit": "m**2 m**-2",
+      "era5:short_name": "lai_lv",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "low_cloud_cover": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Low cloud cover",
+      "unit": "(0 - 1)",
+      "era5:short_name": "lcc",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "low_vegetation_cover": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Low vegetation cover",
+      "unit": "(0 - 1)",
+      "era5:short_name": "cvl",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "maximum_2m_temperature_since_previous_post_processing": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Maximum temperature at 2 metres since previous post-processing",
+      "unit": "K",
+      "era5:short_name": "mx2t",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "maximum_individual_wave_height": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Maximum individual wave height",
+      "unit": "m",
+      "era5:short_name": "hmax",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "maximum_total_precipitation_rate_since_previous_post_processing": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Maximum total precipitation rate since previous post-processing",
+      "unit": "kg m**-2 s**-1",
+      "era5:short_name": "mxtpr",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "mean_boundary_layer_dissipation": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Mean boundary layer dissipation",
+      "unit": "W m**-2",
+      "era5:short_name": "mbld",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "mean_convective_precipitation_rate": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Mean convective precipitation rate",
+      "unit": "kg m**-2 s**-1",
+      "era5:short_name": "mcpr",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "mean_convective_snowfall_rate": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Mean convective snowfall rate",
+      "unit": "kg m**-2 s**-1",
+      "era5:short_name": "mcsr",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "mean_direction_of_total_swell": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Mean direction of total swell",
+      "unit": "degrees",
+      "era5:short_name": "mdts",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "mean_direction_of_wind_waves": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Mean direction of wind waves",
+      "unit": "degrees",
+      "era5:short_name": "mdww",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "mean_eastward_gravity_wave_surface_stress": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Mean eastward gravity wave surface stress",
+      "unit": "N m**-2",
+      "era5:short_name": "megwss",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "mean_eastward_turbulent_surface_stress": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Mean eastward turbulent surface stress",
+      "unit": "N m**-2",
+      "era5:short_name": "metss",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "mean_evaporation_rate": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Mean evaporation rate",
+      "unit": "kg m**-2 s**-1",
+      "era5:short_name": "mer",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "mean_gravity_wave_dissipation": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Mean gravity wave dissipation",
+      "unit": "W m**-2",
+      "era5:short_name": "mgwd",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "mean_large_scale_precipitation_fraction": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Mean large-scale precipitation fraction",
+      "unit": "Proportion",
+      "era5:short_name": "mlspf",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "mean_large_scale_precipitation_rate": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Mean large-scale precipitation rate",
+      "unit": "kg m**-2 s**-1",
+      "era5:short_name": "mlspr",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "mean_large_scale_snowfall_rate": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Mean large-scale snowfall rate",
+      "unit": "kg m**-2 s**-1",
+      "era5:short_name": "mlssr",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "mean_northward_gravity_wave_surface_stress": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Mean northward gravity wave surface stress",
+      "unit": "N m**-2",
+      "era5:short_name": "mngwss",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "mean_northward_turbulent_surface_stress": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Mean northward turbulent surface stress",
+      "unit": "N m**-2",
+      "era5:short_name": "mntss",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "mean_period_of_total_swell": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Mean period of total swell",
+      "unit": "s",
+      "era5:short_name": "mpts",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "mean_period_of_wind_waves": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Mean period of wind waves",
+      "unit": "s",
+      "era5:short_name": "mpww",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "mean_potential_evaporation_rate": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Mean potential evaporation rate",
+      "unit": "kg m**-2 s**-1",
+      "era5:short_name": "mper",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "mean_runoff_rate": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Mean runoff rate",
+      "unit": "kg m**-2 s**-1",
+      "era5:short_name": "mror",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "mean_sea_level_pressure": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Mean sea level pressure",
+      "unit": "Pa",
+      "era5:short_name": "msl",
+      "era5:standard_name": "air_pressure_at_mean_sea_level",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "mean_snow_evaporation_rate": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Mean snow evaporation rate",
+      "unit": "kg m**-2 s**-1",
+      "era5:short_name": "mser",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "mean_snowfall_rate": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Mean snowfall rate",
+      "unit": "kg m**-2 s**-1",
+      "era5:short_name": "msr",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "mean_snowmelt_rate": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Mean snowmelt rate",
+      "unit": "kg m**-2 s**-1",
+      "era5:short_name": "msmr",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "mean_square_slope_of_waves": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Mean square slope of waves",
+      "unit": "dimensionless",
+      "era5:short_name": "msqs",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "mean_sub_surface_runoff_rate": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Mean sub-surface runoff rate",
+      "unit": "kg m**-2 s**-1",
+      "era5:short_name": "mssror",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "mean_surface_direct_short_wave_radiation_flux": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Mean surface direct short-wave radiation flux",
+      "unit": "W m**-2",
+      "era5:short_name": "msdrswrf",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "mean_surface_direct_short_wave_radiation_flux_clear_sky": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Mean surface direct short-wave radiation flux, clear sky",
+      "unit": "W m**-2",
+      "era5:short_name": "msdrswrfcs",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "mean_surface_downward_long_wave_radiation_flux": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Mean surface downward long-wave radiation flux",
+      "unit": "W m**-2",
+      "era5:short_name": "msdwlwrf",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "mean_surface_downward_long_wave_radiation_flux_clear_sky": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Mean surface downward long-wave radiation flux, clear sky",
+      "unit": "W m**-2",
+      "era5:short_name": "msdwlwrfcs",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "mean_surface_downward_short_wave_radiation_flux": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Mean surface downward short-wave radiation flux",
+      "unit": "W m**-2",
+      "era5:short_name": "msdwswrf",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "mean_surface_downward_short_wave_radiation_flux_clear_sky": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Mean surface downward short-wave radiation flux, clear sky",
+      "unit": "W m**-2",
+      "era5:short_name": "msdwswrfcs",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "mean_surface_downward_uv_radiation_flux": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Mean surface downward UV radiation flux",
+      "unit": "W m**-2",
+      "era5:short_name": "msdwuvrf",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "mean_surface_latent_heat_flux": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Mean surface latent heat flux",
+      "unit": "W m**-2",
+      "era5:short_name": "mslhf",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "mean_surface_net_long_wave_radiation_flux": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Mean surface net long-wave radiation flux",
+      "unit": "W m**-2",
+      "era5:short_name": "msnlwrf",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "mean_surface_net_long_wave_radiation_flux_clear_sky": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Mean surface net long-wave radiation flux, clear sky",
+      "unit": "W m**-2",
+      "era5:short_name": "msnlwrfcs",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "mean_surface_net_short_wave_radiation_flux": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Mean surface net short-wave radiation flux",
+      "unit": "W m**-2",
+      "era5:short_name": "msnswrf",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "mean_surface_net_short_wave_radiation_flux_clear_sky": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Mean surface net short-wave radiation flux, clear sky",
+      "unit": "W m**-2",
+      "era5:short_name": "msnswrfcs",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "mean_surface_runoff_rate": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Mean surface runoff rate",
+      "unit": "kg m**-2 s**-1",
+      "era5:short_name": "msror",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "mean_surface_sensible_heat_flux": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Mean surface sensible heat flux",
+      "unit": "W m**-2",
+      "era5:short_name": "msshf",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "mean_top_downward_short_wave_radiation_flux": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Mean top downward short-wave radiation flux",
+      "unit": "W m**-2",
+      "era5:short_name": "mtdwswrf",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "mean_top_net_long_wave_radiation_flux": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Mean top net long-wave radiation flux",
+      "unit": "W m**-2",
+      "era5:short_name": "mtnlwrf",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "mean_top_net_long_wave_radiation_flux_clear_sky": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Mean top net long-wave radiation flux, clear sky",
+      "unit": "W m**-2",
+      "era5:short_name": "mtnlwrfcs",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "mean_top_net_short_wave_radiation_flux": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Mean top net short-wave radiation flux",
+      "unit": "W m**-2",
+      "era5:short_name": "mtnswrf",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "mean_top_net_short_wave_radiation_flux_clear_sky": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Mean top net short-wave radiation flux, clear sky",
+      "unit": "W m**-2",
+      "era5:short_name": "mtnswrfcs",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "mean_total_precipitation_rate": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Mean total precipitation rate",
+      "unit": "kg m**-2 s**-1",
+      "era5:short_name": "mtpr",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "mean_vertical_gradient_of_refractivity_inside_trapping_layer": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Mean vertical gradient of refractivity inside trapping layer",
+      "unit": "m**-1",
+      "era5:short_name": "dndza",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "mean_vertically_integrated_moisture_divergence": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Mean vertically integrated moisture divergence",
+      "unit": "kg m**-2 s**-1",
+      "era5:short_name": "mvimd",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "mean_wave_direction": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Mean wave direction",
+      "unit": "Degree true",
+      "era5:short_name": "mwd",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "mean_wave_direction_of_first_swell_partition": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Mean wave direction of first swell partition",
+      "unit": "degrees",
+      "era5:short_name": "p140122",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "mean_wave_direction_of_second_swell_partition": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Mean wave direction of second swell partition",
+      "unit": "degrees",
+      "era5:short_name": "p140125",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "mean_wave_direction_of_third_swell_partition": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Mean wave direction of third swell partition",
+      "unit": "degrees",
+      "era5:short_name": "p140128",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "mean_wave_period": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Mean wave period",
+      "unit": "s",
+      "era5:short_name": "mwp",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "mean_wave_period_based_on_first_moment": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Mean wave period based on first moment",
+      "unit": "s",
+      "era5:short_name": "mp1",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "mean_wave_period_based_on_first_moment_for_swell": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Mean wave period based on first moment for swell",
+      "unit": "s",
+      "era5:short_name": "p1ps",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "mean_wave_period_based_on_first_moment_for_wind_waves": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Mean wave period based on first moment for wind waves",
+      "unit": "s",
+      "era5:short_name": "p1ww",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "mean_wave_period_based_on_second_moment_for_swell": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Mean wave period based on second moment for swell",
+      "unit": "s",
+      "era5:short_name": "p2ps",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "mean_wave_period_based_on_second_moment_for_wind_waves": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Mean wave period based on second moment for wind waves",
+      "unit": "s",
+      "era5:short_name": "p2ww",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "mean_wave_period_of_first_swell_partition": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Mean wave period of first swell partition",
+      "unit": "s",
+      "era5:short_name": "p140123",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "mean_wave_period_of_second_swell_partition": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Mean wave period of second swell partition",
+      "unit": "s",
+      "era5:short_name": "p140126",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "mean_wave_period_of_third_swell_partition": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Mean wave period of third swell partition",
+      "unit": "s",
+      "era5:short_name": "p140129",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "mean_zero_crossing_wave_period": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Mean zero-crossing wave period",
+      "unit": "s",
+      "era5:short_name": "mp2",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "medium_cloud_cover": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Medium cloud cover",
+      "unit": "(0 - 1)",
+      "era5:short_name": "mcc",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "minimum_2m_temperature_since_previous_post_processing": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Minimum temperature at 2 metres since previous post-processing",
+      "unit": "K",
+      "era5:short_name": "mn2t",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "minimum_total_precipitation_rate_since_previous_post_processing": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Minimum total precipitation rate since previous post-processing",
+      "unit": "kg m**-2 s**-1",
+      "era5:short_name": "mntpr",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "minimum_vertical_gradient_of_refractivity_inside_trapping_layer": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Minimum vertical gradient of refractivity inside trapping layer",
+      "unit": "m**-1",
+      "era5:short_name": "dndzn",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "model_bathymetry": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Model bathymetry",
+      "unit": "m",
+      "era5:short_name": "wmb",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "near_ir_albedo_for_diffuse_radiation": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Near IR albedo for diffuse radiation",
+      "unit": "(0 - 1)",
+      "era5:short_name": "alnid",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "near_ir_albedo_for_direct_radiation": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Near IR albedo for direct radiation",
+      "unit": "(0 - 1)",
+      "era5:short_name": "alnip",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "normalized_energy_flux_into_ocean": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Normalized energy flux into ocean",
+      "unit": "dimensionless",
+      "era5:short_name": "phioc",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "normalized_energy_flux_into_waves": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Normalized energy flux into waves",
+      "unit": "dimensionless",
+      "era5:short_name": "phiaw",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "normalized_stress_into_ocean": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Normalized stress into ocean",
+      "unit": "dimensionless",
+      "era5:short_name": "tauoc",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "northward_gravity_wave_surface_stress": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Northward gravity wave surface stress",
+      "unit": "N m**-2 s",
+      "era5:short_name": "mgws",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "northward_turbulent_surface_stress": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Northward turbulent surface stress",
+      "unit": "N m**-2 s",
+      "era5:short_name": "nsss",
+      "era5:standard_name": "surface_downward_northward_stress",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "ocean_surface_stress_equivalent_10m_neutral_wind_direction": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "10 metre wind direction",
+      "unit": "degrees",
+      "era5:short_name": "dwi",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "ocean_surface_stress_equivalent_10m_neutral_wind_speed": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "10 metre wind speed",
+      "unit": "m s**-1",
+      "era5:short_name": "wind",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "ozone_mass_mixing_ratio": {
+      "dimensions": [
+        "time",
+        "level",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Ozone mass mixing ratio",
+      "unit": "kg kg**-1",
+      "era5:short_name": "o3",
+      "era5:standard_name": "mass_fraction_of_ozone_in_air",
+      "era5:chunks": [
+        1,
+        37,
+        721,
+        1440
+      ]
+    },
+    "peak_wave_period": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Peak wave period",
+      "unit": "s",
+      "era5:short_name": "pp1d",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "period_corresponding_to_maximum_individual_wave_height": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Period corresponding to maximum individual wave height",
+      "unit": "s",
+      "era5:short_name": "tmax",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "potential_evaporation": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Potential evaporation",
+      "unit": "m",
+      "era5:short_name": "pev",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "potential_vorticity": {
+      "dimensions": [
+        "time",
+        "level",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Potential vorticity",
+      "unit": "K m**2 kg**-1 s**-1",
+      "era5:short_name": "pv",
+      "era5:chunks": [
+        1,
+        37,
+        721,
+        1440
+      ]
+    },
+    "precipitation_type": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Precipitation type",
+      "unit": "code table (4.201)",
+      "era5:short_name": "ptype",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "runoff": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Runoff",
+      "unit": "m",
+      "era5:short_name": "ro",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "sea_ice_cover": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Sea ice area fraction",
+      "unit": "(0 - 1)",
+      "era5:short_name": "siconc",
+      "era5:standard_name": "sea_ice_area_fraction",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "sea_surface_temperature": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Sea surface temperature",
+      "unit": "K",
+      "era5:short_name": "sst",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "significant_height_of_combined_wind_waves_and_swell": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Significant height of combined wind waves and swell",
+      "unit": "m",
+      "era5:short_name": "swh",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "significant_height_of_total_swell": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Significant height of total swell",
+      "unit": "m",
+      "era5:short_name": "shts",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "significant_height_of_wind_waves": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Significant height of wind waves",
+      "unit": "m",
+      "era5:short_name": "shww",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "significant_wave_height_of_first_swell_partition": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Significant wave height of first swell partition",
+      "unit": "m",
+      "era5:short_name": "p140121",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "significant_wave_height_of_second_swell_partition": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Significant wave height of second swell partition",
+      "unit": "m",
+      "era5:short_name": "p140124",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "significant_wave_height_of_third_swell_partition": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Significant wave height of third swell partition",
+      "unit": "m",
+      "era5:short_name": "p140127",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "skin_reservoir_content": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Skin reservoir content",
+      "unit": "m of water equivalent",
+      "era5:short_name": "src",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "skin_temperature": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Skin temperature",
+      "unit": "K",
+      "era5:short_name": "skt",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "slope_of_sub_gridscale_orography": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Slope of sub-gridscale orography",
+      "unit": "~",
+      "era5:short_name": "slor",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "snow_albedo": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Snow albedo",
+      "unit": "(0 - 1)",
+      "era5:short_name": "asn",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "snow_density": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Snow density",
+      "unit": "kg m**-3",
+      "era5:short_name": "rsn",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "snow_depth": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Snow depth",
+      "unit": "m of water equivalent",
+      "era5:short_name": "sd",
+      "era5:standard_name": "lwe_thickness_of_surface_snow_amount",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "snow_evaporation": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Snow evaporation",
+      "unit": "m of water equivalent",
+      "era5:short_name": "es",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "snowfall": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Snowfall",
+      "unit": "m of water equivalent",
+      "era5:short_name": "sf",
+      "era5:standard_name": "lwe_thickness_of_snowfall_amount",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "snowmelt": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Snowmelt",
+      "unit": "m of water equivalent",
+      "era5:short_name": "smlt",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "soil_temperature_level_1": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Soil temperature level 1",
+      "unit": "K",
+      "era5:short_name": "stl1",
+      "era5:standard_name": "surface_temperature",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "soil_temperature_level_2": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Soil temperature level 2",
+      "unit": "K",
+      "era5:short_name": "stl2",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "soil_temperature_level_3": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Soil temperature level 3",
+      "unit": "K",
+      "era5:short_name": "stl3",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "soil_temperature_level_4": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Soil temperature level 4",
+      "unit": "K",
+      "era5:short_name": "stl4",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "soil_type": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Soil type",
+      "unit": "~",
+      "era5:short_name": "slt",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "specific_cloud_ice_water_content": {
+      "dimensions": [
+        "time",
+        "level",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Specific cloud ice water content",
+      "unit": "kg kg**-1",
+      "era5:short_name": "ciwc",
+      "era5:chunks": [
+        1,
+        37,
+        721,
+        1440
+      ]
+    },
+    "specific_cloud_liquid_water_content": {
+      "dimensions": [
+        "time",
+        "level",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Specific cloud liquid water content",
+      "unit": "kg kg**-1",
+      "era5:short_name": "clwc",
+      "era5:chunks": [
+        1,
+        37,
+        721,
+        1440
+      ]
+    },
+    "specific_humidity": {
+      "dimensions": [
+        "time",
+        "level",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Specific humidity",
+      "unit": "kg kg**-1",
+      "era5:short_name": "q",
+      "era5:standard_name": "specific_humidity",
+      "era5:chunks": [
+        1,
+        37,
+        721,
+        1440
+      ]
+    },
+    "standard_deviation_of_filtered_subgrid_orography": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Standard deviation of filtered subgrid orography",
+      "unit": "m",
+      "era5:short_name": "sdfor",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "standard_deviation_of_orography": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Standard deviation of orography",
+      "unit": "m",
+      "era5:short_name": "sdor",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "sub_surface_runoff": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Sub-surface runoff",
+      "unit": "m",
+      "era5:short_name": "ssro",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "surface_latent_heat_flux": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Surface latent heat flux",
+      "unit": "J m**-2",
+      "era5:short_name": "slhf",
+      "era5:standard_name": "surface_upward_latent_heat_flux",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "surface_net_solar_radiation": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Surface net solar radiation",
+      "unit": "J m**-2",
+      "era5:short_name": "ssr",
+      "era5:standard_name": "surface_net_downward_shortwave_flux",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "surface_net_solar_radiation_clear_sky": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Surface net solar radiation, clear sky",
+      "unit": "J m**-2",
+      "era5:short_name": "ssrc",
+      "era5:standard_name": "surface_net_downward_shortwave_flux_assuming_clear_sky",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "surface_net_thermal_radiation": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Surface net thermal radiation",
+      "unit": "J m**-2",
+      "era5:short_name": "str",
+      "era5:standard_name": "surface_net_upward_longwave_flux",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "surface_net_thermal_radiation_clear_sky": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Surface net thermal radiation, clear sky",
+      "unit": "J m**-2",
+      "era5:short_name": "strc",
+      "era5:standard_name": "surface_net_downward_longwave_flux_assuming_clear_sky",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "surface_pressure": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Surface pressure",
+      "unit": "Pa",
+      "era5:short_name": "sp",
+      "era5:standard_name": "surface_air_pressure",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "surface_runoff": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Surface runoff",
+      "unit": "m",
+      "era5:short_name": "sro",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "surface_sensible_heat_flux": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Surface sensible heat flux",
+      "unit": "J m**-2",
+      "era5:short_name": "sshf",
+      "era5:standard_name": "surface_upward_sensible_heat_flux",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "surface_solar_radiation_downward_clear_sky": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Surface solar radiation downward clear-sky",
+      "unit": "J m**-2",
+      "era5:short_name": "ssrdc",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "surface_solar_radiation_downwards": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Surface solar radiation downwards",
+      "unit": "J m**-2",
+      "era5:short_name": "ssrd",
+      "era5:standard_name": "surface_downwelling_shortwave_flux_in_air",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "surface_thermal_radiation_downward_clear_sky": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Surface thermal radiation downward clear-sky",
+      "unit": "J m**-2",
+      "era5:short_name": "strdc",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "surface_thermal_radiation_downwards": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Surface thermal radiation downwards",
+      "unit": "J m**-2",
+      "era5:short_name": "strd",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "temperature": {
+      "dimensions": [
+        "time",
+        "level",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Temperature",
+      "unit": "K",
+      "era5:short_name": "t",
+      "era5:standard_name": "air_temperature",
+      "era5:chunks": [
+        1,
+        37,
+        721,
+        1440
+      ]
+    },
+    "temperature_of_snow_layer": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Temperature of snow layer",
+      "unit": "K",
+      "era5:short_name": "tsn",
+      "era5:standard_name": "temperature_in_surface_snow",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "toa_incident_solar_radiation": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "TOA incident solar radiation",
+      "unit": "J m**-2",
+      "era5:short_name": "tisr",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "top_net_solar_radiation": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Top net solar radiation",
+      "unit": "J m**-2",
+      "era5:short_name": "tsr",
+      "era5:standard_name": "toa_net_upward_shortwave_flux",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "top_net_solar_radiation_clear_sky": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Top net solar radiation, clear sky",
+      "unit": "J m**-2",
+      "era5:short_name": "tsrc",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "top_net_thermal_radiation": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Top net thermal radiation",
+      "unit": "J m**-2",
+      "era5:short_name": "ttr",
+      "era5:standard_name": "toa_outgoing_longwave_flux",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "top_net_thermal_radiation_clear_sky": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Top net thermal radiation, clear sky",
+      "unit": "J m**-2",
+      "era5:short_name": "ttrc",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "total_cloud_cover": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Total cloud cover",
+      "unit": "(0 - 1)",
+      "era5:short_name": "tcc",
+      "era5:standard_name": "cloud_area_fraction",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "total_column_cloud_ice_water": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Total column cloud ice water",
+      "unit": "kg m**-2",
+      "era5:short_name": "tciw",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "total_column_cloud_liquid_water": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Total column cloud liquid water",
+      "unit": "kg m**-2",
+      "era5:short_name": "tclw",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "total_column_ozone": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Total column ozone",
+      "unit": "kg m**-2",
+      "era5:short_name": "tco3",
+      "era5:standard_name": "atmosphere_mass_content_of_ozone",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "total_column_rain_water": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Total column rain water",
+      "unit": "kg m**-2",
+      "era5:short_name": "tcrw",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "total_column_snow_water": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Total column snow water",
+      "unit": "kg m**-2",
+      "era5:short_name": "tcsw",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "total_column_supercooled_liquid_water": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Total column supercooled liquid water",
+      "unit": "kg m**-2",
+      "era5:short_name": "tcslw",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "total_column_water": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Total column water",
+      "unit": "kg m**-2",
+      "era5:short_name": "tcw",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "total_column_water_vapour": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Total column vertically-integrated water vapour",
+      "unit": "kg m**-2",
+      "era5:short_name": "tcwv",
+      "era5:standard_name": "lwe_thickness_of_atmosphere_mass_content_of_water_vapor",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "total_precipitation": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Total precipitation",
+      "unit": "m",
+      "era5:short_name": "tp",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "total_sky_direct_solar_radiation_at_surface": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Total sky direct solar radiation at surface",
+      "unit": "J m**-2",
+      "era5:short_name": "fdir",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "total_totals_index": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Total totals index",
+      "unit": "K",
+      "era5:short_name": "totalx",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "trapping_layer_base_height": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Trapping layer base height",
+      "unit": "m",
+      "era5:short_name": "tplb",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "trapping_layer_top_height": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Trapping layer top height",
+      "unit": "m",
+      "era5:short_name": "tplt",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "type_of_high_vegetation": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Type of high vegetation",
+      "unit": "~",
+      "era5:short_name": "tvh",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "type_of_low_vegetation": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Type of low vegetation",
+      "unit": "~",
+      "era5:short_name": "tvl",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "u_component_of_wind": {
+      "dimensions": [
+        "time",
+        "level",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "U component of wind",
+      "unit": "m s**-1",
+      "era5:short_name": "u",
+      "era5:standard_name": "eastward_wind",
+      "era5:chunks": [
+        1,
+        37,
+        721,
+        1440
+      ]
+    },
+    "u_component_stokes_drift": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "U-component stokes drift",
+      "unit": "m s**-1",
+      "era5:short_name": "ust",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "uv_visible_albedo_for_diffuse_radiation": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "UV visible albedo for diffuse radiation",
+      "unit": "(0 - 1)",
+      "era5:short_name": "aluvd",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "uv_visible_albedo_for_direct_radiation": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "UV visible albedo for direct radiation",
+      "unit": "(0 - 1)",
+      "era5:short_name": "aluvp",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "v_component_of_wind": {
+      "dimensions": [
+        "time",
+        "level",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "V component of wind",
+      "unit": "m s**-1",
+      "era5:short_name": "v",
+      "era5:standard_name": "northward_wind",
+      "era5:chunks": [
+        1,
+        37,
+        721,
+        1440
+      ]
+    },
+    "v_component_stokes_drift": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "V-component stokes drift",
+      "unit": "m s**-1",
+      "era5:short_name": "vst",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "vertical_integral_of_divergence_of_cloud_frozen_water_flux": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Vertical integral of divergence of cloud frozen water flux",
+      "unit": "kg m**-2 s**-1",
+      "era5:short_name": "p80.162",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "vertical_integral_of_divergence_of_cloud_liquid_water_flux": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Vertical integral of divergence of cloud liquid water flux",
+      "unit": "kg m**-2 s**-1",
+      "era5:short_name": "p79.162",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "vertical_integral_of_divergence_of_geopotential_flux": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Vertical integral of divergence of geopotential flux",
+      "unit": "W m**-2",
+      "era5:short_name": "p85.162",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "vertical_integral_of_divergence_of_kinetic_energy_flux": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Vertical integral of divergence of kinetic energy flux",
+      "unit": "W m**-2",
+      "era5:short_name": "p82.162",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "vertical_integral_of_divergence_of_mass_flux": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Vertical integral of divergence of mass flux",
+      "unit": "kg m**-2 s**-1",
+      "era5:short_name": "p81.162",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "vertical_integral_of_divergence_of_moisture_flux": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Vertical integral of divergence of moisture flux",
+      "unit": "kg m**-2 s**-1",
+      "era5:short_name": "p84.162",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "vertical_integral_of_divergence_of_ozone_flux": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Vertical integral of divergence of ozone flux",
+      "unit": "kg m**-2 s**-1",
+      "era5:short_name": "p87.162",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "vertical_integral_of_divergence_of_thermal_energy_flux": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Vertical integral of divergence of thermal energy flux",
+      "unit": "W m**-2",
+      "era5:short_name": "p83.162",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "vertical_integral_of_divergence_of_total_energy_flux": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Vertical integral of divergence of total energy flux",
+      "unit": "W m**-2",
+      "era5:short_name": "p86.162",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "vertical_integral_of_eastward_cloud_frozen_water_flux": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Vertical integral of eastward cloud frozen water flux",
+      "unit": "kg m**-1 s**-1",
+      "era5:short_name": "p90.162",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "vertical_integral_of_eastward_cloud_liquid_water_flux": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Vertical integral of eastward cloud liquid water flux",
+      "unit": "kg m**-1 s**-1",
+      "era5:short_name": "p88.162",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "vertical_integral_of_eastward_geopotential_flux": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Vertical integral of eastward geopotential flux",
+      "unit": "W m**-1",
+      "era5:short_name": "p73.162",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "vertical_integral_of_eastward_heat_flux": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Vertical integral of eastward heat flux",
+      "unit": "W m**-1",
+      "era5:short_name": "p69.162",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "vertical_integral_of_eastward_kinetic_energy_flux": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Vertical integral of eastward kinetic energy flux",
+      "unit": "W m**-1",
+      "era5:short_name": "p67.162",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "vertical_integral_of_eastward_mass_flux": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Vertical integral of eastward mass flux",
+      "unit": "kg m**-1 s**-1",
+      "era5:short_name": "p65.162",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "vertical_integral_of_eastward_ozone_flux": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Vertical integral of eastward ozone flux",
+      "unit": "kg m**-1 s**-1",
+      "era5:short_name": "p77.162",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "vertical_integral_of_eastward_total_energy_flux": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Vertical integral of eastward total energy flux",
+      "unit": "W m**-1",
+      "era5:short_name": "p75.162",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "vertical_integral_of_eastward_water_vapour_flux": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Vertical integral of eastward water vapour flux",
+      "unit": "kg m**-1 s**-1",
+      "era5:short_name": "p71.162",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "vertical_integral_of_energy_conversion": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Vertical integral of energy conversion",
+      "unit": "W m**-2",
+      "era5:short_name": "p64.162",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "vertical_integral_of_kinetic_energy": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Vertical integral of kinetic energy",
+      "unit": "J m**-2",
+      "era5:short_name": "p59.162",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "vertical_integral_of_mass_of_atmosphere": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Vertical integral of mass of atmosphere",
+      "unit": "kg m**-2",
+      "era5:short_name": "p53.162",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "vertical_integral_of_mass_tendency": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Vertical integral of mass tendency",
+      "unit": "kg m**-2 s**-1",
+      "era5:short_name": "p92.162",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "vertical_integral_of_northward_cloud_frozen_water_flux": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Vertical integral of northward cloud frozen water flux ",
+      "unit": "kg m**-1 s**-1",
+      "era5:short_name": "p91.162",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "vertical_integral_of_northward_cloud_liquid_water_flux": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Vertical integral of northward cloud liquid water flux",
+      "unit": "kg m**-1 s**-1",
+      "era5:short_name": "p89.162",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "vertical_integral_of_northward_geopotential_flux": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Vertical integral of northward geopotential flux",
+      "unit": "W m**-1",
+      "era5:short_name": "p74.162",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "vertical_integral_of_northward_heat_flux": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Vertical integral of northward heat flux",
+      "unit": "W m**-1",
+      "era5:short_name": "p70.162",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "vertical_integral_of_northward_kinetic_energy_flux": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Vertical integral of northward kinetic energy flux",
+      "unit": "W m**-1",
+      "era5:short_name": "p68.162",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "vertical_integral_of_northward_mass_flux": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Vertical integral of northward mass flux",
+      "unit": "kg m**-1 s**-1",
+      "era5:short_name": "p66.162",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "vertical_integral_of_northward_ozone_flux": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Vertical integral of northward ozone flux",
+      "unit": "kg m**-1 s**-1",
+      "era5:short_name": "p78.162",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "vertical_integral_of_northward_total_energy_flux": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Vertical integral of northward total energy flux",
+      "unit": "W m**-1",
+      "era5:short_name": "p76.162",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "vertical_integral_of_northward_water_vapour_flux": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Vertical integral of northward water vapour flux",
+      "unit": "kg m**-1 s**-1",
+      "era5:short_name": "p72.162",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "vertical_integral_of_potential_and_internal_energy": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Vertical integral of potential+internal energy",
+      "unit": "J m**-2",
+      "era5:short_name": "p61.162",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "vertical_integral_of_potential_internal_and_latent_energy": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Vertical integral of potential+internal+latent energy",
+      "unit": "J m**-2",
+      "era5:short_name": "p62.162",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "vertical_integral_of_temperature": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Vertical integral of temperature",
+      "unit": "K kg m**-2",
+      "era5:short_name": "p54.162",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "vertical_integral_of_thermal_energy": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Vertical integral of thermal energy",
+      "unit": "J m**-2",
+      "era5:short_name": "p60.162",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "vertical_integral_of_total_energy": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Vertical integral of total energy",
+      "unit": "J m**-2",
+      "era5:short_name": "p63.162",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "vertical_velocity": {
+      "dimensions": [
+        "time",
+        "level",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Vertical velocity",
+      "unit": "Pa s**-1",
+      "era5:short_name": "w",
+      "era5:standard_name": "lagrangian_tendency_of_air_pressure",
+      "era5:chunks": [
+        1,
+        37,
+        721,
+        1440
+      ]
+    },
+    "vertically_integrated_moisture_divergence": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Vertically integrated moisture divergence",
+      "unit": "kg m**-2",
+      "era5:short_name": "vimd",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "volumetric_soil_water_layer_1": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Volumetric soil water layer 1",
+      "unit": "m**3 m**-3",
+      "era5:short_name": "swvl1",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "volumetric_soil_water_layer_2": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Volumetric soil water layer 2",
+      "unit": "m**3 m**-3",
+      "era5:short_name": "swvl2",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "volumetric_soil_water_layer_3": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Volumetric soil water layer 3",
+      "unit": "m**3 m**-3",
+      "era5:short_name": "swvl3",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "volumetric_soil_water_layer_4": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Volumetric soil water layer 4",
+      "unit": "m**3 m**-3",
+      "era5:short_name": "swvl4",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "wave_spectral_directional_width": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Wave spectral directional width",
+      "unit": "radians",
+      "era5:short_name": "wdw",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "wave_spectral_directional_width_for_swell": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Wave spectral directional width for swell",
+      "unit": "radians",
+      "era5:short_name": "dwps",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "wave_spectral_directional_width_for_wind_waves": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Wave spectral directional width for wind waves",
+      "unit": "radians",
+      "era5:short_name": "dwww",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "wave_spectral_kurtosis": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Wave spectral kurtosis",
+      "unit": "dimensionless",
+      "era5:short_name": "wsk",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "wave_spectral_peakedness": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Wave spectral peakedness",
+      "unit": "dimensionless",
+      "era5:short_name": "wsp",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "wave_spectral_skewness": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "Wave Spectral Skewness",
+      "unit": "dimensionless",
+      "era5:short_name": "wss",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    },
+    "zero_degree_level": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "description": "0 degrees C isothermal level (atm)",
+      "unit": "m",
+      "era5:short_name": "deg0l",
+      "era5:chunks": [
+        1,
+        721,
+        1440
+      ]
+    }
+  },
+  "renders": {
+    "preview": {
+      "title": "2 metre temperature, 2025-07-15 12:00 UTC (degrees C)",
+      "assets": [
+        "zarr"
+      ],
+      "rescale": [
+        [
+          -40,
+          45
+        ]
+      ],
+      "colormap_name": "rdylbu_r"
+    }
+  },
+  "assets": {
+    "zarr": {
+      "href": "https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3",
+      "type": "application/vnd.zarr; version=2",
+      "roles": [
+        "data"
+      ],
+      "title": "ARCO-ERA5 Zarr store ar/full_37-1h-0p25deg-chunk-1.zarr-v3 (Google Cloud, linked in place)",
+      "description": "Zarr v2 with consolidated metadata, read anonymously over HTTPS or as `gs://gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3`. 273 variables. file:size is an estimate, not a measured total: the store holds too many objects to list. It is the mean size of up to 1,000 listed chunk objects per variable, times the chunks written so far. The publisher quotes 2.05 PB for the uncompressed data.",
+      "file:size": 1077595000000000,
+      "alternate": {
+        "gs": {
+          "href": "gs://gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3",
+          "title": "Google Cloud Storage URI (gcsfs, token='anon')"
+        }
+      },
+      "xarray:open_kwargs": {
+        "engine": "zarr",
+        "consolidated": true,
+        "chunks": null
+      }
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "roles": [
+        "thumbnail"
+      ],
+      "title": "2 metre temperature, 2025-07-15 12:00 UTC",
+      "description": "2 metre temperature, 2025-07-15 12:00 UTC, read from one chunk of the linked store, in degrees C, with coastlines from ERA5's land-sea mask.",
+      "file:checksum": "12205c3800791414c3b1e4af614051575a8f805bb929fd0909ce335094b025248f15",
+      "file:size": 149496
+    },
+    "overview": {
+      "href": "./overview.tif",
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "roles": [
+        "visual",
+        "overview"
+      ],
+      "title": "Colour-mapped preview: 2 metre temperature, 2025-07-15 12:00 UTC",
+      "description": "An 8-bit RGB picture of the thumbnail's field on the 0.25 degree grid, colour range -40 to 45 degrees C. For display only: the data values are in the Zarr store.",
+      "datetime": "2025-07-15T12:00:00Z",
+      "file:checksum": "1220a1b2d03e867cec32fac5654896385f5fe2129f470ac82ff09fff795984930cdc",
+      "file:size": 757574
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/era5/analysis-ready/single-and-pressure-levels/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://github.com/google-research/arco-era5#025-pressure-and-surface-level-data",
+      "type": "text/html",
+      "title": "ARCO-ERA5 documentation for ar/full_37-1h-0p25deg-chunk-1.zarr-v3"
+    },
+    {
+      "rel": "store",
+      "href": "https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3",
+      "type": "application/vnd.zarr; version=2",
+      "title": "Zarr store root"
+    },
+    {
+      "rel": "related",
+      "href": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels",
+      "type": "text/html",
+      "title": "ERA5 hourly data on single levels from 1940 to present in the Copernicus Climate Data Store"
+    },
+    {
+      "rel": "related",
+      "href": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-pressure-levels",
+      "type": "text/html",
+      "title": "ERA5 hourly data on pressure levels from 1940 to present in the Copernicus Climate Data Store"
+    },
+    {
+      "rel": "cite-as",
+      "href": "https://doi.org/10.24381/cds.adbb2d47",
+      "type": "text/html",
+      "title": "ERA5 hourly data on single levels from 1940 to present"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/legalcode",
+      "type": "text/html",
+      "title": "Creative Commons Attribution 4.0 International"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/era5/analysis-ready/single-and-pressure-levels/collection.json",
+      "type": "text/html",
+      "title": "ERA5 hourly, surface and 37 pressure levels, 0.25 degree in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/era5",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/era5/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/era5",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ]
+}

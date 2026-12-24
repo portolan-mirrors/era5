@@ -1,74 +1,50 @@
-<!-- ops-sync:begin — synced from portolan-sdi/portolan-ops. Edit there, not here. -->
-# Portolan agent norms
+# Repository guide: ERA5 catalog (ARCO-ERA5 Zarr stores)
 
-All agents MUST read this document before starting work, with no exceptions, ever. (Claude Code does not read `AGENTS.md` but imports this file via a one-line `CLAUDE.md`.) Most of this content is synced downstream from `portolan-ops`. Put repo-specific instructions in `AGENTS.md`, never in `CLAUDE.md`, which the sync overwrites.
+This repository builds and publishes the Portolan catalog at
+`https://data.source.coop/portolan-mirrors/era5/catalog.json`. The catalog links
+Google's ARCO-ERA5 Zarr stores in place. No ERA5 data passes through here.
 
-## Ground rules
+## Layout
 
-Before you start work, read [norms/repos.md](https://github.com/portolan-sdi/portolan-ops/blob/main/norms/repos.md). Also read each norm the task touches: [norms/ci.md](https://github.com/portolan-sdi/portolan-ops/blob/main/norms/ci.md) for a workflow or CI change, [norms/prose.md](https://github.com/portolan-sdi/portolan-ops/blob/main/norms/prose.md) for prose you publish, and [norms/docs.md](https://github.com/portolan-sdi/portolan-ops/blob/main/norms/docs.md) for docs. The [policies](https://github.com/portolan-sdi/portolan-ops/blob/main/policies/) cover contribution, conduct, AI use, and security. Read the policy a task touches. Report a vulnerability as [SECURITY.md](https://github.com/portolan-sdi/portolan-ops/blob/main/policies/SECURITY.md) says.
+- `catalog/` is the published catalog, synced 1:1 to the bucket. Nothing outside it is
+  published.
+- `tools/stores.yaml` holds everything a person wrote about each store.
+- `tools/upstream.json` and `tools/upstream/*.json` hold what the bucket said at the last
+  sync. `tools/sync.py` writes them.
+- `tools/previews.json` records the thumbnails and overview COGs.
 
-The [portolan-spec](https://github.com/portolan-sdi/portolan-spec) repo is the absolute ground truth for the Portolan spec. All other tools are downstream of it.
+## Generated and hand-written files
 
-Before documenting any command, flag, or API, verify that it exists.
+| File | Made by | Edit |
+|---|---|---|
+| every `catalog.json`, `collection.json` and `README.md` under `catalog/` | `tools/build_catalog.py` | `tools/stores.yaml` or the builder |
+| `catalog/**/thumbnail.png`, `catalog/**/overview.tif`, `catalog/_assets/icon.png`, `tools/previews.json` | `tools/render_previews.py` (reads a few chunks) | `preview` in `tools/stores.yaml` |
+| `tools/upstream.json`, `tools/upstream/` | `tools/sync.py` | never by hand |
+| `catalog/**/AGENTS.md` | people | directly; every claim quoted or measured, every example run |
 
-Use conventional commits always.
+`tests/test_build.py` fails when a generated file differs from the builder's output.
 
-All tickets and PRs MUST follow the [templates](https://github.com/portolan-sdi/portolan-ops/blob/main/templates/).
+## Publishing
 
-GitHub applies issue forms only in the web UI. With `gh issue create`, write each form field as a `### <field label>` heading, in the form's order. Include each field the selected form requires. When the form has a Priority field, give one of `P0` to `P3` from the [priority rubric](https://github.com/portolan-sdi/portolan-ops/blob/main/norms/repos.md#priority). Pass the form's type label with `--label`, and pass the body with `--body-file`.
+Publish on merge. `.github/workflows/publish.yml` runs `tools/publish.py --confirm` on each
+push to `main` that changes `catalog/**`, with the org-wide OIDC role. It writes the
+bucket behind Source Cooperative. The daily `.github/workflows/sync.yml` publishes its own
+changes the same way, then commits them in a separate job. Both share the `publish`
+concurrency group. `tools/publish.py` keeps no state. It compares size and MD5 with the
+bucket listing, and it never deletes.
 
-## Org-wide facts
+The overview COGs are ignored by git, so CI never has them and never uploads them. After
+`tools/render_previews.py`, publish from a machine with a Source Cooperative login:
+`python3 tools/publish.py --confirm` (profile `source-coop-proxy` in `catalog.publish.yaml`).
 
-The canonical homepage is <https://www.portolan-sdi.org/>.
+## Gates
 
-Community discussion happens in the [Portolan Google Group](https://groups.google.com/g/portolan) and the [Portolan channel](https://cloudnativegeo.slack.com/archives/C0A1JBH9529) in Cloud-Native Geo Slack. Planning happens in [org-level GitHub projects](https://github.com/orgs/portolan-sdi/projects/1).
+```bash
+python3 tests/run_all.py                         # what CI runs
+ERA5_QUERY_REMOTE=1 python3 tests/test_queries.py  # the examples, against the real stores
+```
 
-Files between `ops-sync` markers are synced from [portolan-ops](https://github.com/portolan-sdi/portolan-ops). They are overwritten on every sync run. To change one, edit it in portolan-ops.
+Never commit a COG, Parquet or Zarr file. Never add a store to `tools/stores.yaml` because
+the sync reported it: read it first.
 
-One canonical home per fact. If a value like a color, URL, or policy line exists in portolan-ops, link to it rather than copying it.
-<!-- ops-sync:end -->
-
-## This Repository
-
-A template for a git-backed Portolan catalog. Repositories created from it
-inherit everything here, so a mistake in this file propagates.
-
-### The publish boundary
-
-`catalog/` is the published catalog. Everything in it is published, and
-nothing outside it ever is. Do not move a file into `catalog/` to make it
-publish, and do not add a path outside `publish_dir` to `tools/publish.py`.
-The boundary is the only thing standing between a scratch file and a public
-bucket, and it holds because it is structural rather than a list of
-exclusions.
-
-### Data never enters git
-
-Never commit a GeoParquet, COG, PMTiles, Zarr, or COPC file. If a gate needs
-bytes to check, generate them in CI. Git keeps every version of a binary
-forever and deleting it later reclaims nothing.
-
-### The conformance allow-list
-
-`ACCEPTED` in `tests/test_conformance.py` ships empty. Never add an entry
-without a matching row in `docs/conformance.md` giving the rule, where it
-fires, why it is accepted, and the issue tracking its removal.
-
-### Published agent guides
-
-Every claim in a `catalog/**/AGENTS.md` is either quoted from a source or
-measured from the data. An invented join key or column name produces a
-confident wrong answer that nothing downstream catches.
-
-### The links back to this repository
-
-`catalog/catalog.json` ships a `vcs` link and an `issues` link. Both hrefs are
-setup placeholders, so `tests/test_setup.py` catches a half-edited repository.
-The Portolan spec recommends these two links for a git-backed catalog. See
-[git-backed catalogs](https://github.com/portolan-sdi/portolan-spec/blob/main/specs/best-practices/git-backed-catalogs.md),
-which merged in August 2026.
-
-Keep both hrefs absolute. The repository sits outside the published catalog,
-so a relative href resolves against the public base URL. Each placeholder
-holds a `://`, because `tests/test_links.py` treats an href without one as a
-path and looks for it on disk.
+Use conventional commits.
