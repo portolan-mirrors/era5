@@ -117,7 +117,9 @@ collections:
       time: "2025-07-15T06:00"
       step_hours: 6
       transform: metres_to_mm
-      unit: mm in 6 hours
+      # The value at step 6, in mm. The accumulation period of tp in this store is
+      # not documented (see the collection AGENTS.md), so the unit claims none.
+      unit: mm
       vmin: 0
       vmax: 10
       cmap: Blues

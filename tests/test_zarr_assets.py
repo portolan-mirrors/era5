@@ -4,7 +4,7 @@
 Checks, per collection: one `zarr` data asset with an https href to the
 public bucket, the Zarr v2 media type, an integer file:size, a gs:// alternate
 and xarray open kwargs; the datacube extension, with cube:variables matching
-the store summary in tools/upstream/; a render with a rescale; a temporal
+the store summary in tools/upstream/; a render of the RGB overview COG; a temporal
 extent that matches the store's time attributes in tools/upstream.json.
 """
 import json
@@ -43,8 +43,12 @@ for path in sorted((ROOT / "catalog").rglob("collection.json")):
     have = set(doc.get("cube:variables", {}))
     if not have or not have <= want or not set(summary["data_vars"]) <= have:
         errors.append(f"{rel}: cube:variables do not match the store summary")
-    if not any(r.get("rescale") for r in doc.get("renders", {}).values()):
-        errors.append(f"{rel}: no render with a rescale")
+    renders = doc.get("renders", {}).values()
+    if not renders or any(r.get("assets") != ["overview"] for r in renders):
+        errors.append(f"{rel}: the render must target the RGB overview asset")
+    ov = doc.get("assets", {}).get("overview", {})
+    if "visual" not in ov.get("roles", []) or not ov.get("datetime"):
+        errors.append(f"{rel}: no visual overview COG with a datetime")
     a = STATE["collections"][cid]["attrs"]
     start, end = doc["extent"]["temporal"]["interval"][0]
     stop = max(a["valid_time_stop"], a["valid_time_stop_era5t"])

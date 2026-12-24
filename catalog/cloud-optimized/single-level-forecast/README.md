@@ -5,7 +5,7 @@
 > Agents and scripts: read [AGENTS.md](AGENTS.md) first. It has the quirks of this store
 > and a query that was run against it.
 
-ERA5 single-level fields that come from the short forecasts ERA5 runs twice a day, at 06 and 18 UTC: accumulated precipitation and snowfall, radiation fluxes and snow depth, at forecast steps 0 to 18 hours, on the N320 reduced Gaussian grid. The Zarr store is [co/single-level-forecast.zarr-v2](https://github.com/google-research/arco-era5#single-level-forecast) in Google's public ARCO-ERA5 bucket, linked in place and read anonymously. The `zarr` asset opens it with xarray; [AGENTS.md](AGENTS.md) has the quirks and a worked query. Every chunk holds one time step, so the store suits reading maps of the globe, not long time series at one point.
+ERA5 single-level fields that come from the short forecasts ERA5 runs twice a day, at 06 and 18 UTC: accumulated precipitation and snowfall, radiation fluxes and snow depth, at forecast steps 0 to 18 hours, on the N320 reduced Gaussian grid. The Zarr store is [co/single-level-forecast.zarr-v2](https://github.com/google-research/arco-era5#single-level-forecast) in Google's public ARCO-ERA5 bucket, linked in place and read anonymously. The `zarr` asset opens it with xarray; [AGENTS.md](AGENTS.md) has the quirks and a worked query. Every chunk holds one time step of the whole globe, so the store suits reading maps, not long time series at one point.
 
 ![Total precipitation, 6 h forecast from 2025-07-15 06:00 UTC](thumbnail.png)
 
@@ -16,7 +16,7 @@ ERA5 single-level fields that come from the short forecasts ERA5 runs twice a da
 | Store | [`co/single-level-forecast.zarr-v2`](https://github.com/google-research/arco-era5#single-level-forecast), Zarr v2, consolidated metadata |
 | HTTPS | `https://storage.googleapis.com/gcp-public-data-arco-era5/co/single-level-forecast.zarr-v2` |
 | Google Cloud | `gs://gcp-public-data-arco-era5/co/single-level-forecast.zarr-v2` (`storage_options={"token": "anon"}`) |
-| Time range | 1940-01-01T00:00:00Z to 2026-11-30T23:00:00Z, forecasts from 06 and 18 UTC, steps 0 to 18 h |
+| Time range | 1940-01-01T06:00:00Z to 2026-11-30T18:00:00Z, forecasts from 06 and 18 UTC, steps 0 to 18 h |
 | Final ERA5 to | 2026-09-30 |
 | Preliminary ERA5T to | 2026-11-30 |
 | Grid | ECMWF N320 reduced Gaussian grid, one `values` dimension with `latitude` and `longitude` coordinate arrays |
@@ -29,12 +29,9 @@ These values come from the store's own metadata at the last sync and change with
 ## Which access pattern this store suits
 
 Every array has a chunk length of 1 on `time`, and each chunk spans the whole globe.
-Reading one time step of one variable is one chunk read of about 673.3 kB for
-the `tp` preview field. That makes the store good for maps: one hour of the globe, or a
-region at a time. It is poor for long time series at one point: a month at one grid point
-reads 62 whole chunks, about 41.7 MB for `tp`, to
-keep 62 numbers. For long point series, fetch the time-chunked ERA5 time series
-from the [Copernicus Climate Data Store](https://cds.climate.copernicus.eu/), which needs an
+Reading one forecast step of one time step of `tp` is one chunk read, about 673.3 kB. A full time step of `tp`, every step, is 19 chunks, about 12.8 MB. That makes the store good for maps: one time step of the globe, or a region at a time. It is poor for long time series at one point: a month of one forecast step at one point reads 62 chunks, about 41.7 MB for `tp`, to keep 62 numbers.
+For long point series, fetch the time-chunked ERA5 time series from the
+[Copernicus Climate Data Store](https://cds.climate.copernicus.eu/), which needs an
 account, or read a short window here.
 
 ## Update lag

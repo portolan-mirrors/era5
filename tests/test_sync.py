@@ -9,7 +9,11 @@ repository:
    extent update.
 3. A new store appears in the listing: it is reported, and no collection is
    added for it.
-4. The bucket turns requester-pays: the sync stops before reading anything.
+4. The bucket turns requester-pays: the sync stops before any other read.
+5. A store gains a variable: its summary is refetched, only the new variable
+   is sampled, and the rebuilt collection lists it.
+6. A catalogued store vanishes: it is reported, keeps its state, and is not
+   read; the other stores still sync.
 Needs PyYAML.
 """
 import io
@@ -25,24 +29,39 @@ errors: list[str] = []
 
 
 def fake_bucket(state: dict, extra_store: str | None = None, era5t: dict | None = None,
-                pays: bool = False):
+                pays: bool = False, add_var: tuple[str, str] | None = None,
+                gone: str | None = None):
     era5t = era5t or {}
+    calls: list[str] = []
+
+    def guard(name, store=None):
+        calls.append(name)
+        if pays and name != "requester_pays":
+            raise AssertionError(f"{name} called on a requester-pays bucket")
+        if gone and store == gone:
+            raise AssertionError(f"{name} read the vanished store {store}")
+
+    def cid_of(store):
+        return next(c for c, r in state["collections"].items() if r["store"] == store)
 
     class Fake:
         @staticmethod
         def requester_pays():
+            guard("requester_pays")
             return pays
 
         @staticmethod
         def list_stores(prefix):
-            stores = [s for s in state["stores_seen"] if s.startswith(prefix)]
+            guard("list_stores")
+            stores = [s for s in state["stores_seen"] if s.startswith(prefix) and s != gone]
             if extra_store and extra_store.startswith(prefix):
                 stores.append(extra_store)
             return sorted(stores)
 
         @staticmethod
         def store_attrs(store):
-            cid = next(c for c, r in state["collections"].items() if r["store"] == store)
+            guard("store_attrs", store)
+            cid = cid_of(store)
             attrs = dict(state["collections"][cid]["attrs"])
             if cid in era5t:
                 attrs["valid_time_stop_era5t"] = era5t[cid]
@@ -51,17 +70,36 @@ def fake_bucket(state: dict, extra_store: str | None = None, era5t: dict | None 
         @staticmethod
         def object_meta(key):
             store = key.rsplit("/", 1)[0]
-            cid = next(c for c, r in state["collections"].items() if r["store"] == store)
-            return {"md5Hash": state["collections"][cid]["zmetadata_md5"]}
+            guard("object_meta", store)
+            cid = cid_of(store)
+            md5 = state["collections"][cid]["zmetadata_md5"]
+            return {"md5Hash": md5 + "x" if add_var and add_var[0] == cid else md5}
 
         @staticmethod
         def store_zmetadata(store):
-            raise AssertionError("zmetadata must not be fetched when its md5 is unchanged")
+            guard("store_zmetadata", store)
+            if not (add_var and add_var[0] == cid_of(store)):
+                raise AssertionError("zmetadata must not be fetched when its md5 is unchanged")
+            return {"store": store}
+
+        @staticmethod
+        def summarize(zmeta):
+            cid = cid_of(zmeta["store"])
+            summary = json.loads((ROOT / "tools" / "upstream" / f"{cid}.json").read_text())
+            first = summary["data_vars"][0]
+            summary["arrays"][add_var[1]] = json.loads(json.dumps(summary["arrays"][first]))
+            summary["arrays"][add_var[1]]["attrs"]["long_name"] = "A new variable"
+            summary["data_vars"] = sorted(summary["data_vars"] + [add_var[1]])
+            return summary
 
         @staticmethod
         def sample_chunk_sizes(store, variables):
-            raise AssertionError("chunk sizes must not be re-sampled on a routine sync")
+            guard("sample_chunk_sizes", store)
+            if not add_var or list(variables) != [add_var[1]]:
+                raise AssertionError(f"unexpected chunk-size sample of {variables}")
+            return {v: {"mean_bytes": 1000.0, "sampled": 1000} for v in variables}
 
+    Fake.calls = calls
     return Fake
 
 
@@ -71,7 +109,7 @@ def run(tmp: Path, fake, args: list[str]) -> tuple[int, str]:
         sys.modules.pop(m, None)
     import sync
     for name in ("requester_pays", "list_stores", "store_attrs", "object_meta",
-                 "store_zmetadata", "sample_chunk_sizes"):
+                 "store_zmetadata", "summarize", "sample_chunk_sizes"):
         setattr(sync.upstream, name, getattr(fake, name))
     old_argv = sys.argv
     sys.argv = ["sync.py", *args]
@@ -132,9 +170,40 @@ with tempfile.TemporaryDirectory() as d:
         errors.append("new store: a collection was added automatically")
 
     tmp = fresh_copy(parent)
-    code, out = run(tmp, fake_bucket(state, pays=True), [])
-    if code != 2:
-        errors.append(f"requester-pays: expected exit 2, got {code}")
+    fake = fake_bucket(state, pays=True)
+    try:
+        code, out = run(tmp, fake, [])
+    except AssertionError as exc:
+        code, out = -1, str(exc)
+    if code != 2 or fake.calls != ["requester_pays"]:
+        errors.append(f"requester-pays: expected exit 2 after one check, got {code}, {fake.calls}")
+
+    tmp = fresh_copy(parent)
+    cid = "single-level-surface"
+    code, out = run(tmp, fake_bucket(state, add_var=(cid, "newvar")), [])
+    coll = json.loads(next((tmp / "catalog").rglob(f"{cid}/collection.json")).read_text())
+    new = json.loads((tmp / "tools" / "upstream.json").read_text())
+    if "changed=true" not in out or "newvar" not in coll.get("cube:variables", {}):
+        errors.append(f"added variable: not in the rebuilt collection; {out!r}")
+    if "newvar" not in new["collections"][cid]["chunk_bytes"]:
+        errors.append("added variable: no chunk-size sample stored")
+    summary = json.loads((tmp / "tools" / "upstream" / f"{cid}.json").read_text())
+    if "newvar" not in summary["data_vars"]:
+        errors.append("added variable: summary not rewritten")
+
+    tmp = fresh_copy(parent)
+    gone = state["collections"]["model-level-wind"]["store"]
+    try:
+        code, out = run(tmp, fake_bucket(state, gone=gone, era5t={"model-levels": "2099-01-02"}), [])
+    except AssertionError as exc:
+        code, out = -1, str(exc)
+    new = json.loads((tmp / "tools" / "upstream.json").read_text())
+    if code != 0 or f"removed_stores={gone}" not in out:
+        errors.append(f"vanished store: not reported cleanly ({code}): {out!r}")
+    elif new["collections"]["model-level-wind"] != state["collections"]["model-level-wind"]:
+        errors.append("vanished store: its state was not kept")
+    elif new["collections"]["model-levels"]["attrs"]["valid_time_stop_era5t"] != "2099-01-02":
+        errors.append("vanished store: the other stores did not sync")
 
 for e in errors:
     print("FAIL", e)

@@ -92,11 +92,11 @@
     },
     "step_hours": 6.0,
     "thumbnail": {
-      "file:checksum": "122033757702571a3ed8eb758b2b03fafe706ef0c83a497ab49d3255b7564b0cfe0d",
-      "file:size": 203451
+      "file:checksum": "12204338db263b76b6d8813f8ff3b11b9ef6ee054e86c7846fea9b86aaa49ccefbc1",
+      "file:size": 203083
     },
     "time": "2025-07-15T06:00:00Z",
-    "unit": "mm in 6 hours",
+    "unit": "mm",
     "variable": "tp",
     "vmax": 10,
     "vmin": 0

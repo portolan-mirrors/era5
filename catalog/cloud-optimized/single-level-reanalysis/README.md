@@ -5,7 +5,7 @@
 > Agents and scripts: read [AGENTS.md](AGENTS.md) first. It has the quirks of this store
 > and a query that was run against it.
 
-Hourly ERA5 single-level analysis fields, such as 2 m temperature, mean sea level pressure, cloud cover, soil temperature and soil moisture, on the N320 reduced Gaussian grid ECMWF produces them on. The Zarr store is [co/single-level-reanalysis.zarr-v2](https://github.com/google-research/arco-era5#single-level-reanalysis) in Google's public ARCO-ERA5 bucket, linked in place and read anonymously. The `zarr` asset opens it with xarray; [AGENTS.md](AGENTS.md) has the quirks and a worked query. Every chunk holds one time step, so the store suits reading maps of the globe, not long time series at one point.
+Hourly ERA5 single-level analysis fields, such as 2 m temperature, mean sea level pressure, cloud cover, soil temperature and soil moisture, on the N320 reduced Gaussian grid ECMWF produces them on. The Zarr store is [co/single-level-reanalysis.zarr-v2](https://github.com/google-research/arco-era5#single-level-reanalysis) in Google's public ARCO-ERA5 bucket, linked in place and read anonymously. The `zarr` asset opens it with xarray; [AGENTS.md](AGENTS.md) has the quirks and a worked query. Every chunk holds one time step of the whole globe, so the store suits reading maps, not long time series at one point.
 
 ![Total column water vapour, 2025-07-15 12:00 UTC](thumbnail.png)
 
@@ -29,12 +29,9 @@ These values come from the store's own metadata at the last sync and change with
 ## Which access pattern this store suits
 
 Every array has a chunk length of 1 on `time`, and each chunk spans the whole globe.
-Reading one time step of one variable is one chunk read of about 1.2 MB for
-the `tcwv` preview field. That makes the store good for maps: one hour of the globe, or a
-region at a time. It is poor for long time series at one point: a month at one grid point
-reads 744 whole chunks, about 904.9 MB for `tcwv`, to
-keep 744 numbers. For long point series, fetch the time-chunked ERA5 time series
-from the [Copernicus Climate Data Store](https://cds.climate.copernicus.eu/), which needs an
+Reading one time step of `tcwv` is one chunk read, about 1.2 MB. That makes the store good for maps: one time step of the globe, or a region at a time. It is poor for long time series at one point: a month at one grid point reads 744 chunks, about 904.9 MB for `tcwv`, to keep 744 numbers.
+For long point series, fetch the time-chunked ERA5 time series from the
+[Copernicus Climate Data Store](https://cds.climate.copernicus.eu/), which needs an
 account, or read a short window here.
 
 ## Update lag

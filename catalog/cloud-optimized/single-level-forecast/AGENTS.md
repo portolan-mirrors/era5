@@ -13,9 +13,10 @@ import xarray as xr
 
 ds = xr.open_zarr("gs://gcp-public-data-arco-era5/co/single-level-forecast.zarr-v2",
                   chunks=None, storage_options={"token": "anon"}, decode_timedelta=False)
-lat, lon = 51.45, -0.97 % 360
-dlon = (ds.longitude.values - lon + 180) % 360 - 180
-i = int(np.argmin((ds.latitude.values - lat) ** 2 + dlon ** 2))
+lat, lon = np.radians(51.45), np.radians(-0.97)   # Reading, UK
+glat, glon = np.radians(ds.latitude.values), np.radians(ds.longitude.values)
+# Nearest point on the sphere: the largest cosine of the great-circle angle.
+i = int(np.argmax(np.sin(glat) * np.sin(lat) + np.cos(glat) * np.cos(lat) * np.cos(glon - lon)))
 tp = ds["tp"].isel(values=i).sel(time="2025-07-15T06:00") * 1000   # m to mm
 print(ds.step.values.astype(int))
 print(tp.values.round(2))

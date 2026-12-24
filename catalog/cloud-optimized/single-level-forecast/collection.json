@@ -13,7 +13,7 @@
   ],
   "id": "single-level-forecast",
   "title": "ERA5 surface forecast fields (precipitation, radiation, snow), native N320 grid",
-  "description": "ERA5 single-level fields that come from the short forecasts ERA5 runs twice a day, at 06 and 18 UTC: accumulated precipitation and snowfall, radiation fluxes and snow depth, at forecast steps 0 to 18 hours, on the N320 reduced Gaussian grid. The Zarr store is [co/single-level-forecast.zarr-v2](https://github.com/google-research/arco-era5#single-level-forecast) in Google's public ARCO-ERA5 bucket, linked in place and read anonymously. The `zarr` asset opens it with xarray; [AGENTS.md](AGENTS.md) has the quirks and a worked query. Every chunk holds one time step, so the store suits reading maps of the globe, not long time series at one point.",
+  "description": "ERA5 single-level fields that come from the short forecasts ERA5 runs twice a day, at 06 and 18 UTC: accumulated precipitation and snowfall, radiation fluxes and snow depth, at forecast steps 0 to 18 hours, on the N320 reduced Gaussian grid. The Zarr store is [co/single-level-forecast.zarr-v2](https://github.com/google-research/arco-era5#single-level-forecast) in Google's public ARCO-ERA5 bucket, linked in place and read anonymously. The `zarr` asset opens it with xarray; [AGENTS.md](AGENTS.md) has the quirks and a worked query. Every chunk holds one time step of the whole globe, so the store suits reading maps, not long time series at one point.",
   "license": "CC-BY-4.0",
   "keywords": [
     "ERA5",
@@ -92,8 +92,8 @@
     "temporal": {
       "interval": [
         [
-          "1940-01-01T00:00:00Z",
-          "2026-11-30T23:00:00Z"
+          "1940-01-01T06:00:00Z",
+          "2026-11-30T18:00:00Z"
         ]
       ]
     }
@@ -103,13 +103,13 @@
   "era5:valid_time_stop": "2026-09-30",
   "era5:valid_time_stop_era5t": "2026-11-30",
   "era5:grid": "reduced_gaussian",
-  "era5:access_pattern": "map: one chunk per time step",
+  "era5:access_pattern": "map: each chunk is one time step of the whole globe; a full time step of one variable is 19 chunk(s)",
   "cube:dimensions": {
     "time": {
       "type": "temporal",
       "extent": [
-        "1940-01-01T00:00:00Z",
-        "2026-11-30T23:00:00Z"
+        "1940-01-01T06:00:00Z",
+        "2026-11-30T18:00:00Z"
       ],
       "step": "PT12H",
       "description": "Forecast initialisation times, 06 and 18 UTC each day. Written time steps. The store's time coordinate is allocated further, to 110304 entries; steps after the end of this extent read as NaN."
@@ -522,17 +522,10 @@
   },
   "renders": {
     "preview": {
-      "title": "Total precipitation, 6 h forecast from 2025-07-15 06:00 UTC (mm in 6 hours)",
+      "title": "Total precipitation, 6 h forecast from 2025-07-15 06:00 UTC (mm, colour range 0 to 10, Blues)",
       "assets": [
-        "zarr"
-      ],
-      "rescale": [
-        [
-          0,
-          10
-        ]
-      ],
-      "colormap_name": "blues"
+        "overview"
+      ]
     }
   },
   "assets": {
@@ -564,9 +557,9 @@
         "thumbnail"
       ],
       "title": "Total precipitation, 6 h forecast from 2025-07-15 06:00 UTC",
-      "description": "Total precipitation, 6 h forecast from 2025-07-15 06:00 UTC, read from one chunk of the linked store, in mm in 6 hours, with coastlines from ERA5's land-sea mask.",
-      "file:checksum": "122033757702571a3ed8eb758b2b03fafe706ef0c83a497ab49d3255b7564b0cfe0d",
-      "file:size": 203451
+      "description": "Total precipitation, 6 h forecast from 2025-07-15 06:00 UTC, read from one chunk of the linked store, in mm, with coastlines from ERA5's land-sea mask.",
+      "file:checksum": "12204338db263b76b6d8813f8ff3b11b9ef6ee054e86c7846fea9b86aaa49ccefbc1",
+      "file:size": 203083
     },
     "overview": {
       "href": "./overview.tif",
@@ -576,7 +569,7 @@
         "overview"
       ],
       "title": "Colour-mapped preview: Total precipitation, 6 h forecast from 2025-07-15 06:00 UTC",
-      "description": "An 8-bit RGB picture of the thumbnail's field on the 0.25 degree grid, colour range 0 to 10 mm in 6 hours. For display only: the data values are in the Zarr store.",
+      "description": "An 8-bit RGB picture of the thumbnail's field on the 0.25 degree grid, colour range 0 to 10 mm. For display only: the data values are in the Zarr store.",
       "datetime": "2025-07-15T06:00:00Z",
       "file:checksum": "12207c7b41dfd3625a596e2dada4a81d7458dfb75e08165f5f50f37de953efc17e86",
       "file:size": 874565

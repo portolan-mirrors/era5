@@ -26,5 +26,6 @@ modifications", in the words of the
   [source repository](https://github.com/portolan-mirrors/era5) does the transform with
   pyshtools and states the convention it uses.
 
-The N320 stores and the T639 stores share `time`, and nothing else: their `values` indexes
-mean different things.
+`time` is the analysis time everywhere except in `single-level-forecast`, where it is the
+forecast start; align a forecast with the others on its `valid_time`. The N320 stores and
+the T639 stores share nothing else: their `values` indexes mean different things.

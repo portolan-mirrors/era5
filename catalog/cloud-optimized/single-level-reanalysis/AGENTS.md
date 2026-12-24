@@ -12,9 +12,10 @@ import xarray as xr
 
 ds = xr.open_zarr("gs://gcp-public-data-arco-era5/co/single-level-reanalysis.zarr-v2",
                   chunks=None, storage_options={"token": "anon"})
-lat, lon = 51.45, -0.97 % 360          # Reading, UK; longitudes are 0 to 360
-dlon = (ds.longitude.values - lon + 180) % 360 - 180
-i = int(np.argmin((ds.latitude.values - lat) ** 2 + dlon ** 2))
+lat, lon = np.radians(51.45), np.radians(-0.97)   # Reading, UK
+glat, glon = np.radians(ds.latitude.values), np.radians(ds.longitude.values)
+# Nearest point on the sphere: the largest cosine of the great-circle angle.
+i = int(np.argmax(np.sin(glat) * np.sin(lat) + np.cos(glat) * np.cos(lat) * np.cos(glon - lon)))
 print("nearest point", round(float(ds.latitude[i]), 3), round(float(ds.longitude[i]), 3))
 t2m = ds["t2m"].isel(values=i).sel(time=slice("2025-07-15T00", "2025-07-15T23")) - 273.15
 print(t2m.values.round(1))
@@ -32,9 +33,9 @@ It reads the two coordinate arrays (542,080 values each) and 24 chunks.
 
 ## Quirks
 
-- **No latitude or longitude dimensions.** Index points with `isel(values=...)`. The
-  squared-degree distance above is good enough to pick the nearest point away from the
-  poles; use a great-circle distance near them.
+- **No latitude or longitude dimensions.** Index points with `isel(values=...)`. Pick the
+  nearest point on the sphere, as above: rows have different longitude spacing, so a
+  distance in degrees can pick a point on the wrong row.
 - **Scalar coordinates** `number`, `step`, `surface`, `depthBelowLandLayer` and
   `entireAtmosphere` are GRIB leftovers from cfgrib with one value each. Ignore them.
 - **`p79.162` and `p80.162`** are named by GRIB parameter number, not short name. Their

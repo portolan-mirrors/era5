@@ -35,7 +35,7 @@ see what a run would do: `python3 tools/sync.py --dry-run`.
 ## Working on it
 
 See [AGENTS.md](AGENTS.md) for the layout, what is generated, and how publishing works.
-Run `python3 tests/run_all.py` before you commit.
+Run `CI_LIGHT=1 python3 tests/run_all.py` before you commit.
 
 Metadata in this repository: CC BY 4.0, like the data it describes. Code: see
 [LICENSE](LICENSE).

@@ -44,8 +44,13 @@ jobs:
       changed: ${{ steps.sync.outputs.changed }}
       new_stores: ${{ steps.sync.outputs.new_stores }}
       removed_stores: ${{ steps.sync.outputs.removed_stores }}
+      sha: ${{ steps.rev.outputs.sha }}
     steps:
+      # Always the newest main, never the event's revision, so a re-run of an
+      # old job cannot publish older metadata over newer.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: main
 
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
@@ -55,6 +60,10 @@ jobs:
         with:
           node-version: "24"
           package-manager-cache: false
+
+      - name: Record the revision this run builds from
+        id: rev
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
       - name: Install the tools
         run: |
@@ -127,7 +136,14 @@ jobs:
     permissions:
       contents: write
     steps:
+      # The revision the sync job built from: if main moved since, the push
+      # fails instead of overwriting the newer change.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ needs.sync.outputs.sha }}
+
+      - name: Return to the branch at that revision
+        run: git checkout -B main
 
       - uses: actions/download-artifact@v4
         with:
@@ -144,8 +160,9 @@ jobs:
 
   notice:
     needs: [sync, commit]
+    # A dry run writes nothing, issues included; its report is in the log.
     if: >-
-      always() && (failure() || needs.sync.outputs.new_stores != ''
+      always() && inputs.dry_run != true && (failure() || needs.sync.outputs.new_stores != ''
       || needs.sync.outputs.removed_stores != '')
     runs-on: ubuntu-latest
     permissions:

@@ -17,8 +17,11 @@ jet = u.sel(latitude=slice(60, 20), longitude=slice(270, 330))  # North Atlantic
 print(f"strongest westerly {float(jet.max()):.1f} m/s")
 ```
 
-It printed `strongest westerly 67.9 m/s` on 2026-12-24. One call reads one chunk: 18
-levels of one hour.
+Output on 2026-12-24. The call reads one chunk: 18 levels of one hour.
+
+```text
+strongest westerly 67.9 m/s
+```
 
 ## Quirks
 

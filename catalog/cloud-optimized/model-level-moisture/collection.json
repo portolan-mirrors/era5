@@ -13,7 +13,7 @@
   ],
   "id": "model-level-moisture",
   "title": "ERA5 hourly model-level humidity, cloud and ozone, native N320 grid",
-  "description": "ERA5 specific humidity, cloud fraction, cloud liquid and ice, rain, snow and ozone on all 137 model levels, on the N320 reduced Gaussian grid. The Zarr store is [co/model-level-moisture.zarr-v2](https://github.com/google-research/arco-era5#model-level-moisture) in Google's public ARCO-ERA5 bucket, linked in place and read anonymously. The `zarr` asset opens it with xarray; [AGENTS.md](AGENTS.md) has the quirks and a worked query. Every chunk holds one time step, so the store suits reading maps of the globe, not long time series at one point.",
+  "description": "ERA5 specific humidity, cloud fraction, cloud liquid and ice, rain, snow and ozone on all 137 model levels, on the N320 reduced Gaussian grid. The Zarr store is [co/model-level-moisture.zarr-v2](https://github.com/google-research/arco-era5#model-level-moisture) in Google's public ARCO-ERA5 bucket, linked in place and read anonymously. The `zarr` asset opens it with xarray; [AGENTS.md](AGENTS.md) has the quirks and a worked query. Every chunk holds one time step of the whole globe, so the store suits reading maps, not long time series at one point.",
   "license": "CC-BY-4.0",
   "keywords": [
     "ERA5",
@@ -103,7 +103,7 @@
   "era5:valid_time_stop": "2026-09-30",
   "era5:valid_time_stop_era5t": "2026-12-18",
   "era5:grid": "reduced_gaussian",
-  "era5:access_pattern": "map: one chunk per time step",
+  "era5:access_pattern": "map: each chunk is one time step of the whole globe; a full time step of one variable is 137 chunk(s)",
   "cube:dimensions": {
     "time": {
       "type": "temporal",
@@ -264,17 +264,10 @@
   },
   "renders": {
     "preview": {
-      "title": "Specific humidity, model level 105 (about 693 hPa), 2025-07-15 12:00 UTC (g kg-1)",
+      "title": "Specific humidity, model level 105 (about 693 hPa), 2025-07-15 12:00 UTC (g kg-1, colour range 0 to 14, YlGn)",
       "assets": [
-        "zarr"
-      ],
-      "rescale": [
-        [
-          0,
-          14
-        ]
-      ],
-      "colormap_name": "ylgn"
+        "overview"
+      ]
     }
   },
   "assets": {

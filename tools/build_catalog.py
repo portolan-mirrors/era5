@@ -133,18 +133,29 @@ def parse_date(s: str) -> dt.date:
     return dt.date.fromisoformat(s)
 
 
-def time_extent(attrs: dict) -> tuple[str, str, dt.date]:
+FORECAST = "single-level-forecast"
+
+
+def time_extent(attrs: dict, cid: str = "") -> tuple[str, str, dt.date]:
+    """First and last written time step, from the store's time attributes.
+
+    Both ends are inclusive dates. The hourly stores run 00 to 23 UTC on each
+    day. The forecast store's `time` is the initialisation, 06 and 18 UTC, so
+    its steps run from 06 UTC on the first day to 18 UTC on the last (checked
+    2026-12-24: 1939-12-31 18 UTC and 2026-12-01 06 UTC read as NaN).
+    """
     start = parse_date(attrs["valid_time_start"])
     stop = max(parse_date(attrs["valid_time_stop"]), parse_date(attrs["valid_time_stop_era5t"]))
-    return f"{start.isoformat()}T00:00:00Z", f"{stop.isoformat()}T23:00:00Z", stop
+    first, last = ("06", "18") if cid == FORECAST else ("00", "23")
+    return f"{start.isoformat()}T{first}:00:00Z", f"{stop.isoformat()}T{last}:00:00Z", stop
 
 
 def written_times(cid: str, attrs: dict) -> int:
     """Time steps the store has written: one per hour, or two forecasts a day."""
     start = parse_date(attrs["valid_time_start"])
-    _, _, stop = time_extent(attrs)
+    _, _, stop = time_extent(attrs, cid)
     days = (stop - start).days + 1
-    return days * (2 if cid == "single-level-forecast" else 24)
+    return days * (2 if cid == FORECAST else 24)
 
 
 def chunks_per_step(arr: dict) -> int:
@@ -189,11 +200,11 @@ def cube_dimensions(cid: str, coll: dict, summary: dict, start: str, end: str) -
     dims = summary["dims"]
     out: dict = {}
     out["time"] = {"type": "temporal", "extent": [start, end],
-                   "step": "PT12H" if cid == "single-level-forecast" else "PT1H",
+                   "step": "PT12H" if cid == FORECAST else "PT1H",
                    "description": "Written time steps. The store's time coordinate is allocated "
                                   f"further, to {dims['time']} entries; steps after the end of "
                                   "this extent read as NaN."}
-    if cid == "single-level-forecast":
+    if cid == FORECAST:
         out["time"]["description"] = ("Forecast initialisation times, 06 and 18 UTC each day. " +
                                       out["time"]["description"])
     if "latitude" in dims and "values" not in dims:
@@ -239,6 +250,18 @@ GRID_TEXT = {
 }
 
 
+def check_preview(cid: str, coll: dict, rec: dict, summary: dict) -> None:
+    """Fail with a message a maintainer can act on, not a KeyError."""
+    pv = coll["preview"]["variable"]
+    if pv not in summary["arrays"] or pv not in rec.get("chunk_bytes", {}):
+        raise SystemExit(
+            f"{cid}: preview variable {pv!r} is no longer in the store. Choose another in "
+            "tools/stores.yaml, run tools/render_previews.py, then rebuild.")
+    missing = sorted(set(summary["data_vars"]) - set(rec.get("chunk_bytes", {})))
+    if missing:
+        raise SystemExit(f"{cid}: no sampled chunk size for {missing}; run tools/sync.py --resample")
+
+
 def collection_doc(cid: str, coll: dict, cfg: dict, rec: dict, summary: dict,
                    preview: dict) -> dict:
     sub = coll["subcatalog"]
@@ -247,7 +270,7 @@ def collection_doc(cid: str, coll: dict, cfg: dict, rec: dict, summary: dict,
     store = coll["store"]
     https = f"{cfg['https_base']}/{store}"
     gs = f"{cfg['gs_base']}/{store}"
-    start, end, _ = time_extent(rec["attrs"])
+    start, end, _ = time_extent(rec["attrs"], cid)
     size = estimated_bytes(cid, rec, summary)
     datasets = [coll["cds_dataset"], *coll.get("cds_dataset_extra", [])]
     doi, doi_title = DOIS[datasets[0]]
@@ -259,8 +282,8 @@ def collection_doc(cid: str, coll: dict, cfg: dict, rec: dict, summary: dict,
         f"[{store}]({coll['upstream_docs']}) in Google's public ARCO-ERA5 bucket, linked in "
         "place and read anonymously. The `zarr` asset opens it with xarray; "
         "[AGENTS.md](AGENTS.md) has the quirks and a worked query. "
-        f"Every chunk holds one time step, so the store suits reading maps of the globe, "
-        "not long time series at one point."
+        f"Every chunk holds one time step of the whole globe, so the store suits reading "
+        "maps, not long time series at one point."
     )
     doc = {
         "type": "Collection",
@@ -287,15 +310,20 @@ def collection_doc(cid: str, coll: dict, cfg: dict, rec: dict, summary: dict,
         "era5:valid_time_stop": rec["attrs"]["valid_time_stop"],
         "era5:valid_time_stop_era5t": rec["attrs"]["valid_time_stop_era5t"],
         "era5:grid": coll["grid"],
-        "era5:access_pattern": "map: one chunk per time step",
+        "era5:access_pattern": ("map: each chunk is one time step of the whole globe; "
+                                f"a full time step of one variable is "
+                                f"{chunks_per_step(summary['arrays'][p['variable']])} chunk(s)"),
         "cube:dimensions": cube_dimensions(cid, coll, summary, start, end),
         "cube:variables": variables,
+        # The render points at the 8-bit RGB overview, which is already colour
+        # mapped. A render of the Zarr asset itself would need a variable, a time,
+        # a level and, for the native stores, a regridding or a spectral
+        # transform, none of which the render extension can express.
         "renders": {
             "preview": {
-                "title": f"{preview['caption']} ({p['unit']})",
-                "assets": ["zarr"],
-                "rescale": [[p["vmin"], p["vmax"]]],
-                "colormap_name": p["cmap"].lower(),
+                "title": f"{preview['caption']} ({p['unit']}, colour range {p['vmin']} to "
+                         f"{p['vmax']}, {p['cmap']})",
+                "assets": ["overview"],
             }
         },
         "assets": {
@@ -380,18 +408,39 @@ def chunk_text(summary: dict) -> str:
     return "; ".join(parts)
 
 
+def access_text(cid: str, coll: dict, pv: str, per_chunk: float, full: int,
+                month_steps: int) -> str:
+    """The read cost of a map and of a point series, from the sampled chunk sizes."""
+    if full == 1:
+        unit = "one time step"
+        step_text = (f"Reading {unit} of `{pv}` is one chunk read, about "
+                     f"{human_bytes(per_chunk)}.")
+    else:
+        what = "forecast step" if cid == FORECAST else "level chunk"
+        step_text = (f"Reading one {what} of one time step of `{pv}` is one chunk read, about "
+                     f"{human_bytes(per_chunk)}. A full time step of `{pv}`, every "
+                     f"{'step' if cid == FORECAST else 'level'}, is {full} chunks, about "
+                     f"{human_bytes(per_chunk * full)}.")
+    month = ("a month of one forecast step at one point" if cid == FORECAST
+             else ("a month of one level at one point" if full > 1
+                   else "a month at one grid point"))
+    return (f"{step_text} That makes the store good for maps: one time step of the globe, or a "
+            f"region at a time. It is poor for long time series at one point: {month} reads "
+            f"{month_steps} chunks, about {human_bytes(per_chunk * month_steps)} for `{pv}`, "
+            f"to keep {month_steps} numbers.")
+
+
 def collection_readme(cid: str, coll: dict, cfg: dict, rec: dict, summary: dict,
                       preview: dict, doc: dict) -> str:
     url = f"{PUBLIC_BASE}/{coll['subcatalog']}/{cid}/collection.json"
     store = coll["store"]
-    start, end, _ = time_extent(rec["attrs"])
+    start, end, _ = time_extent(rec["attrs"], cid)
     a = rec["attrs"]
     p = coll["preview"]
     pv = p["variable"]
-    one = rec["chunk_bytes"][pv]["mean_bytes"] * chunks_per_step(summary["arrays"][pv])
-    if "target_pressure_hpa" in p or "step_hours" in p:
-        one = rec["chunk_bytes"][pv]["mean_bytes"]
-    month_steps = 62 if cid == "single-level-forecast" else 744
+    per_chunk = rec["chunk_bytes"][pv]["mean_bytes"]
+    full = chunks_per_step(summary["arrays"][pv])
+    month_steps = 62 if cid == FORECAST else 744
     cite_rows = "\n".join(f"- [{DOIS[d][1]}]({CDS}{d}), DOI [{DOIS[d][0]}](https://doi.org/{DOIS[d][0]})"
                           for d in [coll["cds_dataset"], *coll.get("cds_dataset_extra", [])])
     return f"""# {coll['title']}
@@ -412,7 +461,7 @@ def collection_readme(cid: str, coll: dict, cfg: dict, rec: dict, summary: dict,
 | Store | [`{store}`]({coll['upstream_docs']}), Zarr v2, consolidated metadata |
 | HTTPS | `{cfg['https_base']}/{store}` |
 | Google Cloud | `{cfg['gs_base']}/{store}` (`storage_options={{"token": "anon"}}`) |
-| Time range | {start} to {end}, {"forecasts from 06 and 18 UTC, steps 0 to 18 h" if cid == "single-level-forecast" else "hourly"} |
+| Time range | {start} to {end}, {"forecasts from 06 and 18 UTC, steps 0 to 18 h" if cid == FORECAST else "hourly"} |
 | Final ERA5 to | {a['valid_time_stop']} |
 | Preliminary ERA5T to | {a['valid_time_stop_era5t']} |
 | Grid | {GRID_TEXT[coll['grid']]} |
@@ -425,12 +474,9 @@ These values come from the store's own metadata at the last sync and change with
 ## Which access pattern this store suits
 
 Every array has a chunk length of 1 on `time`, and each chunk spans the whole globe.
-Reading one time step of one variable is one chunk read of about {human_bytes(one)} for
-the `{pv}` preview field. That makes the store good for maps: one hour of the globe, or a
-region at a time. It is poor for long time series at one point: a month at one grid point
-reads {month_steps} whole chunks, about {human_bytes(one * month_steps)} for `{pv}`, to
-keep {month_steps} numbers. For long point series, fetch the time-chunked ERA5 time series
-from the [Copernicus Climate Data Store](https://cds.climate.copernicus.eu/), which needs an
+{access_text(cid, coll, pv, per_chunk, full, month_steps)}
+For long point series, fetch the time-chunked ERA5 time series from the
+[Copernicus Climate Data Store](https://cds.climate.copernicus.eu/), which needs an
 account, or read a short window here.
 
 ## Update lag
@@ -560,7 +606,7 @@ def root_docs(cfg: dict, state: dict, updated: str) -> tuple[dict, str]:
     rows = []
     for cid, c in cfg["collections"].items():
         a = state["collections"][cid]["attrs"]
-        start, end, _ = time_extent(a)
+        start, end, _ = time_extent(a, cid)
         rows.append(
             f"| [{c['title']}]({browser(f'{PUBLIC_BASE}/{c['subcatalog']}/{cid}/collection.json')}) | "
             f"{cfg['subcatalogs'][c['subcatalog']]['title'].split(',')[0].replace('ERA5 ', '')} | "
@@ -634,15 +680,19 @@ reads it first. The thumbnails and preview COGs show a fixed date and are not re
     return doc, readme
 
 
-def main() -> int:
-    cfg = yaml.safe_load(STORES.read_text())
-    state = json.loads(STATE.read_text())
-    previews = json.loads(PREVIEWS.read_text())
+def build(cfg: dict, state: dict, summaries: dict, previews: dict) -> None:
+    """Write every generated file under catalog/ from in-memory inputs.
+
+    tools/sync.py calls this before it saves its new state, so a failed build
+    leaves the old state in place and the next run retries.
+    """
+    for cid, coll in cfg["collections"].items():
+        check_preview(cid, coll, state["collections"][cid], summaries[cid])
     by_sub: dict[str, dict] = {s: {} for s in cfg["subcatalogs"]}
     updates = []
     for cid, coll in cfg["collections"].items():
         rec = state["collections"][cid]
-        summary = json.loads((SUMMARIES / f"{cid}.json").read_text())
+        summary = summaries[cid]
         doc = collection_doc(cid, coll, cfg, rec, summary, previews[cid])
         base = CATALOG / coll["subcatalog"] / cid
         dump(base / "collection.json", doc)
@@ -658,6 +708,19 @@ def main() -> int:
     doc, readme = root_docs(cfg, state, max(u for _, u in updates))
     dump(CATALOG / "catalog.json", doc)
     (CATALOG / "README.md").write_text(readme)
+
+
+def load_inputs() -> tuple[dict, dict, dict, dict]:
+    cfg = yaml.safe_load(STORES.read_text())
+    state = json.loads(STATE.read_text())
+    summaries = {cid: json.loads((SUMMARIES / f"{cid}.json").read_text())
+                 for cid in cfg["collections"]}
+    previews = json.loads(PREVIEWS.read_text())
+    return cfg, state, summaries, previews
+
+
+def main() -> int:
+    build(*load_inputs())
     return 0
 
 

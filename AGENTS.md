@@ -39,8 +39,12 @@ The overview COGs are ignored by git, so CI never has them and never uploads the
 
 ## Gates
 
+The gates need `rashid>=0.5.2,<0.6.0`, `stac-node-validator@2.0.0` and PyYAML; the
+examples also need xarray, zarr, gcsfs and aiohttp.
+
 ```bash
-python3 tests/run_all.py                         # what CI runs
+CI_LIGHT=1 python3 tests/run_all.py                # a clean clone, without the COGs (what CI runs)
+python3 tests/run_all.py                           # after tools/render_previews.py
 ERA5_QUERY_REMOTE=1 python3 tests/test_queries.py  # the examples, against the real stores
 ```
 

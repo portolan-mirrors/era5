@@ -13,9 +13,10 @@ import xarray as xr
 
 ds = xr.open_zarr("gs://gcp-public-data-arco-era5/co/model-level-moisture.zarr-v2",
                   chunks=None, storage_options={"token": "anon"})
-lat, lon = 51.45, -0.97 % 360
-dlon = (ds.longitude.values - lon + 180) % 360 - 180
-i = int(np.argmin((ds.latitude.values - lat) ** 2 + dlon ** 2))
+lat, lon = np.radians(51.45), np.radians(-0.97)   # Reading, UK
+glat, glon = np.radians(ds.latitude.values), np.radians(ds.longitude.values)
+# Nearest point on the sphere: the largest cosine of the great-circle angle.
+i = int(np.argmax(np.sin(glat) * np.sin(lat) + np.cos(glat) * np.cos(lat) * np.cos(glon - lon)))
 q = ds["q"].isel(values=i).sel(time="2025-07-15T12:00", hybrid=slice(100, 137)) * 1000
 print(q.sizes["hybrid"], q.values[[0, -1]].round(2))  # g/kg at levels 100 and 137
 ```

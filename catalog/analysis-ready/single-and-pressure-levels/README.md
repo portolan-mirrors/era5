@@ -5,7 +5,7 @@
 > Agents and scripts: read [AGENTS.md](AGENTS.md) first. It has the quirks of this store
 > and a query that was run against it.
 
-Hourly ERA5 reanalysis from 1940 on a regular 0.25 degree grid: every surface (single-level) variable that ARCO ingested, and the main upper-air variables on the 37 ERA5 pressure levels from 1000 to 1 hPa, in one Zarr store. The Zarr store is [ar/full_37-1h-0p25deg-chunk-1.zarr-v3](https://github.com/google-research/arco-era5#025-pressure-and-surface-level-data) in Google's public ARCO-ERA5 bucket, linked in place and read anonymously. The `zarr` asset opens it with xarray; [AGENTS.md](AGENTS.md) has the quirks and a worked query. Every chunk holds one time step, so the store suits reading maps of the globe, not long time series at one point.
+Hourly ERA5 reanalysis from 1940 on a regular 0.25 degree grid: every surface (single-level) variable that ARCO ingested, and the main upper-air variables on the 37 ERA5 pressure levels from 1000 to 1 hPa, in one Zarr store. The Zarr store is [ar/full_37-1h-0p25deg-chunk-1.zarr-v3](https://github.com/google-research/arco-era5#025-pressure-and-surface-level-data) in Google's public ARCO-ERA5 bucket, linked in place and read anonymously. The `zarr` asset opens it with xarray; [AGENTS.md](AGENTS.md) has the quirks and a worked query. Every chunk holds one time step of the whole globe, so the store suits reading maps, not long time series at one point.
 
 ![2 metre temperature, 2025-07-15 12:00 UTC](thumbnail.png)
 
@@ -29,12 +29,9 @@ These values come from the store's own metadata at the last sync and change with
 ## Which access pattern this store suits
 
 Every array has a chunk length of 1 on `time`, and each chunk spans the whole globe.
-Reading one time step of one variable is one chunk read of about 2.4 MB for
-the `2m_temperature` preview field. That makes the store good for maps: one hour of the globe, or a
-region at a time. It is poor for long time series at one point: a month at one grid point
-reads 744 whole chunks, about 1.7 GB for `2m_temperature`, to
-keep 744 numbers. For long point series, fetch the time-chunked ERA5 time series
-from the [Copernicus Climate Data Store](https://cds.climate.copernicus.eu/), which needs an
+Reading one time step of `2m_temperature` is one chunk read, about 2.4 MB. That makes the store good for maps: one time step of the globe, or a region at a time. It is poor for long time series at one point: a month at one grid point reads 744 chunks, about 1.7 GB for `2m_temperature`, to keep 744 numbers.
+For long point series, fetch the time-chunked ERA5 time series from the
+[Copernicus Climate Data Store](https://cds.climate.copernicus.eu/), which needs an
 account, or read a short window here.
 
 ## Update lag

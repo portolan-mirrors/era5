@@ -5,7 +5,7 @@
 > Agents and scripts: read [AGENTS.md](AGENTS.md) first. It has the quirks of this store
 > and a query that was run against it.
 
-Hourly ERA5 upper-air variables on all 137 native model levels (hybrid sigma-pressure coordinates), regridded to a regular 0.25 degree grid. The Zarr store is [ar/model-level-1h-0p25deg.zarr-v1](https://github.com/google-research/arco-era5#025-model-level-data) in Google's public ARCO-ERA5 bucket, linked in place and read anonymously. The `zarr` asset opens it with xarray; [AGENTS.md](AGENTS.md) has the quirks and a worked query. Every chunk holds one time step, so the store suits reading maps of the globe, not long time series at one point.
+Hourly ERA5 upper-air variables on all 137 native model levels (hybrid sigma-pressure coordinates), regridded to a regular 0.25 degree grid. The Zarr store is [ar/model-level-1h-0p25deg.zarr-v1](https://github.com/google-research/arco-era5#025-model-level-data) in Google's public ARCO-ERA5 bucket, linked in place and read anonymously. The `zarr` asset opens it with xarray; [AGENTS.md](AGENTS.md) has the quirks and a worked query. Every chunk holds one time step of the whole globe, so the store suits reading maps, not long time series at one point.
 
 ![U component of wind, model level 79 (about 248 hPa), 2025-07-15 12:00 UTC](thumbnail.png)
 
@@ -29,12 +29,9 @@ These values come from the store's own metadata at the last sync and change with
 ## Which access pattern this store suits
 
 Every array has a chunk length of 1 on `time`, and each chunk spans the whole globe.
-Reading one time step of one variable is one chunk read of about 53.3 MB for
-the `u_component_of_wind` preview field. That makes the store good for maps: one hour of the globe, or a
-region at a time. It is poor for long time series at one point: a month at one grid point
-reads 744 whole chunks, about 39.6 GB for `u_component_of_wind`, to
-keep 744 numbers. For long point series, fetch the time-chunked ERA5 time series
-from the [Copernicus Climate Data Store](https://cds.climate.copernicus.eu/), which needs an
+Reading one level chunk of one time step of `u_component_of_wind` is one chunk read, about 53.3 MB. A full time step of `u_component_of_wind`, every level, is 8 chunks, about 426.2 MB. That makes the store good for maps: one time step of the globe, or a region at a time. It is poor for long time series at one point: a month of one level at one point reads 744 chunks, about 39.6 GB for `u_component_of_wind`, to keep 744 numbers.
+For long point series, fetch the time-chunked ERA5 time series from the
+[Copernicus Climate Data Store](https://cds.climate.copernicus.eu/), which needs an
 account, or read a short window here.
 
 ## Update lag

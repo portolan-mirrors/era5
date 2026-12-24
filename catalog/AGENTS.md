@@ -51,9 +51,11 @@ The `gs://` form in each asset's `alternate.gs.href` works the same with `gcsfs`
   before it reads anything: opening `single-and-pressure-levels` that way and reading one
   month at a point took 77 s, against 22 s with `chunks=None` (measured 2026-12-24).
 - **The time axis runs to the end of 2050.** ARCO allocates the whole axis up front. Steps
-  after the store's `valid_time_stop_era5t` attribute are unwritten and read as NaN. Slice
-  with the store attributes, as the ARCO README does:
-  `ds.sel(time=slice(ds.attrs["valid_time_start"], ds.attrs["valid_time_stop_era5t"]))`.
+  after the later of the store's `valid_time_stop` and `valid_time_stop_era5t` attributes
+  are unwritten and read as NaN. The later one is usually `valid_time_stop_era5t`, but not
+  always: in `model-levels` on 2026-12-24 it was `valid_time_stop`. Slice with both:
+  `stop = max(ds.attrs["valid_time_stop"], ds.attrs["valid_time_stop_era5t"])`, then
+  `ds.sel(time=slice(ds.attrs["valid_time_start"], stop + "T23:00"))`.
 - **Recent data are preliminary.** Times after `valid_time_stop` are ERA5T. ARCO's README
   says ERA5T comes "with approximately 1 week delay" and final ERA5 "with a 3 month delay".
   ECMWF overwrites ERA5T with final ERA5, so the last three months can change.
@@ -67,9 +69,14 @@ The `gs://` form in each asset's `alternate.gs.href` works the same with `gcsfs`
 
 The analysis-ready stores share the same `time`, `latitude` and `longitude` coordinates, so
 they align with `xarray.merge`. The ARCO README merges `model-levels` with the surface
-variables of `single-and-pressure-levels` that way. The cloud-optimized stores share `time`
-with each other. Their `values` index is a grid point in the N320 stores and a spherical
-harmonic coefficient in the T639 stores: the two never join.
+variables of `single-and-pressure-levels` that way.
+
+In the cloud-optimized stores, `time` is the analysis time in every store except
+`single-level-forecast`, where it is the forecast initialisation (06 or 18 UTC) and each
+value applies at `valid_time` = `time` + `step`. Join a forecast to the hourly stores on
+`valid_time`, after you choose one step for each hour. The `values` index is a grid point
+in the N320 stores and a spherical harmonic coefficient in the T639 stores: the two never
+join.
 
 ## What is missing
 

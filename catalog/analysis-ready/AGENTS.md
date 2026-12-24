@@ -21,7 +21,11 @@ both = xr.merge([ml, sl.drop_dims("level")], compat="override", join="override")
 print(len(ml.data_vars), len(sl.drop_dims("level").data_vars), len(both.data_vars))
 ```
 
-It printed `14 262 276` on 2026-12-24: no variable name is in both stores.
+Output on 2026-12-24. No variable name is in both stores:
+
+```text
+14 262 276
+```
 
 Latitude is stored north first, so a latitude slice runs from north to south:
 `slice(60, 20)`, not `slice(20, 60)`.
