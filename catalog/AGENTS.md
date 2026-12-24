@@ -65,8 +65,9 @@ The `gs://` form in each asset's `alternate.gs.href` works the same with `gcsfs`
   says ERA5T comes "with approximately 1 week delay" and final ERA5 "with a 3 month delay".
   ECMWF overwrites ERA5T with final ERA5, so the last three months can change.
 - **Longitudes run eastward from 0.** Convert a western longitude with `lon % 360`. The
-  regular 0.25 degree stores end at 359.75. The N320 stores' `longitude` array ends at
-  359.71875, and spacing differs by row. The T639 stores have no `longitude` at all:
+  regular 0.25 degree stores end at 359.75. In the N320 stores each row of the flattened
+  `values` restarts at 0 with its own spacing and end point; the largest longitude, on
+  the densest rows, is 359.71875. The T639 stores have no `longitude` at all:
   synthesise a grid from the coefficients first (see the cloud-optimized guide).
 - **No CORS.** The bucket sends no `Access-Control-Allow-Origin` header, so a browser cannot
   read the stores. Python, R and command-line clients are not affected.

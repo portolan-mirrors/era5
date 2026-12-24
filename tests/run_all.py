@@ -22,6 +22,7 @@ TESTS = [
     "test_zarr_assets.py",
     "test_build.py",
     "test_sync.py",
+    "test_styles.py",
     "test_queries.py",     # runs the examples only with ERA5_QUERY_REMOTE=1
 ]
 

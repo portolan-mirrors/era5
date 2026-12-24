@@ -248,6 +248,31 @@ GRID_TEXT = {
 }
 
 
+def check_styles(cid: str, coll: dict, rec: dict, summary: dict) -> None:
+    """Each style must select one written map of a variable the store has."""
+    ids = [st["id"] for st in coll.get("styles", [])]
+    if len(ids) != len(set(ids)) or "preview" in ids:
+        raise SystemExit(f"{cid}: style ids must be unique and not 'preview': {ids}")
+    start, end, _ = time_extent(rec["attrs"], cid)
+    for st in coll.get("styles", []):
+        bad = f"{cid}: style {st['id']!r}"
+        arr = summary["arrays"].get(st["variable"])
+        if arr is None:
+            raise SystemExit(f"{bad} names {st['variable']!r}, which the store no longer has")
+        need = set(arr["dims"]) - {"latitude", "longitude"}
+        if set(st["sel"]) != need:
+            raise SystemExit(f"{bad} must select exactly {sorted(need)}, not {sorted(st['sel'])}")
+        size = dict(zip(arr["dims"], arr["shape"]))
+        for dim, value in st["sel"].items():
+            ok = {
+                "time": lambda v: start[:19] <= str(v) <= end[:19],
+                "level": lambda v: v in coll.get("levels_hpa", []),
+                "hybrid": lambda v: isinstance(v, int) and 1 <= v <= size["hybrid"],
+            }.get(dim, lambda v: False)(value)
+            if not ok:
+                raise SystemExit(f"{bad} selects {dim}={value!r}, which the store does not have")
+
+
 def check_preview(cid: str, coll: dict, rec: dict, summary: dict) -> None:
     """Fail with a message a maintainer can act on, not a KeyError."""
     pv = coll["preview"]["variable"]
@@ -255,11 +280,7 @@ def check_preview(cid: str, coll: dict, rec: dict, summary: dict) -> None:
         raise SystemExit(
             f"{cid}: preview variable {pv!r} is no longer in the store. Choose another in "
             "tools/stores.yaml, run tools/render_previews.py, then rebuild.")
-    for st in coll.get("styles", []):
-        sv = summary["arrays"].get(st["variable"])
-        if sv is None or not set(st["sel"]) <= set(sv["dims"]):
-            raise SystemExit(f"{cid}: style {st['id']!r} names {st['variable']!r} or a dimension "
-                             "the store no longer has; fix styles in tools/stores.yaml.")
+    check_styles(cid, coll, rec, summary)
     # The quickstart prints these, and its stated output must be what the code
     # prints, so they cannot be sanitised. Values that would need it stop the
     # build here, before any file is written.

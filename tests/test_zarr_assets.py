@@ -5,15 +5,19 @@ Checks, per collection: one `zarr` data asset with an https href to the
 public bucket, the Zarr v2 media type, an integer file:size, a gs:// alternate
 and xarray open kwargs; the datacube extension, with cube:variables matching
 the store summary in tools/upstream/; a preview render of the RGB overview COG, and
-data renders that name a store variable and select every non-spatial dimension; a temporal
+data renders that are exactly the configured styles, each naming a store variable and
+selecting every non-spatial dimension; a temporal
 extent that matches the store's time attributes in tools/upstream.json.
 """
 import json
 import sys
 from pathlib import Path
 
+import yaml
+
 ROOT = Path(__file__).resolve().parent.parent
 STATE = json.loads((ROOT / "tools" / "upstream.json").read_text())
+cfg = yaml.safe_load((ROOT / "tools" / "stores.yaml").read_text())
 BUCKET = "https://storage.googleapis.com/gcp-public-data-arco-era5/"
 errors = []
 seen = 0
@@ -45,6 +49,18 @@ for path in sorted((ROOT / "catalog").rglob("collection.json")):
     if not have or not have <= want or not set(summary["data_vars"]) <= have:
         errors.append(f"{rel}: cube:variables do not match the store summary")
     renders = doc.get("renders", {})
+    # The data renders are exactly the configured styles, field for field.
+    styles = {st["id"]: st for st in cfg["collections"][cid].get("styles", [])}
+    if set(renders) - {"preview"} != set(styles):
+        errors.append(f"{rel}: renders {sorted(set(renders) - {'preview'})} are not the "
+                      f"configured styles {sorted(styles)}")
+    for key, st in styles.items():
+        r = renders.get(key, {})
+        want = {"variable": st["variable"], "rescale": [st["rescale"]],
+                "colormap_name": st["colormap"],
+                "sel": [f"{k}={v}" for k, v in st["sel"].items()]}
+        if any(r.get(k) != v for k, v in want.items()):
+            errors.append(f"{rel}: render {key} differs from its style in tools/stores.yaml")
     if renders.get("preview", {}).get("assets") != ["overview"]:
         errors.append(f"{rel}: the preview render must target the RGB overview asset")
     summary_arrays = summary["arrays"]
