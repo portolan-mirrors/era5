@@ -7,7 +7,7 @@
   "id": "analysis-ready",
   "title": "ERA5 analysis-ready stores, 0.25 degree grid",
   "description": "The `ar/` stores of [ARCO-ERA5](https://github.com/google-research/arco-era5#analysis-ready-data). Google Research regridded ERA5 to a regular 0.25 degree latitude-longitude grid and merged the surface, pressure-level and model-level variables into two Zarr stores. These are the stores most people want: open them with xarray and index by time, level, latitude and longitude. Read [AGENTS.md](AGENTS.md) to choose a store.",
-  "updated": "2026-12-24T22:57:37Z",
+  "updated": "2026-12-25T15:47:52Z",
   "links": [
     {
       "rel": "root",

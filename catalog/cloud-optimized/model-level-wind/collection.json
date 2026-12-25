@@ -93,15 +93,15 @@
       "interval": [
         [
           "1940-01-01T00:00:00Z",
-          "2026-12-18T23:00:00Z"
+          "2026-12-19T23:00:00Z"
         ]
       ]
     }
   },
-  "updated": "2026-12-24T22:57:39Z",
+  "updated": "2026-12-25T15:47:53Z",
   "era5:valid_time_start": "1940-01-01",
   "era5:valid_time_stop": "2026-09-30",
-  "era5:valid_time_stop_era5t": "2026-12-18",
+  "era5:valid_time_stop_era5t": "2026-12-19",
   "era5:grid": "spectral",
   "era5:access_pattern": "map: each data-variable chunk is one time step of the whole globe; a full time step of one variable is 137 chunk(s)",
   "cube:dimensions": {
@@ -109,7 +109,7 @@
       "type": "temporal",
       "extent": [
         "1940-01-01T00:00:00Z",
-        "2026-12-18T23:00:00Z"
+        "2026-12-19T23:00:00Z"
       ],
       "step": "PT1H",
       "description": "Written time steps. The store's time coordinate is allocated further, to 1323648 entries; steps after the end of this extent read as NaN."
@@ -227,7 +227,7 @@
       ],
       "title": "ARCO-ERA5 Zarr store co/model-level-wind.zarr-v2 (Google Cloud, linked in place)",
       "description": "Zarr v2 with consolidated metadata, read anonymously over HTTPS or as `gs://gcp-public-data-arco-era5/co/model-level-wind.zarr-v2`. 4 variables. file:size is an estimate, not a measured total: the store holds too many objects to list. It is the mean size of up to 1,000 listed chunk objects per variable, times the chunks written so far. The publisher quotes 664 TB for the uncompressed data.",
-      "file:size": 650660000000000,
+      "file:size": 650680000000000,
       "alternate": {
         "gs": {
           "href": "gs://gcp-public-data-arco-era5/co/model-level-wind.zarr-v2",

@@ -7,7 +7,7 @@
   "id": "era5",
   "title": "ERA5 reanalysis: ARCO-ERA5 Zarr stores",
   "description": "A catalog of [ERA5](https://www.ecmwf.int/en/forecasts/dataset/ecmwf-reanalysis-v5), ECMWF's hourly global reanalysis of the atmosphere, land surface and ocean waves from 1940 to a few days ago, produced for the Copernicus Climate Change Service. It describes the Zarr stores of Google's [ARCO-ERA5](https://github.com/google-research/arco-era5), linked in place in a public Google Cloud bucket and read with xarray without an account. The analysis-ready stores are on a regular 0.25 degree grid; the cloud-optimized stores keep ECMWF's native grids. Licensed CC BY 4.0. Read [AGENTS.md](AGENTS.md) first.",
-  "updated": "2026-12-24T22:57:40Z",
+  "updated": "2026-12-25T15:47:53Z",
   "links": [
     {
       "rel": "root",

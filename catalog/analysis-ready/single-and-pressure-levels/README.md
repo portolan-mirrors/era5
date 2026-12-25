@@ -14,9 +14,9 @@ Hourly ERA5 reanalysis from 1940 on a regular 0.25 degree grid: every surface (s
 | HTTPS | `https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3` (a prefix; GET on it returns 404) |
 | Metadata | [`.zmetadata`](https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3/.zmetadata), the consolidated Zarr metadata |
 | Google Cloud | `gs://gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3` (`storage_options={"token": "anon"}`) |
-| Time range | 1940-01-01T00:00:00Z to 2026-12-18T23:00:00Z, hourly |
+| Time range | 1940-01-01T00:00:00Z to 2026-12-19T23:00:00Z, hourly |
 | Final ERA5 to | 2026-09-30 (later values are ERA5T and can still change) |
-| Preliminary ERA5T to | 2026-12-18 |
+| Preliminary ERA5T to | 2026-12-19 |
 | Grid | Regular latitude-longitude, 0.25 degree: 721 latitudes from 90 N to 90 S (north first) and 1440 longitudes from 0 to 359.75 E |
 | Chunking | 262 variables: time 1, latitude 721, longitude 1440; 11 variables: time 1, level 37, latitude 721, longitude 1440 |
 | Variables | 273 |
