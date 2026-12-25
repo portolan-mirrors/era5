@@ -21,6 +21,7 @@ from __future__ import annotations
 import datetime as dt
 import json
 import math
+import re
 import sys
 from pathlib import Path
 
@@ -251,9 +252,13 @@ GRID_TEXT = {
 def on_the_hour(value, start: str, end: str, cid: str) -> bool:
     """True when `value` is a written time step: a real timestamp, on the
     store's cadence (hourly; 06 and 18 UTC for the forecast store), inside the
-    written extent."""
+    written extent. Only the exact form YYYY-MM-DDTHH:00:00 is accepted: no
+    zone suffix, no date-only value (which xarray would read as a whole day)
+    and no fractional seconds."""
+    if not isinstance(value, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:00:00", value):
+        return False
     try:
-        t = dt.datetime.fromisoformat(str(value))
+        t = dt.datetime.fromisoformat(value)
     except ValueError:
         return False
     first = dt.datetime.fromisoformat(start.rstrip("Z"))
@@ -283,8 +288,10 @@ def check_styles(cid: str, coll: dict, rec: dict, summary: dict) -> None:
         for dim, value in st["sel"].items():
             ok = {
                 "time": lambda v: on_the_hour(v, start, end, cid),
-                "level": lambda v: v in coll.get("levels_hpa", []),
-                "hybrid": lambda v: isinstance(v, int) and 1 <= v <= size["hybrid"],
+                "level": lambda v: (not isinstance(v, bool)
+                                    and v in coll.get("levels_hpa", [])),
+                "hybrid": lambda v: (isinstance(v, int) and not isinstance(v, bool)
+                                     and 1 <= v <= size["hybrid"]),
             }.get(dim, lambda v: False)(value)
             if not ok:
                 raise SystemExit(f"{bad} selects {dim}={value!r}, which the store does not have")
