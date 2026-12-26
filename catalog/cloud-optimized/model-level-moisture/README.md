@@ -14,9 +14,9 @@ ERA5 specific humidity, cloud fraction, cloud liquid and ice, rain, snow and ozo
 | HTTPS | `https://storage.googleapis.com/gcp-public-data-arco-era5/co/model-level-moisture.zarr-v2` (a prefix; GET on it returns 404) |
 | Metadata | [`.zmetadata`](https://storage.googleapis.com/gcp-public-data-arco-era5/co/model-level-moisture.zarr-v2/.zmetadata), the consolidated Zarr metadata |
 | Google Cloud | `gs://gcp-public-data-arco-era5/co/model-level-moisture.zarr-v2` (`storage_options={"token": "anon"}`) |
-| Time range | 1940-01-01T00:00:00Z to 2026-12-19T23:00:00Z, hourly |
+| Time range | 1940-01-01T00:00:00Z to 2026-12-20T23:00:00Z, hourly |
 | Final ERA5 to | 2026-09-30 (later values are ERA5T and can still change) |
-| Preliminary ERA5T to | 2026-12-19 |
+| Preliminary ERA5T to | 2026-12-20 |
 | Grid | ECMWF N320 reduced Gaussian grid, one `values` dimension with `latitude` and `longitude` coordinate arrays |
 | Chunking | 7 variables: time 1, hybrid 1, values 542080 |
 | Variables | 7 |
