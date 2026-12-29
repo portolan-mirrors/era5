@@ -1,12 +1,12 @@
 {
- "checked": "2026-12-28T19:10:54Z",
+ "checked": "2026-12-29T16:36:33Z",
  "collections": {
   "model-level-moisture": {
    "attrs": {
-    "last_updated": "2026-12-28 02:12:52.018998+00:00",
+    "last_updated": "2026-12-29 02:34:19.818157+00:00",
     "valid_time_start": "1940-01-01",
     "valid_time_stop": "2026-09-30",
-    "valid_time_stop_era5t": "2026-12-22"
+    "valid_time_stop_era5t": "2026-12-23"
    },
    "chunk_bytes": {
     "cc": {
@@ -40,15 +40,15 @@
    },
    "chunk_bytes_sampled": "2026-12-24T22:57:40Z",
    "store": "co/model-level-moisture.zarr-v2",
-   "synced": "2026-12-28T19:10:54Z",
-   "zmetadata_md5": "o2sj0uYXe+xt/2bbPFpytg=="
+   "synced": "2026-12-29T16:36:33Z",
+   "zmetadata_md5": "h3TmcKow0tIm2DJt2MiU/g=="
   },
   "model-level-wind": {
    "attrs": {
-    "last_updated": "2026-12-28 02:11:01.089069+00:00",
+    "last_updated": "2026-12-29 02:34:06.806090+00:00",
     "valid_time_start": "1940-01-01",
     "valid_time_stop": "2026-09-30",
-    "valid_time_stop_era5t": "2026-12-22"
+    "valid_time_stop_era5t": "2026-12-23"
    },
    "chunk_bytes": {
     "d": {
@@ -70,8 +70,8 @@
    },
    "chunk_bytes_sampled": "2026-12-24T22:57:39Z",
    "store": "co/model-level-wind.zarr-v2",
-   "synced": "2026-12-28T19:10:53Z",
-   "zmetadata_md5": "DjEBZ4lSqRFl09zdjqKPMg=="
+   "synced": "2026-12-29T16:36:33Z",
+   "zmetadata_md5": "yjUA6ShuO6GVJ7tT5CYrdg=="
   },
   "model-levels": {
    "attrs": {
@@ -145,10 +145,10 @@
   },
   "single-and-pressure-levels": {
    "attrs": {
-    "last_updated": "2026-12-28 02:37:40.258078+00:00",
+    "last_updated": "2026-12-29 02:41:06.114734+00:00",
     "valid_time_start": "1940-01-01",
     "valid_time_stop": "2026-09-30",
-    "valid_time_stop_era5t": "2026-12-22"
+    "valid_time_stop_era5t": "2026-12-23"
    },
    "chunk_bytes": {
     "100m_u_component_of_wind": {
@@ -1246,8 +1246,8 @@
    },
    "chunk_bytes_sampled": "2026-12-24T22:57:36Z",
    "store": "ar/full_37-1h-0p25deg-chunk-1.zarr-v3",
-   "synced": "2026-12-28T19:10:52Z",
-   "zmetadata_md5": "R5HPHVZSqhAW10nAMUr8rw=="
+   "synced": "2026-12-29T16:36:31Z",
+   "zmetadata_md5": "sCPgesMbpXfrBdf7acfnvg=="
   },
   "single-level-forecast": {
    "attrs": {

@@ -14,13 +14,13 @@ ERA5 temperature, relative vorticity, divergence and vertical velocity on all 13
 | HTTPS | `https://storage.googleapis.com/gcp-public-data-arco-era5/co/model-level-wind.zarr-v2` (a prefix; GET on it returns 404) |
 | Metadata | [`.zmetadata`](https://storage.googleapis.com/gcp-public-data-arco-era5/co/model-level-wind.zarr-v2/.zmetadata), the consolidated Zarr metadata |
 | Google Cloud | `gs://gcp-public-data-arco-era5/co/model-level-wind.zarr-v2` (`storage_options={"token": "anon"}`) |
-| Time range | 1940-01-01T00:00:00Z to 2026-12-22T23:00:00Z, hourly |
+| Time range | 1940-01-01T00:00:00Z to 2026-12-23T23:00:00Z, hourly |
 | Final ERA5 to | 2026-09-30 (later values are ERA5T and can still change) |
-| Preliminary ERA5T to | 2026-12-22 |
+| Preliminary ERA5T to | 2026-12-23 |
 | Grid | T639 spherical harmonic coefficients on one `values` dimension; not a grid |
 | Chunking | 4 variables: time 1, hybrid 1, values 410240 |
 | Variables | 4 |
-| Size | about 650.7 TB stored (estimated); 664 TB uncompressed, as the publisher states it |
+| Size | about 650.8 TB stored (estimated); 664 TB uncompressed, as the publisher states it |
 | Licence | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/legalcode); [credit line](../../README.md#license-and-attribution) |
 | Cite | [Complete ERA5 global atmospheric reanalysis](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-complete), DOI [10.24381/cds.143582cf](https://doi.org/10.24381/cds.143582cf) |
 
